@@ -202,6 +202,8 @@ body.menu #chat,body.menu #zoom,body.menu #autoc{display:none!important}
     <form id="create">
       <div class="lab">Nome</div>
       <input id="nmIn" maxlength="14" value="Pétala" autocomplete="off">
+      <div class="lab">Personagem</div>
+      <div class="cls" id="sexBox"></div>
       <div class="lab">Classe</div>
       <div class="cls" id="clsBox"></div>
       <div class="lab">Cabelo</div>
@@ -546,7 +548,7 @@ function loadSave(save){
 }
 if(save&&save.cls)loadSave(save);
 if(TEST)P.coins=MAXC;
-function snap(){return {cls:P.cls,p:{name:P.name,cls:P.cls,job:P.job,hair:P.hair,skin:P.skin,lvl:P.lvl,xp:P.xp,coins:P.coins,pot:P.pot,inv:P.inv,eq:P.eq,map:P.map,kills:P.kills,gotAll:P.gotAll,sk:P.sk,bar:P.bar,skOpen:P.skOpen,skq:P.skq,skAll:P.skAll,sub:P.sub||null,dgc:P.dgc||{}},q:Q,jq:JQ}}
+function snap(){return {cls:P.cls,p:{name:P.name,cls:P.cls,job:P.job,hair:P.hair,skin:P.skin,lvl:P.lvl,xp:P.xp,coins:P.coins,pot:P.pot,inv:P.inv,eq:P.eq,map:P.map,kills:P.kills,gotAll:P.gotAll,sk:P.sk,bar:P.bar,skOpen:P.skOpen,skq:P.skq,skAll:P.skAll,sub:P.sub||null,dgc:P.dgc||{},sex:P.sex||'f'},q:Q,jq:JQ}}
 function persist(force){if(menu&&!force)return;CHS[CS]=snap();if(ONLINE){dirty=true;return}try{localStorage.setItem(SKEY,JSON.stringify(CHS));localStorage.setItem(SKEY+'-cur',CS)}catch(e){}}
 let ONLINE=false,dirty=false;
 function stats(){
@@ -708,17 +710,18 @@ const tuftTex=canvasTex(64,64,(g,w,h)=>{for(let k=0;k<22;k++){const x=8+R()*48,l
 const cloudTex=canvasTex(128,64,(g,w,h)=>{for(let k=0;k<9;k++){const x=20+R()*88,y=24+R()*20,r=14+R()*16,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}});
 const glowTex=canvasTex(64,64,(g)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
 const faceCache={};
-function faceTex(skin,eye){
-  const k=skin+'_'+eye;if(faceCache[k])return faceCache[k];
+function faceTex(skin,eye,male){
+  const k=skin+'_'+eye+(male?'m':'');if(faceCache[k])return faceCache[k];
   const el2=(g,x,y,rx,ry)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill()};
   return faceCache[k]=canvasTex(256,128,(g)=>{
     g.fillStyle=hex(skin);g.fillRect(0,0,256,128);
     for(const s of[-1,1]){const x=64+s*17,y=70;
       g.fillStyle='#fff';el2(g,x,y,8,11);g.fillStyle=hex(eye);el2(g,x,y+1.5,7,9.5);g.fillStyle='#1a1020';el2(g,x,y+2.5,3.6,5.5);
       g.fillStyle='#fff';el2(g,x-2.5,y-3,2.2,3);el2(g,x+2.5,y+5,1.2,1.4);
-      g.strokeStyle='#1a1020';g.lineWidth=2.6;g.beginPath();g.ellipse(x,y,8.5,11.5,0,Math.PI*1.08,Math.PI*1.92);g.stroke();
+      if(male){g.strokeStyle='#1a1020';g.lineWidth=3.4;g.beginPath();g.moveTo(x-8,y-15);g.lineTo(x+8,y-17+s*1.5);g.stroke()}
+      else{g.strokeStyle='#1a1020';g.lineWidth=2.6;g.beginPath();g.ellipse(x,y,8.5,11.5,0,Math.PI*1.08,Math.PI*1.92);g.stroke();
       g.lineWidth=1.6;g.beginPath();g.moveTo(x-6,y-17);g.quadraticCurveTo(x,y-20,x+6,y-17);g.stroke();
-      g.fillStyle='rgba(255,110,130,.35)';el2(g,64+s*25,84,5,2.6)}
+      g.fillStyle='rgba(255,110,130,.35)';el2(g,64+s*25,84,5,2.6)}}
     g.strokeStyle='#9a4a44';g.lineWidth=1.6;g.beginPath();g.arc(64,86,3.2,.3,Math.PI-.3);g.stroke();
   });
 }
@@ -780,11 +783,15 @@ function person(o,parent){
   if(o.gem){const gmm=part(G.oct,new THREE.MeshBasicMaterial({color:o.gem}),0,1.42,.5,.1,.13,.06,g);gmm.castShadow=false;if(o.rj>=2)gmm.add(glowSprite(RAR[o.rj].c,6));const ch=new THREE.Mesh(G.halo,gm(0xffd34d,o.rj));ch.rotation.x=Math.PI/2-.35;ch.position.set(0,1.62,.12);ch.scale.set(1.25,1.25,1);g.add(ch);if(o.ngem){const q=part(G.oct,new THREE.MeshBasicMaterial({color:o.ngem}),0,1.25,.48,.08,.1,.05,g);q.castShadow=false;q.add(glowSprite(o.ngem,.8+(o.ngl||1)*.3))}}
   const aL=new THREE.Group(),aR=new THREE.Group();aL.position.set(-.56,1.48,0);aR.position.set(.56,1.48,0);g.add(aL,aR);
   for(const a of [aL,aR]){part(G.cyl,tm,0,-.32,0,.11,.7,.11,a);part(G.sph,o.skin,0,-.7,0,.12,.12,.12,a)}
-  part(G.head,new THREE.MeshLambertMaterial({map:faceTex(o.skin,o.eye||0x6a3fb0)}),0,2.12,0,.62,.6,.6,g);
-  part(G.hemi,o.hair,0,2.2,-.06,.67,.67,.67,g);
+  part(G.head,new THREE.MeshLambertMaterial({map:faceTex(o.skin,o.eye||0x6a3fb0,o.male)}),0,2.12,0,.62,.6,.6,g);
+  if(o.male){part(G.hemi,o.hair,0,2.24,-.05,.66,.6,.66,g);
+    for(let k=-2;k<=2;k++){const q=part(G.cone,o.hair,k*.16,2.6-Math.abs(k)*.05,.36-Math.abs(k)*.04,.12,.3,.1,g);q.rotation.x=1.1;q.rotation.z=-k*.25}
+    for(let k=0;k<5;k++){const a=k/5*TAU;part(G.cone,o.hair,Math.cos(a)*.26,2.66,Math.sin(a)*.26-.1,.16,.24,.16,g).rotation.set(Math.sin(a)*.9,0,-Math.cos(a)*.9)}
+    for(const s of[-1,1])part(G.sph,o.hair,s*.58,2.12,-.02,.1,.2,.12,g)}
+  else{part(G.hemi,o.hair,0,2.2,-.06,.67,.67,.67,g);
   for(let k=-2;k<=2;k++)part(G.sph,o.hair,k*.17,2.5-Math.abs(k)*.06,.43-Math.abs(k)*.05,.17,.24,.12,g).rotation.z=-k*.2;
-  for(const s of[-1,1])part(G.sph,o.hair,s*.56,1.98,.1,.13,.38,.14,g);
-  if(o.tail){part(G.sph,o.hair,0,2.0,-.66,.3,.3,.3,g);part(G.sph,o.hair,0,1.62,-.72,.2,.4,.2,g)}
+  for(const s of[-1,1])part(G.sph,o.hair,s*.56,1.98,.1,.13,.38,.14,g)}
+  if(o.tail&&!o.male){part(G.sph,o.hair,0,2.0,-.66,.3,.3,.3,g);part(G.sph,o.hair,0,1.62,-.72,.2,.4,.2,g)}
   const hc=o.hatCol,hm=hc!=null?gm(hc,o.rh):null;
   if(o.hat==='ribbon'){part(G.cone,hm,-.24,2.82,-.1,.15,.34,.15,g).rotation.z=1.3;part(G.cone,hm,.24,2.82,-.1,.15,.34,.15,g).rotation.z=-1.3;part(G.sph,hm,0,2.82,-.1,.11,.11,.11,g)}
   else if(o.hat==='cat'){for(const s of[-1,1]){part(G.cone4,hm,s*.36,2.78,0,.17,.36,.12,g).rotation.z=-s*.25;part(G.cone4,0xffe0ea,s*.36,2.74,.04,.09,.22,.06,g).rotation.z=-s*.25}}
@@ -868,7 +875,7 @@ function buildHero(){
   if(hero)scene.remove(hero.g);if(mountO){scene.remove(mountO.g);mountO=null}
   const E=s=>itemOf(P.eq[s]),b=E('b'),h=E('h'),f=E('f'),n=E('n'),a=E('a'),m=E('m');
   hero=person({skin:P.skin,hair:P.hair,tunic:b?b.col:0xd9cfc0,style:b?b.style:'tunic',cape:b&&b.cape,rb:b&&(b.gm?0:b.r),pants:b&&b.gm?0xffd000:0x3a3355,boots:f?f.col:P.skin,rf:f&&f.r,
-    hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,ngem:n&&n.gem&&IT[n.gem].col,ngl:n&&n.gl,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,eye:P.hair===0x2a2a3a?0x3a6fd0:P.hair},scene);
+    hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,ngem:n&&n.gem&&IT[n.gem].col,ngl:n&&n.gl,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,male:P.sex==='m',eye:P.hair===0x2a2a3a?0x3a6fd0:P.hair},scene);
   addWeapon(hero.aR,E('w'));
   const acc=(arm,it,y,sc)=>{if(!it)return;const t=new THREE.Mesh(G.halo,gm(it.col,it.r));t.rotation.x=Math.PI/2;t.position.set(0,y,0);t.scale.setScalar(sc);arm.add(t);
     if(it.gem){const gc=IT[it.gem].col,q=part(G.oct,new THREE.MeshBasicMaterial({color:gc}),0,y,.13,.06,.08,.06,arm);q.castShadow=false;const sp=glowSprite(gc,.5+it.gl*.25);sp.material.opacity=.5+it.gl*.08;sp.position.set(0,-.72,.13);arm.add(sp);pulses.push({o:sp,b:.5+it.gl*.25,sp:2+it.gl})}};
@@ -1869,9 +1876,10 @@ $('mus').onclick=()=>{musOn=!musOn;localStorage.setItem('petala-mus',musOn?'1':'
   set(localStorage.getItem('petala-clean')==='1');hb.onclick=()=>set(!document.body.classList.contains('clean'))}
 
 /* ================= criação de personagem ================= */
-let draft={cls:P.cls,hair:P.hair,skin:P.skin};
-function preview(){P.cls=draft.cls;P.hair=draft.hair;P.skin=draft.skin;P.job=0;const s=CLS[draft.cls].start;P.eq={w:s[0],h:null,b:s[1],f:'f_shoe',j:null,a:null,m:null};buildHero()}
+let draft={cls:P.cls,hair:P.hair,skin:P.skin,sex:P.sex||'f'};
+function preview(){P.cls=draft.cls;P.hair=draft.hair;P.skin=draft.skin;P.sex=draft.sex||'f';P.job=0;const s=CLS[draft.cls].start;P.eq={w:s[0],h:null,b:s[1],f:'f_shoe',j:null,a:null,m:null};buildHero()}
 function drawCreate(){
+  const sb2=$('sexBox');sb2.innerHTML='';for(const [k,n,d] of[['f','Mulher','Cabelo comprido e rabo de cavalo'],['m','Homem','Cabelo curto e arrepiado']]){const b=el('button',(draft.sex||'f')===k?'on':'');b.type='button';b.append(el('b','',n),el('span','',d));b.onclick=()=>{draft.sex=k;$('nmIn').value=$('nmIn').value==='Pétala'&&k==='m'?'Pétalo':$('nmIn').value==='Pétalo'&&k==='f'?'Pétala':$('nmIn').value;drawCreate();preview()};sb2.append(b)}
   const cb=$('clsBox');cb.innerHTML='';
   for(const k in CLS){const b=el('button',draft.cls===k?'on':'');b.type='button';b.append(el('b','',CLS[k].n),el('span','',CLS[k].d));b.onclick=()=>{draft.cls=k;drawCreate();preview()};cb.append(b)}
   for(const [box,arr,key] of [['hairBox',HAIRS,'hair'],['skinBox',SKINS,'skin']]){const bx=$(box);bx.innerHTML='';
@@ -1902,7 +1910,7 @@ function showChars(){
   if(!any)newChar(0,!booted);
 }
 function showIntro(){showChars()}
-function newChar(i,np){CS=i;$('cont').hidden=true;$('create').hidden=false;$('backc').hidden=!CHS.some(Boolean);$('warn').hidden=true;draft={cls:draft.cls||'war',hair:draft.hair||HAIRS[0],skin:draft.skin||SKINS[0]};drawCreate();if(!np)preview()}
+function newChar(i,np){CS=i;$('cont').hidden=true;$('create').hidden=false;$('backc').hidden=!CHS.some(Boolean);$('warn').hidden=true;draft={cls:draft.cls||'war',hair:draft.hair||HAIRS[0],skin:draft.skin||SKINS[0],sex:draft.sex||'f'};drawCreate();if(!np)preview()}
 async function delChar(i){
   if(ONLINE){const {error}=await sb.from('characters').delete().eq('user_id',me.id).eq('slot',i);if(error){log('Não deu para apagar: '+error.message);return}}
   CHS[i]=null;if(!ONLINE)try{localStorage.setItem(SKEY,JSON.stringify(CHS))}catch(e){}
@@ -1910,7 +1918,7 @@ async function delChar(i){
 }
 function playChar(i){
   CS=i;resetChar();loadSave(CHS[i]);if(TEST)P.coins=MAXC;
-  P.hp=1e9;P.mp=1e9;stats();P.hp=P.maxHp;P.mp=P.maxMp;P.dead=false;draft={cls:P.cls,hair:P.hair,skin:P.skin};
+  P.hp=1e9;P.mp=1e9;stats();P.hp=P.maxHp;P.mp=P.maxMp;P.dead=false;draft={cls:P.cls,hair:P.hair,skin:P.skin,sex:P.sex||'f'};
   buildHero();buildMap(Math.min(P.map||0,MAPS.length-1));try{localStorage.setItem(SKEY+'-cur',CS)}catch(e){}startGame();
 }
 async function toTitle(out){
@@ -2160,7 +2168,7 @@ let sb=null,me=null,chan=null,chanMap=-1,chanOk=false,lastSent=0,lastKey='',last
 async function netCheck(){if(!window.supabase)return false;try{const c=new AbortController();setTimeout(()=>c.abort(),5000);const r=await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY},signal:c.signal});return r.ok}catch(e){return false}}
 async function saveNow(){if(!ONLINE||!me||menu)return;dirty=false;CHS[CS]=snap();const {error}=await sb.from('characters').upsert({user_id:me.id,slot:CS,name:P.name,data:snap(),updated_at:new Date().toISOString()},{onConflict:'user_id,slot'});if(error){dirty=true;console.warn('save',error.message)}}
 setInterval(()=>{if(dirty)saveNow()},8000);
-function resetChar(){Object.assign(P,{name:'Pétala',cls:'war',job:0,sub:null,dgc:{},hair:HAIRS[0],skin:SKINS[0],lvl:1,xp:0,coins:30,pot:3,inv:[],eq:{w:'sw1',h:null,b:'b_tunic',f:'f_shoe',j:null,n:null,p:null,a:null,m:null},map:0,kills:{},sk:{},bar:['job',null,null,null,null],skOpen:{},skq:null,skAll:0,scd:{},bf:{},gotAll:0});Object.assign(Q,{i:0,s:'none',n:0});Object.assign(JQ,{s:'none',n:0,b:0})}
+function resetChar(){Object.assign(P,{name:'Pétala',cls:'war',job:0,sub:null,dgc:{},sex:'f',hair:HAIRS[0],skin:SKINS[0],lvl:1,xp:0,coins:30,pot:3,inv:[],eq:{w:'sw1',h:null,b:'b_tunic',f:'f_shoe',j:null,n:null,p:null,a:null,m:null},map:0,kills:{},sk:{},bar:['job',null,null,null,null],skOpen:{},skq:null,skAll:0,scd:{},bf:{},gotAll:0});Object.assign(Q,{i:0,s:'none',n:0});Object.assign(JQ,{s:'none',n:0,b:0})}
 const lmsg=t=>{$('lgMsg').textContent=t};
 const trErr=m=>/Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered/i.test(m)?'Esse e-mail já tem conta. Toque em Entrar.':/rate limit/i.test(m)?'Muitas tentativas. Espere um pouco.':m;
 async function doAuth(kind){
@@ -2178,7 +2186,7 @@ async function enterOnline(user){
   CHS=[null,null,null,null];for(const r of data||[])if(r.data&&r.data.cls&&r.slot<NSLOT)CHS[r.slot]=r.data;
   resetChar();const first=CHS.findIndex(Boolean),has=first>=0;CS=has?first:0;if(has)loadSave(CHS[first]);
   if(TEST)P.coins=MAXC;
-  stats();P.hp=P.maxHp;P.mp=P.maxMp;draft={cls:P.cls,hair:P.hair,skin:P.skin};drawCreate();
+  stats();P.hp=P.maxHp;P.mp=P.maxMp;draft={cls:P.cls,hair:P.hair,skin:P.skin,sex:P.sex||'f'};drawCreate();
   buildHero();buildMap(has?Math.min(P.map||0,MAPS.length-1):0);
   showIntro();$('acctBox').hidden=false;$('acct').textContent=user.email+(TEST?' · GM':'');
 }
@@ -2405,7 +2413,7 @@ function gotPInv(p){if(menu||ptAsk||PT){if(PT||menu)tSend({k:'pno',to:p.from,nam
   openDlg('Convite de grupo',(b,bt)=>{b.append(el('p','',String(p.name||'?').slice(0,14)+' convidou você para o grupo '+String(p.pn||'').slice(0,20)+' (nível '+(p.pl|0)+', '+(p.pc|0)+' jogadores).'),el('p','st','Em grupo vocês dividem XP perto uns dos outros e o grupo evolui a cada monstro derrotado.'));
     bt.append(btn('Entrar no grupo',async()=>{ptAsk=null;try{await rpc('party_join',{p_id:p.pid,p_slot:CS,p_pname:P.name,p_cls:P.cls,p_lvl:P.lvl});closeDlg();await loadParty(true);pSend({k:'ref',id:me.id});log('Você entrou no grupo '+PT.name+'!','gold');sfx('lvl')}catch(e){closeDlg();log(errTxt(e))}}),
       btn('Recusar',()=>{ptAsk=null;tSend({k:'pno',to:p.from,name:P.name});closeDlg()},'alt'))})}
-function lookData(){return {n:P.name,c:P.cls,l:P.lvl,hr:P.hair,sk:P.skin,eq:P.eq,s:CS}}
+function lookData(){return {n:P.name,c:P.cls,l:P.lvl,hr:P.hair,sk:P.skin,eq:P.eq,s:CS,x:P.sex||'f'}}
 function netLook(){if(!chanOk)return;const k=JSON.stringify(lookData());if(k===lastLook)return;lastLook=k;chan.track(lookData())}
 async function joinMap(){
   if(!ONLINE||menu||chanMap===CUR)return;leaveMap();chanMap=CUR;
@@ -2421,13 +2429,13 @@ function leaveMap(){if(chan){try{sb.removeChannel(chan)}catch(e){}chan=null}chan
 function makeAvatar(L){
   const root=new THREE.Group();world.add(root);const E=s=>itemOf(L.eq&&L.eq[s]),b=E('b'),h=E('h'),f=E('f'),n=E('n'),a=E('a'),m=E('m');
   const p=person({skin:L.sk,hair:L.hr,tunic:b?b.col:0xd9cfc0,style:b?b.style:'tunic',cape:b&&b.cape,rb:b&&(b.gm?0:b.r),pants:b&&b.gm?0xffd000:0x3a3355,boots:f?f.col:L.sk,rf:f&&f.r,
-    hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,eye:L.hr===0x2a2a3a?0x3a6fd0:L.hr},root);
+    hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,male:L.x==='m',eye:L.hr===0x2a2a3a?0x3a6fd0:L.hr},root);
   const w=E('w');if(w&&(!w.cls||w.cls===L.c))addWeapon(p.aR,w);
   let mt=null;if(m){mt=buildMount(m,root)}p.g.position.y=mt?mt.seat:0;return {root,p,mt,gm:!!(b&&b.gm)};
 }
 function syncPresence(){
   const st=chan.presenceState(),seen=new Set();
-  for(const id in st){if(id===me.id)continue;const L=st[id][0];if(!L||!L.eq)continue;seen.add(id);const k=JSON.stringify([L.n,L.c,L.hr,L.sk,L.eq]);let o=others.get(id);
+  for(const id in st){if(id===me.id)continue;const L=st[id][0];if(!L||!L.eq)continue;seen.add(id);const k=JSON.stringify([L.n,L.c,L.hr,L.sk,L.eq,L.x]);let o=others.get(id);
     if(!o){const tag=document.createElement('div');tag.className='tag pl';tag.innerHTML='<span class="bub" hidden></span><em></em>';$('tags').appendChild(tag);
       o={id,x:2+rnd(-2,2),z:6+rnd(-2,2),ry:0,tx:0,tz:0,tr:0,mv:0,sw:0,walk:0,tag,seen:performance.now(),k:'',av:null};o.tx=o.x;o.tz=o.z;others.set(id,o);log((L.n||'Alguém')+' entrou neste mundo')}
     if(o.k!==k){if(o.av)world.remove(o.av.root);o.av=makeAvatar(L);o.k=k}
