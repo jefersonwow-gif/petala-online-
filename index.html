@@ -953,7 +953,7 @@ function buildMount(it,parent){
 }
 let hero=null,mountO=null,heroFx=null,aura=null;
 /* ===== luz de contorno (rim) para destacar personagens e monstros ===== */
-function rimify(m,col,k){if(!m||m.userData.rim)return m;m.userData.rim=1;const rc=new THREE.Color(col||0xfff4dd);
+function rimify(m,col,k){if(!m||m.userData.rim||!(m.isMeshToonMaterial||m.isMeshPhongMaterial||m.isMeshStandardMaterial))return m;m.userData.rim=1;const rc=new THREE.Color(col||0xfff4dd);
   m.onBeforeCompile=sh=>{sh.uniforms.rimC={value:rc};sh.uniforms.rimK={value:k||.5};
     sh.fragmentShader='uniform vec3 rimC;uniform float rimK;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>','{float fr=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);gl_FragColor.rgb+=rimC*pow(fr,3.0)*rimK;}\n#include <tonemapping_fragment>')};
   m.customProgramCacheKey=()=>'rim';return m}
@@ -1050,7 +1050,7 @@ function kkPerson(o,parent){
     oneShot(n,base,sp){const a=act(n);if(!a)return;once={a,base,t:a.getClip().duration/(sp||1)};a.timeScale=sp||1;this.play(n,.08,false)},
     tick(dt,base){mixer.update(dt);if(once){once.t-=dt;if(once.t>0)return;once.a.timeScale=1;once=null}if(base)this.play(base)},busy:()=>!!once,name:()=>cur&&cur.getClip().name};
   kk.play('Idle',0);kkMix.push(kk);
-  if(parent===scene){const ms=[];root.traverse(q=>{if(q.isMesh){q.material=rimClone(q.material);ms.push(q.material)}});kk.mats=ms}
+  if(parent===scene){const ms=[];root.traverse(q=>{if(q.isMesh){q.material=rimClone(q.material);if(q.material.emissive)ms.push(q.material)}});kk.mats=ms}
   const D=()=>new THREE.Group();return {g,lL:D(),lR:D(),aL:D(),aR:D(),wings,kk,root};
 }
 const ATKA={sword:['1H_Melee_Attack_Slice_Diagonal','1H_Melee_Attack_Chop'],hammer:['1H_Melee_Attack_Chop'],axe:['2H_Melee_Attack_Chop'],bow:['2H_Ranged_Shoot'],xbow:['2H_Ranged_Shoot'],staff:['Spellcast_Shoot'],wand:['Spellcast_Shoot'],bazooka:['2H_Ranged_Shoot'],gun:['1H_Ranged_Shoot']};
@@ -1168,7 +1168,7 @@ const monKey=t=>(t.k||'').replace(/^dg\d+_/,'').replace(/_z\d*$/,'');
 function mon3(m){const t=m.t,d=MON3[monKey(t)];if(!d)return;const sk=d[0].startsWith('sk_');
   mmGet(d[0],e=>{if(!e||m.gone||(sk&&!KK.ok))return;
     const r=THREE.SkeletonUtils.clone(e.scene);r.scale.setScalar(d[1]);const col=new THREE.Color(t.col||0xffffff);
-    m.mats=[];r.traverse(q=>{if(!q.isMesh)return;q.userData.mon=m;const mats=[].concat(q.material).map((x,i)=>{x=rimClone(x);m.mats.push(x);
+    m.mats=[];r.traverse(q=>{if(!q.isMesh)return;q.userData.mon=m;const mats=[].concat(q.material).map((x,i)=>{x=rimClone(x);if(x.emissive)m.mats.push(x);
       if(d[2]===2&&i===0)x.color.copy(col);else if(d[2]===1)x.color.lerp(col,.55);if(t.emis){x.emissive=new THREE.Color(t.col);x.emissiveIntensity=.25}return x});q.material=Array.isArray(q.material)?mats:mats[0]});
     if(sk){const hs=r.getObjectByName('handslotr'),w=t.boss?['mage','2H_Staff']:monKey(t)==='mummy'?null:['knight','1H_Sword'];
       if(hs&&w&&KK.src[w[0]]){const q=KK.src[w[0]].getObjectByName(w[1]).clone();q.visible=true;hs.add(q)}}
