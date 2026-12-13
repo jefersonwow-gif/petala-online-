@@ -60,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0f1530;color:var(--in
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #log{position:fixed;left:50%;transform:translateX(-50%);bottom:170px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;pointer-events:none;width:min(90vw,420px)}
 #log div{background:rgba(18,24,56,.85);border:1px solid rgba(232,196,106,.45);padding:4px 12px;border-radius:6px;font-size:14px;animation:fade 4s forwards;text-align:center}
-#log .gold{color:var(--gold)}
+#log .gold{color:var(--gold)}#log .pty{color:#7dff9a}body.menu #party{display:none!important}
 @keyframes fade{80%{opacity:1}to{opacity:0}}
 #hurt{position:fixed;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 120px 30px #ff1f4f;opacity:0}
 #fade{position:fixed;inset:0;background:#0f1530;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s;display:grid;place-items:center;font:700 26px Cinzel,serif;color:var(--gold)}
@@ -104,7 +104,16 @@ button.it{cursor:pointer}
 .tag.el1 em{color:#ff8a8a}.tag.el2 em{color:#d9a0ff}
 .iic{width:38px;height:38px;border-radius:9px;display:inline-grid;place-items:center;background:radial-gradient(circle at 35% 30%,#43578f,#161d3d);border:1px solid #0009;box-shadow:inset 0 0 0 1px #fff3;flex:none}.iic svg{width:32px;height:32px;overflow:visible}
 .iic.g1{box-shadow:0 0 5px 1px #6fa8ff,inset 0 0 0 1px #fff3}.iic.g2{box-shadow:0 0 7px 2px #c77dff,inset 0 0 0 1px #fff3}.iic.g3{box-shadow:0 0 9px 3px #7ff6ff,inset 0 0 0 1px #fff3;animation:shine2 1.6s infinite}
-body.clean #side,body.clean #log,body.clean #autoc{display:none!important}
+body.clean #side,body.clean #log,body.clean #autoc,body.clean #party{display:none!important}
+#party{position:fixed;left:10px;top:124px;width:min(176px,42vw);z-index:2;padding:5px 8px;font-size:12px}
+#tgt:not([hidden])~#party{top:186px}
+#party h4{margin:0 0 3px;font:700 12px Fredoka,sans-serif;color:var(--gold);display:flex;justify-content:space-between;gap:4px;cursor:pointer}
+#party .pm{display:grid;grid-template-columns:1fr auto;gap:0 4px;margin:2px 0;line-height:13px}
+#party .pm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#party .pm.off{opacity:.45}#party .pm.far b{color:#c9d3f0}
+#party .pm .hb{grid-column:1/3;height:4px;background:#000a;border-radius:2px;overflow:hidden}#party .pm .hb i{display:block;height:100%;background:linear-gradient(#7dff9a,#2a9a4a)}
+#party.min .pm{display:none}
+.tag.pty em{color:#7dff9a}
+.pxp{height:10px;border-radius:4px;background:#0b0f24;border:1px solid #6b5a2a;overflow:hidden;margin:4px 0}.pxp i{display:block;height:100%;background:linear-gradient(#9dff8a,#2aa04a)}
 #zoom svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #flash{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease-out}
 .it b{font-weight:600}.it b.rare{color:#ffb347}
@@ -158,6 +167,7 @@ body.menu #chat,body.menu #zoom,body.menu #autoc{display:none!important}
   <div id="tgn"></div>
   <div class="bar"><i id="tgh"></i><span id="tgt2"></span></div>
 </div>
+<div id="party" class="pn" hidden></div>
 <div id="side">
   <canvas id="mm" width="256" height="256"></canvas>
   <div id="mapn"></div>
@@ -474,6 +484,7 @@ function stats(){
   P.maxHp=Math.round((60+l*C.hp)*jm+h);P.maxMp=Math.round((20+l*C.mp)*jm+m);P.atk=Math.round((4+l*C.atk)*jm+a);P.def=Math.round(l*C.def*.5*jm+d);P.spd=sp;
   const ps=skLv('w_stone'),pm=skLv('m_mind');if(ps){P.maxHp=Math.round(P.maxHp*(1+.04*ps));P.def=Math.round(P.def*(1+.04*ps))}if(pm){P.atk=Math.round(P.atk*(1+.04*pm));P.maxMp=Math.round(P.maxMp*(1+.04*pm))}{const sk2=P.job?P.cls+(P.sub||'a'):'';if(sk2==='wara'||sk2==='arca'){P.atk=Math.round(P.atk*1.1);P.spd+=10}if(sk2==='warb')P.maxHp=Math.round(P.maxHp*1.15);if(sk2==='arcb')P.atk=Math.round(P.atk*1.15);if(sk2==='maga')P.atk=Math.round(P.atk*1.12);if(sk2==='magb')P.maxMp=Math.round(P.maxMp*1.25);if(sk2==='blda')P.atk=Math.round(P.atk*1.1)}
   {const pb=skLv('b_tough');if(pb){const k=1+.03*pb;P.atk=Math.round(P.atk*k);P.maxHp=Math.round(P.maxHp*k);P.def=Math.round(P.def*k)}}
+  {const pb=ptB();if(pb.atk)P.atk=Math.round(P.atk*(1+pb.atk))}
   P.next=Math.round(30*Math.pow(l,1.6));P.hp=Math.min(P.hp,P.maxHp);P.mp=Math.min(P.mp,P.maxMp);
 }
 const SKT={
@@ -1341,8 +1352,9 @@ function hitMon(m,base,nc){
 function kill(m){
   const t=m.t;m.dead=true;m.dieT=.4;sfx('mdie',t);m.resp=t.boss?90:rnd(10,16);m.hp=0;
   if(P.tgt===m){P.tgt=null;P.engage=false}
-  gainXp(Math.max(1,Math.round(t.xp*(P.lvl-t.lvl>=5?.3:1))));
-  const luck=P.cls==='bld'&&subOf()==='b'?1.5:1;
+  const bx=Math.max(1,Math.round(t.xp*(P.lvl-t.lvl>=5?.3:1))),pb=ptB(),nb=ptNear();
+  gainXp(Math.max(1,Math.round(bx*(1+pb.xp+.1*nb))));ptKill(t,m,bx);
+  const luck=(P.cls==='bld'&&subOf()==='b'?1.5:1)*(1+pb.drop);
   spawnDrop(m.x,m.z,'coin',Math.round(rnd(t.lvl*3,t.lvl*6)*(t.boss?8:1)*DROPM*(luck>1?1.3:1)));
   if(R()<(t.boss?1:.12*DROPM))spawnDrop(m.x,m.z,'pot',1);
   if(t.loot)t.loot.forEach(id=>spawnDrop(m.x,m.z,'item',ent(realId(id),Math.max(1,rollR(1)))));
@@ -1687,7 +1699,7 @@ function startGame(){
   if(TEST&&!P.gotAll)giveAll();
   skBar();if(skPts()>0)log('Você tem pontos de skill: toque em Skills','gold');
   musicStart();if(TEST)log(ONLINE?'Conta GM: moedas no máximo, kit GM e todos os mundos':'Modo teste: moedas no máximo, XP e drop x3','gold');
-  if(ONLINE){joinMap();saveNow();$('bChat').hidden=false;$('onl').hidden=false;loadStalls();loadGround();claimMail()}
+  if(ONLINE){joinMap();saveNow();$('bChat').hidden=false;$('onl').hidden=false;loadStalls();loadGround();claimMail();loadParty(true)}
 }
 setInterval(()=>{if(!menu)persist()},5000);
 addEventListener('pagehide',()=>{if(!menu){persist();if(ONLINE)saveNow()}});
@@ -1730,6 +1742,7 @@ function openMenu(){
     b.append(el('p','st',P.name+' · '+jobName()+' · nível '+P.lvl+(ONLINE?' · online':' · salvo neste aparelho')));
     const m=el('div','mnu');
     m.append(btn('Continuar jogando',closeDlg),
+      el('h3','','Grupo'),btn(PT?'Meu grupo: '+PT.name:'Grupo (jogar junto)',openParty,'alt'),
       el('h3','','Comércio'),btn('Mercado (comprar)',openMarket,'alt'),btn('Minha banca (vender)',openMyStall,'alt'),btn('Trocar itens com jogador',openTradeList,'alt'),
       el('h3','','Jogo'),btn('Trocar de personagem',()=>toTitle(false),'alt'),
       btn(musOn?'Som: ligado':'Som: desligado',()=>{$('mus').click();openMenu()},'alt'),
@@ -1992,12 +2005,12 @@ $('lgOff').onclick=()=>{$('login').hidden=true};
 $('logout').onclick=logout;
 /* ================= comércio: banquinhas, mercado, troca e itens no chão ================= */
 let stallObjs=[],TR=null,TRT=null,mailBusy=false;const gIds=new Set(),MKT_MAX=8;
-const ERRM={vendido:'Esse item já foi vendido.',propria:'Esse item é da sua própria banca.',nao_encontrado:'Não encontrado.',oferta_invalida:'Oferta inválida.'};
+const ERRM={vendido:'Esse item já foi vendido.',propria:'Esse item é da sua própria banca.',nao_encontrado:'Não encontrado.',oferta_invalida:'Oferta inválida.',ja_tem_grupo:'Você já está em um grupo.',grupo_cheio:'O grupo já tem 10 jogadores.',sem_convite:'O convite expirou. Peça um novo.',so_lider:'Só o líder pode fazer isso.',sem_grupo:'Você não está em um grupo.'};
 const errTxt=e=>{const m=(e&&e.message)||String(e);for(const k in ERRM)if(m.includes(k))return ERRM[k];return 'Não deu certo: '+m};
 const refPrice=it=>Math.max(10,Math.round((it.price||it.lvl*100)*(1+(it.r||0)*1.5)*(it.gl?1+it.gl*.5:1)));
 const MINF=[.25,.5,.9,1.2],TAX=.05;const priceRange=it=>{const r=refPrice(it);return[Math.max(1,Math.floor(r*MINF[Math.min(3,it.r||0)]*(it.gl>=3?1.5:1))),Math.min(99999999,r*50)]};
 async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
-function onlyOnline(){if(ONLINE)return true;openDlg('Comércio',(b,bt)=>{b.append(el('p','','A banquinha, o mercado e a troca entre jogadores funcionam quando o jogo está online, com login. Neste link de teste o jogo roda sem internet.'),el('p','st','Jogar item no chão funciona também offline: abra a Mochila, escolha o item e toque em Jogar no chão.'));bt.append(btn('Fechar',closeDlg,'alt'))});return false}
+function onlyOnline(tt){if(ONLINE)return true;openDlg(tt||'Comércio',(b,bt)=>{b.append(el('p','',tt==='Grupo'?'O grupo funciona quando o jogo está online, com login: entre pelo site do jogo.':'A banquinha, o mercado e a troca entre jogadores funcionam quando o jogo está online, com login. Neste link de teste o jogo roda sem internet.'));if(tt!=='Grupo')b.append(el('p','st','Jogar item no chão funciona também offline: abra a Mochila, escolha o item e toque em Jogar no chão.'));bt.append(btn('Fechar',closeDlg,'alt'))});return false}
 function room(n){if(capN()-P.inv.length>=(n||1))return true;log('Mochila cheia');return false}
 function itemRow(e,extra){const it=itemOf(e),r=el('div','it');r.append(icon(it,Math.max(it.r,it.gl?Math.min(3,it.gl):0)),nameEl(it),el('small','',(extra?extra+' · ':'')+desc(it)));return r}
 async function claimMail(){if(!ONLINE||menu||mailBusy||!me)return;mailBusy=true;
@@ -2093,6 +2106,8 @@ async function gotTrade(p){if(!p)return;
   if(p.k==='gnd')return loadGround();
   if(p.k==='gtk'){for(let i=drops.length-1;i>=0;i--)if(drops[i].gid===p.id){world.remove(drops[i].m);drops.splice(i,1)}return}
   if(!me||p.to!==me.id)return;
+  if(p.k==='pinv')return gotPInv(p);
+  if(p.k==='pno')return log(p.name+' recusou o convite do grupo');
   if(p.k==='req'){if(menu||TR)return tSend({k:'no',to:p.from,name:P.name});sfx('rare');
     openDlg('Pedido de troca',(b,bt)=>{b.append(el('p','',p.name+' quer trocar itens com você.'));
       bt.append(btn('Aceitar',async()=>{const {data,error}=await sb.from('trades').insert({a_user:me.id,a_slot:CS,a_name:P.name,b_user:p.from,b_slot:p.slot|0,b_name:String(p.name||'?').slice(0,14)}).select('id').single();
@@ -2131,6 +2146,81 @@ async function confirmTrade(){if(!TR||!TR.row)return;const row=TR.row,S=side(row
 async function finishTrade(row){if(!TR||TR.done)return;TR.done=1;const S=side(row);
   for(const e of row[S.my+'_items']){const k=P.inv.indexOf(e);if(k>=0)P.inv.splice(k,1)}P.coins=Math.max(0,P.coins-row[S.my+'_coins']);
   endTrade();closeDlg();persist();await saveNow();log('Troca concluída com '+row[S.ot+'_name']+'!','gold');sfx('rare');fx(P.x,P.z,0xffd34d,3);claimMail()}
+/* ================= grupo (party) ================= */
+var PT=null;let pchan=null,pchanOk=false,ptPts=0,ptKills=0,ptAsk=null;const PST={};
+const PMAX=10,PLMAX=20,pNeed=l=>60*l*l;
+function ptB(){const L=PT?PT.lvl:0;return{xp:.03*L,drop:.02*L,atk:.01*L}}
+const pSend=p=>{if(pchanOk)pchan.send({type:'broadcast',event:'p',payload:p})};
+function ptNear(){if(!PT||!ONLINE)return 0;let n=0;for(const id in PT.mem){if(id===me.id)continue;const o=others.get(id);if(o&&Math.hypot(o.x-P.x,o.z-P.z)<60)n++}return Math.min(5,n)}
+function ptKill(t,m,bx){if(!PT||!ONLINE)return;ptPts+=Math.max(1,t.lvl)*(t.boss?10:t.elite?2:1);ptKills++;pSend({k:'kill',id:me.id,map:CUR,x:Math.round(m.x),z:Math.round(m.z),xp:bx})}
+async function loadParty(quiet){
+  if(!ONLINE||!me)return;
+  const {data:mr}=await sb.from('party_members').select('party_id').eq('user_id',me.id).maybeSingle();
+  if(!mr){if(PT){const old=PT.name;PT=null;ptDrop();if(!quiet)log('Você não está mais no grupo '+old)}drawParty();stats();return}
+  const [{data:pr},{data:ms}]=await Promise.all([sb.from('parties').select('*').eq('id',mr.party_id).single(),sb.from('party_members').select('*').eq('party_id',mr.party_id).order('joined_at')]);
+  if(!pr)return;const was=PT,lv0=PT?PT.lvl:0;
+  PT={id:pr.id,name:pr.name,leader:pr.leader,lvl:pr.lvl,xp:+pr.xp,kills:+pr.kills,list:ms||[],mem:{}};for(const r of PT.list)PT.mem[r.user_id]=r;
+  if(was&&pr.lvl>lv0)ptLvlUp();
+  if(!pchan||pchan.pid!==PT.id)ptJoin();
+  for(const o of others.values())o.tag.classList.toggle('pty',!!PT.mem[o.id]);
+  stats();drawParty();
+}
+function ptLvlUp(){log('O grupo '+PT.name+' subiu para o nível '+PT.lvl+'! Bônus: +'+Math.round(ptB().xp*100)+'% XP, +'+Math.round(ptB().drop*100)+'% drop, +'+Math.round(ptB().atk*100)+'% ataque','gold');sfx('lvl');fx(P.x,P.z,0x7dff9a,5)}
+function ptDrop(){if(pchan){try{sb.removeChannel(pchan)}catch(e){}pchan=null}pchanOk=false;for(const k in PST)delete PST[k];for(const o of others.values())o.tag.classList.remove('pty')}
+async function ptJoin(){ptDrop();if(!PT)return;try{await sb.realtime.setAuth()}catch(e){}
+  const c=sb.channel('petala:party:'+PT.id,{config:{private:true,broadcast:{self:false}}});c.pid=PT.id;pchan=c;
+  c.on('broadcast',{event:'p'},({payload})=>{if(pchan===c)gotP(payload)})
+   .subscribe(st=>{if(pchan!==c)return;if(st==='SUBSCRIBED'){pchanOk=true;ptStatus(1)}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){pchanOk=false;setTimeout(()=>{if(pchan===c)ptJoin()},5000)}})}
+function ptStatus(f){pSend({k:'st',id:me.id,n:P.name,c:P.cls,l:P.lvl,hp:Math.round(P.hp),mh:P.maxHp,map:CUR,dead:P.dead?1:0,f:f?1:0})}
+function gotP(p){if(!p||!PT||!me||p.id===me.id)return;
+  if(p.k==='st'){PST[p.id]={...p,t:performance.now()};if(!PT.mem[p.id]||p.f)loadParty(true);drawParty()}
+  else if(p.k==='kill'){if(P.dead||p.map!==CUR||!PT.mem[p.id])return;if(Math.hypot(p.x-P.x,p.z-P.z)>60)return;
+    const n=Math.max(1,Math.round((+p.xp||0)*.5*(1+ptB().xp)));gainXp(Math.min(n,P.next));}
+  else if(p.k==='chat'){const t=String(p.t||'').slice(0,80);if(t)log('[Grupo] '+String(p.n||'?').slice(0,14)+': '+t,'pty');const o=others.get(p.id);if(o)bubble(o.tag,t)}
+  else if(p.k==='ref')loadParty();
+  else if(p.k==='kick'&&p.to===me.id){loadParty()}}
+async function ptFlush(){if(!PT||!ONLINE)return;const n=ptPts,k=ptKills;ptPts=0;ptKills=0;
+  try{const r=await rpc('party_xp',{p_n:n,p_kills:k,p_slot:CS,p_pname:P.name,p_cls:P.cls,p_lvl:P.lvl});
+    if(!r){loadParty();return}
+    const up=r.lvl>PT.lvl;PT.lvl=r.lvl;PT.xp=+r.xp;PT.kills=+r.kills;if(up){ptLvlUp();stats();pSend({k:'ref',id:me.id})}drawParty()}
+  catch(e){ptPts+=n;ptKills+=k}}
+setInterval(()=>{if(PT&&ONLINE&&!menu){ptStatus();if(ptPts)ptFlush()}},5000);
+setInterval(()=>{if(ONLINE&&me&&!menu)loadParty(false)},20000);
+const CLSN={war:'Guerreiro',arc:'Arqueiro',mag:'Mago',bld:'Construtor'};
+function drawParty(){const box=$('party');if(!PT||!ONLINE){box.hidden=true;return}box.hidden=false;
+  const now=performance.now(),mn=box.classList.contains('min');box.innerHTML='';
+  const h=el('h4');h.append(el('span','',PT.name+' · Nv '+PT.lvl),el('span','',mn?'▸ '+PT.list.length:'▾'));h.onclick=()=>{box.classList.toggle('min');drawParty()};box.append(h);
+  for(const r of PT.list){if(r.user_id===me.id)continue;const st=PST[r.user_id],on=st&&now-st.t<15000,far=on&&st.map!==CUR,row=el('div','pm'+(on?'':' off')+(far?' far':''));
+    row.append(el('b','',(r.user_id===PT.leader?'★ ':'')+(st?st.n:r.name)),el('small','',on?(far?MAPS[st.map]?MAPS[st.map].n.split(' ')[0]:'?':'Nv '+st.l):'fora'));
+    const hb=el('div','hb'),i=el('i');i.style.width=(on&&!st.dead?Math.max(0,Math.min(100,st.hp/st.mh*100)):0)+'%';hb.append(i);row.append(hb);box.append(row)}
+  if(PT.list.length<2)box.append(el('small','','Convide amigos em Menu → Grupo'))}
+function openParty(){if(!onlyOnline('Grupo'))return;
+  if(!PT){openDlg('Grupo',(b,bt)=>{
+    b.append(el('p','','Monte um grupo com até 10 jogadores. Quem mata monstros perto dos amigos divide XP com eles, e cada monstro derrotado faz o grupo evoluir.'),
+      el('p','st','Cada nível do grupo dá a todos: +3% de XP, +2% de chance de drop e +1% de ataque (até o nível '+PLMAX+'). Lutar perto dos amigos dá +10% de XP por amigo.'));
+    const inp=el('input','dlgin');inp.maxLength=20;inp.placeholder='Nome do grupo';inp.value=P.name+' & amigos';b.append(inp);
+    bt.append(btn('Criar grupo',async()=>{try{await rpc('party_create',{p_name:inp.value.trim()||'Grupo',p_slot:CS,p_pname:P.name,p_cls:P.cls,p_lvl:P.lvl});closeDlg();await loadParty();log('Grupo '+PT.name+' criado! Convide amigos pelo Menu → Grupo','gold');sfx('rare');openParty()}catch(e){log(errTxt(e))}}),btn('Fechar',closeDlg,'alt'))});return}
+  openDlg('Grupo: '+PT.name,(b,bt)=>{const lead=PT.leader===me.id,pb=ptB();
+    b.append(el('p','','Nível do grupo: '+PT.lvl+(PT.lvl>=PLMAX?' (máximo)':'')+' · '+PT.kills+' monstros derrotados juntos'));
+    if(PT.lvl<PLMAX){const x=el('div','pxp'),i=el('i');i.style.width=Math.min(100,PT.xp/pNeed(PT.lvl)*100)+'%';x.append(i);b.append(x,el('small','st','Evolução: '+PT.xp+' / '+pNeed(PT.lvl)+' (monstros mais fortes e chefes valem mais)'))}
+    b.append(el('p','st','Bônus para todos: +'+Math.round(pb.xp*100)+'% XP · +'+Math.round(pb.drop*100)+'% drop · +'+Math.round(pb.atk*100)+'% ataque. Para falar só com o grupo, escreva /g antes da mensagem no chat.'));
+    b.append(el('h3','','Membros ('+PT.list.length+'/'+PMAX+')'));const list=el('div','list'),now=performance.now();
+    for(const r of PT.list){const st=PST[r.user_id],on=r.user_id===me.id||(st&&now-st.t<15000),row=el('div','it');
+      row.append(skIcon({ic:ATKI[r.cls]||'sword',col:CLSC[r.cls]||0x888888}),el('b','',(r.user_id===PT.leader?'★ ':'')+r.name+(r.user_id===me.id?' (você)':'')),
+        el('small','',(CLSN[r.cls]||'')+' · Nv '+(st?st.l:r.lvl)+' · '+(on?(r.user_id===me.id?MAPS[CUR].n:st&&MAPS[st.map]?MAPS[st.map].n:''):'desconectado')));
+      if(lead&&r.user_id!==me.id){const bx=el('span','bx');bx.append(btn('Tirar',async()=>{try{await rpc('party_kick',{p_user:r.user_id});pSend({k:'kick',id:me.id,to:r.user_id});await loadParty();openParty()}catch(e){log(errTxt(e))}},'sm alt'));row.append(bx)}
+      list.append(row)}
+    b.append(list);
+    if(PT.list.length<PMAX){b.append(el('h3','','Convidar quem está neste mundo'));const il=el('div','list');let n=0;
+      for(const o of others.values()){if(!o.L||PT.mem[o.id])continue;n++;const r=el('div','it');r.append(skIcon({ic:ATKI[o.L.c]||'sword',col:CLSC[o.L.c]||0x888888}),el('b','',o.L.n||'?'),el('small','','Nível '+(o.L.l||1)));
+        const bx=el('span','bx');bx.append(btn('Convidar',async()=>{try{await rpc('party_invite',{p_user:o.id});tSend({k:'pinv',to:o.id,from:me.id,pid:PT.id,pn:PT.name,name:P.name,pl:PT.lvl,pc:PT.list.length});log('Convite enviado para '+o.L.n)}catch(e){log(errTxt(e))}},'sm'));r.append(bx);il.append(r)}
+      if(!n)il.append(el('p','st','Ninguém de fora do grupo neste mundo agora. Peça para seus amigos virem para o mesmo mundo que você.'));b.append(il)}
+    bt.append(btn('Sair do grupo',()=>{openDlg('Sair do grupo?',(b2,bt2)=>{b2.append(el('p','','Você vai sair do grupo '+PT.name+'.'+(PT.list.length===1?' Como você é o último, o grupo será desfeito.':'')));
+      bt2.append(btn('Sair',async()=>{try{await rpc('party_leave');pSend({k:'ref',id:me.id});await loadParty(true);closeDlg();log('Você saiu do grupo')}catch(e){log(errTxt(e))}}),btn('Voltar',openParty,'alt'))})},'alt'),btn('Fechar',closeDlg,'alt'))})}
+function gotPInv(p){if(menu||ptAsk||PT){if(PT||menu)tSend({k:'pno',to:p.from,name:P.name});return}ptAsk=p;sfx('rare');
+  openDlg('Convite de grupo',(b,bt)=>{b.append(el('p','',String(p.name||'?').slice(0,14)+' convidou você para o grupo '+String(p.pn||'').slice(0,20)+' (nível '+(p.pl|0)+', '+(p.pc|0)+' jogadores).'),el('p','st','Em grupo vocês dividem XP perto uns dos outros e o grupo evolui a cada monstro derrotado.'));
+    bt.append(btn('Entrar no grupo',async()=>{ptAsk=null;try{await rpc('party_join',{p_id:p.pid,p_slot:CS,p_pname:P.name,p_cls:P.cls,p_lvl:P.lvl});closeDlg();await loadParty(true);pSend({k:'ref',id:me.id});log('Você entrou no grupo '+PT.name+'!','gold');sfx('lvl')}catch(e){closeDlg();log(errTxt(e))}}),
+      btn('Recusar',()=>{ptAsk=null;tSend({k:'pno',to:p.from,name:P.name});closeDlg()},'alt'))})}
 function lookData(){return {n:P.name,c:P.cls,l:P.lvl,hr:P.hair,sk:P.skin,eq:P.eq,s:CS}}
 function netLook(){if(!chanOk)return;const k=JSON.stringify(lookData());if(k===lastLook)return;lastLook=k;chan.track(lookData())}
 async function joinMap(){
@@ -2157,7 +2247,7 @@ function syncPresence(){
     if(!o){const tag=document.createElement('div');tag.className='tag pl';tag.innerHTML='<span class="bub" hidden></span><em></em>';$('tags').appendChild(tag);
       o={id,x:2+rnd(-2,2),z:6+rnd(-2,2),ry:0,tx:0,tz:0,tr:0,mv:0,sw:0,walk:0,tag,seen:performance.now(),k:'',av:null};o.tx=o.x;o.tz=o.z;others.set(id,o);log((L.n||'Alguém')+' entrou neste mundo')}
     if(o.k!==k){if(o.av)world.remove(o.av.root);o.av=makeAvatar(L);o.k=k}
-    o.L=L;o.tag.querySelector('em').textContent=(o.av.gm?'[GM] ':'')+(L.n||'?')+' · Nv '+(L.l||1);
+    o.L=L;o.tag.classList.toggle('pty',!!(PT&&PT.mem[id]));o.tag.querySelector('em').textContent=(o.av.gm?'[GM] ':'')+(L.n||'?')+' · Nv '+(L.l||1);
   }
   for(const id of [...others.keys()])if(!seen.has(id)){const o=others.get(id);log(o.tag.querySelector('em').textContent.split(' · ')[0]+' saiu deste mundo');dropOther(id)}
   $('onl').textContent=(others.size+1)+(others.size?' jogadores':' jogador')+' neste mundo';
@@ -2167,7 +2257,8 @@ function gotPos(p){const o=p&&others.get(p.id);if(!o)return;const fresh=performa
 function bubble(tag,txt){const b=tag.querySelector('.bub');b.textContent=txt;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},6000)}
 function gotChat(p){const o=p&&others.get(p.id);const t=String(p&&p.t||'').slice(0,80);if(!t)return;const n=o?o.tag.querySelector('em').textContent.split(' · ')[0]:'Alguém';log(n+': '+t);if(o)bubble(o.tag,t)}
 $('bChat').onclick=()=>{const f=$('chat');f.hidden=!f.hidden;if(!f.hidden)$('chatIn').focus()};
-$('chat').addEventListener('submit',e=>{e.preventDefault();const t=$('chatIn').value.trim().slice(0,80);if(!t||!chanOk)return;chan.send({type:'broadcast',event:'chat',payload:{id:me.id,t}});log('Você: '+t);bubble(meTag.el,t);$('chatIn').value='';$('chat').hidden=true});
+$('chat').addEventListener('submit',e=>{e.preventDefault();const t=$('chatIn').value.trim().slice(0,80);if(/^\/g\s/i.test(t)&&PT){const g=t.slice(3).trim();if(g){pSend({k:'chat',id:me.id,n:P.name,t:g});log('[Grupo] Você: '+g,'pty')}$('chatIn').value='';$('chat').hidden=true;return}
+  if(!t||!chanOk)return;chan.send({type:'broadcast',event:'chat',payload:{id:me.id,t}});log('Você: '+t);bubble(meTag.el,t);$('chatIn').value='';$('chat').hidden=true});
 if(!meTag.el.querySelector('.bub'))meTag.el.insertAdjacentHTML('afterbegin','<span class="bub" hidden></span>');
 let lpx=0,lpz=0;
 function netFrame(dt,now){
