@@ -728,6 +728,7 @@ const moonSpr=new THREE.Sprite(new THREE.SpriteMaterial({map:radTex([[0,'#f4f6ff
 const stars=(()=>{const n=500,a=new Float32Array(n*3);for(let k=0;k<n;k++){const u=Math.random()*Math.PI*2,v=Math.random()*.95+.05,r=330,c=Math.sqrt(1-v*v);a[k*3]=Math.cos(u)*c*r;a[k*3+1]=v*r;a[k*3+2]=Math.sin(u)*c*r}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false,toneMapped:false}))})();
 for(const o of [sunSpr,moonSpr,stars]){o.renderOrder=-1;o.frustumCulled=false;scene.add(o)}
+const anLit={value:new THREE.Color(1,1,1)};
 const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 function dayHour(){return dayOv!=null?dayOv:(Date.now()/1000/DAYLEN%1)*24}
 function dayTick(tx,ty,tz){
@@ -740,7 +741,7 @@ function dayTick(tx,ty,tz){
   if(DAYB.on)_ld.set(Math.cos(A)*Math.cos(E),Math.sin(E),Math.sin(A)*Math.cos(E));else _ld.set(20,35,12).normalize();
   sun.position.set(tx+_ld.x*42,ty+_ld.y*42,tz+_ld.z*42);sun.target.position.set(tx,ty,tz);
   sun.color.copy(SUNC).lerp(DUSKC,u).lerp(MOONC,n);sun.intensity=.98*(1-n)+.3*n-.14*u;
-  hemi.color.copy(HEMC).lerp(HEMN,n);hemi.intensity=DAYB.hI*(1-.45*n);
+  hemi.color.copy(HEMC).lerp(HEMN,n);hemi.intensity=DAYB.hI*(1-.45*n);anLit.value.copy(tint).multiplyScalar((1-.4*n)*Math.min(1,DAYB.hI/.92+.08));
   lamp.intensity=Math.max(n*2,u*1.2);lamp.position.set(tx,ty+2.6,tz);
   const cp=cam.position,ce=Math.max(-.2,el);
   sunSpr.visible=DAYB.on&&el>-.1;if(sunSpr.visible){_sd.set(Math.cos(az)*Math.cos(Math.asin(ce)),ce,Math.sin(az)*Math.cos(Math.asin(ce)));sunSpr.position.copy(cp).addScaledVector(_sd,300);sunSpr.material.color.copy(SUNC).lerp(DUSKC,u)}
@@ -1013,7 +1014,7 @@ function kkLoad(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils||location.protocol=
     if(k==='anims'){for(const c of g.animations)KK.clips[c.name]=c}
     else{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material;if(m.map)m.map.encoding=THREE.LinearEncoding;o.material=rimify(new THREE.MeshToonMaterial({map:m.map,color:0xffffff,gradientMap:toonG,skinning:!!o.isSkinnedMesh}))}});KK.src[k]=g.scene}
     if(++KK.n===all.length&&!KK.fail){KK.ok=true;kkReady()}},undefined,()=>{KK.fail++})}
-function kkReady(){try{for(const m of mons)if(!m.mx)mon3(m);buildHero();for(const o of others.values())o.k='';if(chanOk)syncPresence();if(menu){drawCreate();buildMap(CUR)}}catch(e){console.warn('kk',e)}}
+function kkReady(){try{for(const m of mons)if(!m.mx)mon3(m);buildHero();for(const o of others.values())o.k='';if(chanOk)syncPresence();if(menu){drawCreate();buildMap(CUR)}else npcRebuild()}catch(e){console.warn('kk',e)}}
 const WFXT=[null,'Aço leve e rápido','Sol: +8% de chance de crítico','Gelo: pode deixar o monstro lento','Fogo: pode queimar o monstro por 3 s','Luz: cura um pouco a cada golpe','Abismo: pode dar golpe sombrio (+60%)','Tempestade: pode soltar raio em outro monstro','GM: todos os efeitos'];
 const WANCH={sword:.62,axe:.88,staff:.93,wand:.92,xbow:.5,bow:.5,hammer:1.02,bazooka:1,gun:.7};
 function wDeco(t,u){
@@ -1074,6 +1075,60 @@ function kkPerson(o,parent){
 }
 const ATKA={sword:['1H_Melee_Attack_Slice_Diagonal','1H_Melee_Attack_Chop'],hammer:['1H_Melee_Attack_Chop'],axe:['2H_Melee_Attack_Chop'],bow:['2H_Ranged_Shoot'],xbow:['2H_Ranged_Shoot'],staff:['Spellcast_Shoot'],wand:['Spellcast_Shoot'],bazooka:['2H_Ranged_Shoot'],gun:['1H_Ranged_Shoot']};
 const classHatOf=(cls,sub,male)=>cls==='war'?(male?(sub==='b'?'barbarian':'knight'):null):cls==='mag'?'mage':null;
+/* ================= personagens anime (modelos de exemplo do VRoid, licença livre CC0) ================= */
+const STARTB=['b_tunic','b_green','b_robe1','b_work'];
+const AN={ok:false,src:{},st:{},clips:{},cl:{},t:0},ANS=1.75;
+const ANL={f:[['vita','Guardiã'],['vivi','Camponesa'],['victoria','Princesa'],['shibu','Estudante'],['shino','Colegial'],['yami','Elfa'],['neko','Gatinha']],m:[['fumi','Estudante'],['kai','Aventureiro'],['basem','Aprendiz']]};
+const ANDEF={f:{war:'vita',arc:'vivi',mag:'victoria',bld:'shibu'},m:{war:'fumi',arc:'kai',mag:'kai',bld:'basem'}},ANHAIR={basem:'kai'};
+const ANMAP={Idle:'idle',Running_A:'run',Walking_A:'walk',Sit_Chair_Idle:'sit',Death_A:'death',Death_A_Pose:'deathPose',Hit_A:'hit','1H_Melee_Attack_Slice_Diagonal':'slash','1H_Melee_Attack_Chop':'slash','2H_Melee_Attack_Chop':'slash','2H_Melee_Attack_Spin':'spin','2H_Ranged_Shoot':'shoot','1H_Ranged_Shoot':'shoot',Spellcast_Shoot:'cast',Spellcast_Long:'cast',Cheer:'dance'};
+const toonAn=(()=>{const n=64,a=new Uint8Array(n*3);for(let k=0;k<n;k++){const d=(k+.5)/n*2-1,e=Math.min(1,Math.max(0,(d+.16)/.22)),v=.6+.4*e*e*(3-2*e);a[k*3]=a[k*3+1]=a[k*3+2]=Math.round(255*v)}
+  const t=new THREE.DataTexture(a,n,1,THREE.RGBFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t})();
+const anLook=o=>{if(o.look)return o.look;const sx=o.male?'m':'f',L=ANL[sx];return o.face&&L.some(q=>q[0]===o.face)?o.face:ANDEF[sx][o.cls]||L[0][0]};
+/* carrega só os modelos que aparecem; quando um chega, refaz quem estava esperando */
+function anNeed(k){if(AN.src[k])return AN.src[k];if(!AN.ok||AN.st[k])return null;AN.st[k]=1;
+  new THREE.GLTFLoader().load('models/an/'+k+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh&&o.material.map){o.material.map.encoding=THREE.LinearEncoding;g.scene.userData.map=o.material.map}});AN.src[k]=g.scene;AN.st[k]=2;clearTimeout(AN.t);AN.t=setTimeout(kkReady,250)},undefined,()=>{AN.st[k]=3});return null}
+function anLoad(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils||location.protocol==='about:')return;
+  new THREE.GLTFLoader().load('models/an/anims.glb',g=>{for(const c of g.animations)AN.clips[c.name]=c;AN.ok=true;kkReady()},undefined,()=>{})}
+const anReady=o=>{if(!AN.ok)return false;const k=anLook(o),a=anNeed(k),h=ANHAIR[k]?anNeed(ANHAIR[k]):1;return !!(a&&h)};
+function anClips(k){if(AN.cl[k])return AN.cl[k];const hy=AN.src[k].userData.hipY,o=AN.cl[k]={};
+  for(const n in AN.clips){const c=AN.clips[n];o[n]=new THREE.AnimationClip(n,c.duration,c.tracks.map(t=>/\.position$/.test(t.name)?new THREE.VectorKeyframeTrack(t.name,t.times,Array.from(t.values,v=>v*hy)):t))}return o}
+function anMat(map,sk,U,X){const m=new THREE.MeshToonMaterial({map,gradientMap:toonAn,alphaTest:.5,side:THREE.DoubleSide,skinning:sk,vertexColors:true});
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,X||{uCut:{value:1e3}});
+    sh.uniforms.anLit=anLit;sh.vertexShader='varying float vHy;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHy=position.y;');
+    sh.fragmentShader='uniform vec3 uSkin,uHair,uCloth,rimC,anLit;uniform float uClothK,rimK,uCut;varying float vHy;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','if(vHy>uCut)discard;\n#include <clipping_planes_fragment>')
+      .replace('#include <color_fragment>','#ifdef USE_COLOR\n{vec3 mk=vColor;float lc=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb*=mix(vec3(1.),uSkin,mk.r)*mix(vec3(1.),uHair,mk.b);diffuseColor.rgb=mix(diffuseColor.rgb,uCloth*(lc*1.15+.16),uClothK*mk.g);}\n#endif')
+      .replace('#include <tonemapping_fragment>','{float fr=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);gl_FragColor.rgb=mix(gl_FragColor.rgb,diffuseColor.rgb*anLit,.6)+rimC*anLit*pow(fr,3.0)*rimK;}\n#include <tonemapping_fragment>')};
+  m.customProgramCacheKey=()=>'an'+(sk?1:0);m.userData.rim=1;return m}
+const ANHT={helm:[2.22,1.05,.012],fur:[2.22,1.05,.012],witch:[2.6,1.24,-.04],top:[2.62,1.24,-.04],hood:[1.8,1.24,-.04]};
+const ANSLOT={R:[.01367,.70693,.70699,-.0152],L:[-.01367,.70693,.70699,.0152]};
+function anPerson(o,parent){
+  const lk=anLook(o),src=AN.src[lk],M=src.userData,root=THREE.SkeletonUtils.clone(src),SC=ANS*Math.pow(1.62/M.h,.6);root.scale.setScalar(SC);
+  const g=new THREE.Group();g.add(root);(parent||world).add(g);
+  const c3=h=>new THREE.Color(h),sk0=c3(SKINS[0]),skc=c3(o.skin!=null?o.skin:SKINS[0]),hc=c3(o.hair!=null?o.hair:M.hairCol);
+  const U={uSkin:{value:new THREE.Color(Math.min(1,skc.r/sk0.r),Math.min(1,skc.g/sk0.g),Math.min(1,skc.b/sk0.b))},uHair:{value:hc.multiplyScalar(1.3)},uCloth:{value:c3(o.tunic!=null?o.tunic:0xffffff)},
+    uClothK:{value:o.tunicSet&&o.tunic!=null?(o.clothK||.62):0},rimC:{value:c3(0xfff4dd)},rimK:{value:.3}};
+  const mb=anMat(M.map,true,U),mats=[mb];let hairN=null;
+  root.traverse(q=>{if(!q.isMesh)return;q.castShadow=true;q.frustumCulled=false;if(q.isSkinnedMesh)q.material=mb;else hairN=q});
+  const B=n=>root.getObjectByName('J_Bip_'+n),hb=B('C_Head'),ch=B('C_UpperChest');
+  const hk=o.hairS&&AN.src[o.hairS]?o.hairS:ANHAIR[lk]||lk,hsrc=AN.src[hk],fh=M.faceMax[1]-M.faceMin[1],HT=ANHT[o.hat]||[0,1.24,.004],hatK=fh/1.2*HT[1],hatY=(M.faceMin[1]+M.faceMax[1])/2+HT[2]-2.12*hatK,hcut=HT[0]?hatY+HT[0]*hatK:1e3,cutU={uCut:{value:hcut}};
+  if(hairN&&hk!==lk){hairN.parent.remove(hairN);hairN=null}
+  if(hk!==lk&&hsrc){const hm0=hsrc.getObjectByName('Hair');if(hm0){const HM=hsrc.userData,k=(M.faceMax[1]-M.faceMin[1])/(HM.faceMax[1]-HM.faceMin[1]);hairN=new THREE.Mesh(hm0.geometry,null);hairN.scale.setScalar(k);
+      hairN.position.set(0,M.faceMax[1]-HM.faceMax[1]*k,(M.faceMin[2]+M.faceMax[2])/2-(HM.faceMin[2]+HM.faceMax[2])/2*k);hairN.castShadow=true;hairN.frustumCulled=false;hb.add(hairN);hairN.userData.map=HM.map;cutU.uCut.value=hcut>99?1e3:(hcut-hairN.position.y)/k}}
+  if(hairN){const mh=anMat(hairN.userData.map||M.map,false,U,cutU);hairN.material=mh;mats.push(mh)}
+  const slot=(s,k)=>{const n=root.getObjectByName('slot'+s);n.quaternion.fromArray(ANSLOT[s]);n.scale.setScalar(k/SC);return n},hs=slot('R',.86),hl=slot('L',.66);
+  if(o.weapon){const it=o.weapon,wt=it.wt&&WT[it.wt]?it.wt:DEFWT[o.cls],W=kkWeaponObj(it,wt,o.cls);hs.add(W.main);if(W.off)hl.add(W.off)}
+  if(o.hat){const hg=new THREE.Group();hatParts(hg,o);hg.scale.setScalar(hatK);hg.position.set(0,hatY,(M.faceMin[2]+M.faceMax[2])/2-.03);hb.add(hg)}
+  if(o.cape!=null){const cg=new THREE.Group();cg.position.set(0,.06,-.085);cg.rotation.x=.1;ch.add(cg);part(G.box,gm(o.cape,o.rb),0,-.36,0,.4,.78,.018,cg);part(G.box,gm(o.cape,o.rb),0,.02,.02,.34,.07,.1,cg)}
+  let wings=null;if(o.wing){const wg=new THREE.Group();wg.scale.setScalar(.92/SC);wg.position.set(0,.02,-.02);ch.add(wg);wings=wingsOn(wg,o.wing,o.wingCol,o.ra,.95,.1,-.17)}
+  const CL=anClips(lk),mixer=new THREE.AnimationMixer(root),acts={};let cur=null,once=null;
+  const act=n=>{n=ANMAP[n]||n;if(!acts[n]&&CL[n])acts[n]=mixer.clipAction(CL[n]);return acts[n]};
+  const kk={mixer,an:1,play(n,fade,loop){const a=act(n);if(!a||cur===a&&!loop)return;if(loop===false){a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}else a.setLoop(THREE.LoopRepeat);
+      a.enabled=true;a.play();if(cur&&cur!==a)a.crossFadeFrom(cur,fade==null?.18:fade,false);else a.setEffectiveWeight(1);cur=a;cur.kn=n},
+    oneShot(n,base,sp){const a=act(n);if(!a)return;once={a,base,t:a.getClip().duration/(sp||1)};a.timeScale=sp||1;this.play(n,.08,false)},
+    tick(dt,base){mixer.update(dt);root.position.y=cur&&cur.kn==='Sit_Chair_Idle'?-.62:0;if(once){once.t-=dt;if(once.t>0)return;once.a.timeScale=1;once=null}if(base)this.play(base)},busy:()=>!!once,name:()=>cur&&cur.kn,mats};
+  kk.play('Idle',0);kkMix.push(kk);
+  const D=()=>new THREE.Group();return {g,lL:D(),lR:D(),aL:D(),aR:D(),wings,kk,root,an:lk};
+}
 function buildHero(){
   pulses=[];
   const pos=hero?hero.g.position.clone():null,ry=hero?hero.g.rotation.y:0;
@@ -1081,7 +1136,9 @@ function buildHero(){
   const E=s=>itemOf(P.eq[s]),b=E('b'),h=E('h'),f=E('f'),n=E('n'),a=E('a'),m=E('m');
   const PO={skin:P.skin,hair:P.hair,tunic:b?b.col:0xd9cfc0,style:b?b.style:'tunic',cape:b&&b.cape,rb:b&&(b.gm?0:b.r),pants:b&&b.gm?0xffd000:0x3a3355,boots:f?f.col:P.skin,rf:f&&f.r,
     hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,ngem:n&&n.gem&&IT[n.gem].col,ngl:n&&n.gl,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,male:P.sex==='m',eye:P.hair===0x2a2a3a?0x3a6fd0:P.hair};
-  if(KK.ok){hero=kkPerson(Object.assign(PO,{cls:P.cls,sub:P.job?P.sub||'a':null,face:P.face,tunicSet:!!b&&b.id!=='b_tunic',weapon:E('w'),classHat:h?null:classHatOf(P.cls,P.job?P.sub||'a':null,P.sex==='m')}),scene)}
+  const HO=Object.assign(PO,{cls:P.cls,sub:P.job?P.sub||'a':null,face:P.face,hairS:P.hs,tunicSet:!!b&&b.id!=='b_tunic',weapon:E('w'),classHat:h?null:classHatOf(P.cls,P.job?P.sub||'a':null,P.sex==='m')});
+  if(anReady(HO)){HO.tunicSet=!!b&&!STARTB.includes(b.id);hero=anPerson(HO,scene)}
+  else if(KK.ok){hero=kkPerson(HO,scene)}
   else{hero=person(PO,scene);addWeapon(hero.aR,E('w'))}
   const acc=(arm,it,y,sc)=>{if(!it)return;const t=new THREE.Mesh(G.halo,gm(it.col,it.r));t.rotation.x=Math.PI/2;t.position.set(0,y,0);t.scale.setScalar(sc);arm.add(t);
     if(it.gem){const gc=IT[it.gem].col,q=part(G.oct,new THREE.MeshBasicMaterial({color:gc}),0,y,.13,.06,.08,.06,arm);q.castShadow=false;const sp=glowSprite(gc,.5+it.gl*.25);sp.material.opacity=.5+it.gl*.08;sp.position.set(0,-.72,.13);arm.add(sp);pulses.push({o:sp,b:.5+it.gl*.25,sp:2+it.gl})}};
@@ -1217,10 +1274,15 @@ function addExtra(){const sp=MAPS[CUR].spawns.filter(s=>!MT[s[0]].boss);if(!sp.l
 /* ================= mapas ================= */
 let spinners=[],tags3=[],bang=null,bangR=null,sky=null,clouds=[];
 function addTag(txt,x,y,z){const e=document.createElement('div');e.className='tag npc';e.innerHTML='<em></em>';e.firstChild.textContent=txt;$('tags').appendChild(e);return {el:e,x,y,z}}
+function npcBody(id,o){const A=Object.assign({},o,NPCK[id]||{},NPCA[id]||{});const p=anReady(A)?anPerson(A):KK.ok?kkPerson(Object.assign({},o,NPCK[id]||{})):person(o);if(p.kk)p.kk.npc=1;return p}
+/* troca o corpo dos moradores quando um modelo novo termina de carregar */
+function npcRebuild(){for(const n of npcs){if(!n.o||!n.p||n.p.an||!n.g.parent)continue;const A=Object.assign({},n.o,NPCK[n.id]||{},NPCA[n.id]||{});if(!anReady(A))continue;
+    const i=clickables.indexOf(n.g);world.remove(n.g);kkMix=kkMix.filter(k=>k!==n.p.kk);const p=npcBody(n.id,n.o);p.g.position.copy(n.g.position);p.g.rotation.y=n.ry;p.g.traverse(q=>{if(q.isMesh)q.userData.npc=n.id});if(i>=0)clickables[i]=p.g;n.g=p.g;n.p=p}}
 function npcAt(id,x,z,ry,o,name){
-  const p=KK.ok?kkPerson(Object.assign({},o,NPCK[id]||{})):person(o);if(p.kk)p.kk.npc=1;p.g.position.set(x,H(x,z),z);p.g.rotation.y=ry;p.g.traverse(q=>{if(q.isMesh)q.userData.npc=id});
-  solid.push({x,z,r:.7});npcs.push({id,x,z,g:p.g});tags3.push(addTag(name,x,4.3,z));return p;
+  const p=npcBody(id,o);p.g.position.set(x,H(x,z),z);p.g.rotation.y=ry;p.g.traverse(q=>{if(q.isMesh)q.userData.npc=id});
+  solid.push({x,z,r:.7});npcs.push({id,x,z,g:p.g,o,ry,p});tags3.push(addTag(name,x,4.3,z));return p;
 }
+const NPCA={lia:{look:'shino',hair:0xc0392b,male:0},bia:{look:'yami',hair:0xb48cff,male:0},rui:{look:'fumi',hair:0xe8c35a,male:1},merc:{look:'kai',hair:0x6b4a3a,male:1},guild:{look:'shibu',hair:0x3f9f5f,male:0},dgk:{look:'kai',hair:0xdfe6ee,male:1,tunic:0x7a4fd1,tunicSet:1}};
 const NPCK={lia:{cls:'war',sub:'a',face:'rogue',classHat:'knight',weapon:null},bia:{cls:'mag',face:'rogue',classHat:'mage'},rui:{cls:'war',sub:'a',male:1,face:'knight',cape:0xffd34d},merc:{cls:'bld',male:1,face:'barbarian'},guild:{cls:'war',sub:'a',face:'rogue_hooded',cape:0x7dff9a},dgk:{cls:'mag',male:1,face:'mage',classHat:'mage'}};
 const mark=new THREE.Mesh(G.ring,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8}));mark.visible=false;
 const selRing=new THREE.Mesh(G.ring,new THREE.MeshBasicMaterial({color:0xff5a6e}));selRing.visible=false;
@@ -2196,10 +2258,10 @@ $('mus').onclick=()=>{musOn=!musOn;localStorage.setItem('petala-mus',musOn?'1':'
 let draft={cls:P.cls,hair:P.hair,skin:P.skin,sex:P.sex||'f',face:P.face||null};
 function preview(){P.cls=draft.cls;P.hair=draft.hair;P.skin=draft.skin;P.sex=draft.sex||'f';P.face=draft.face||null;P.job=0;const s=CLS[draft.cls].start;P.eq={w:s[0],h:null,b:s[1],f:'f_shoe',j:null,a:null,m:null};buildHero()}
 function drawCreate(){
-  const sb2=$('sexBox');sb2.innerHTML='';for(const [k,n,d] of[['f','Mulher','Cabelo comprido e rabo de cavalo'],['m','Homem','Cabelo curto e arrepiado']]){const b=el('button',(draft.sex||'f')===k?'on':'');b.type='button';b.append(el('b','',n),el('span','',d));b.onclick=()=>{draft.sex=k;$('nmIn').value=$('nmIn').value==='Pétala'&&k==='m'?'Pétalo':$('nmIn').value==='Pétalo'&&k==='f'?'Pétala':$('nmIn').value;drawCreate();preview()};sb2.append(b)}
-  for(const e of document.querySelectorAll('.kkon'))e.hidden=!KK.ok;for(const e of document.querySelectorAll('.kkoff'))e.hidden=KK.ok;
-  {const fb=$('faceBox');fb.innerHTML='';const L=FACES[draft.sex==='m'?'m':'f'];if(!L.some(q=>q[0]===draft.face))draft.face=null;
-   for(const [k,n] of L){const b=el('button',(draft.face||kkFace(draft.sex,draft.cls,null,null))===k?'on':'');b.type='button';b.append(el('b','',n));b.onclick=()=>{draft.face=k;drawCreate();preview()};fb.append(b)}}
+  const sb2=$('sexBox');sb2.innerHTML='';for(const [k,n,d] of[['f','Mulher',AN.ok?ANL.f.length+' visuais anime':'Cabelo comprido e rabo de cavalo'],['m','Homem',AN.ok?ANL.m.length+' visuais anime':'Cabelo curto e arrepiado']]){const b=el('button',(draft.sex||'f')===k?'on':'');b.type='button';b.append(el('b','',n),el('span','',d));b.onclick=()=>{draft.sex=k;$('nmIn').value=$('nmIn').value==='Pétala'&&k==='m'?'Pétalo':$('nmIn').value==='Pétalo'&&k==='f'?'Pétala':$('nmIn').value;drawCreate();preview()};sb2.append(b)}
+  for(const e of document.querySelectorAll('.kkon'))e.hidden=!(KK.ok||AN.ok);for(const e of document.querySelectorAll('.kkoff'))e.hidden=KK.ok&&!AN.ok;
+  {const fb=$('faceBox');fb.innerHTML='';const sx=draft.sex==='m'?'m':'f',L=AN.ok?ANL[sx]:FACES[sx];if(!L.some(q=>q[0]===draft.face))draft.face=null;const curF=draft.face||(AN.ok?ANDEF[sx][draft.cls]:kkFace(draft.sex,draft.cls,null,null));
+   for(const [k,n] of L){const b=el('button',curF===k?'on':'');b.type='button';b.append(el('b','',n));b.onclick=()=>{draft.face=k;drawCreate();preview()};fb.append(b)}}
   const cb=$('clsBox');cb.innerHTML='';
   for(const k in CLS){const b=el('button',draft.cls===k?'on':'');b.type='button';b.append(el('b','',CLS[k].n),el('span','',CLS[k].d));b.onclick=()=>{draft.cls=k;drawCreate();preview()};cb.append(b)}
   for(const [box,arr,key] of [['hairBox',HAIRS,'hair'],['skinBox',SKINS,'skin']]){const bx=$(box);bx.innerHTML='';
@@ -2384,7 +2446,7 @@ function update(dt,time){
   for(const p of pulses){if(p.spin)p.o.rotation.y+=dt*2;else p.o.scale.setScalar(p.b*(1+.28*Math.sin(time*p.sp)))}
   if(heroFx){heroFx.rotation.y+=dt*1.5;heroFx.position.y=Math.sin(time*2)*.2}
   if(aura){aura.material.opacity=.4+Math.sin(time*3)*.2;aura.scale.setScalar(1.1+Math.sin(time*3)*.08)}
-  hero.g.rotation.z=P.dead&&!hero.kk?1.45:0;if(P.dead)hero.g.position.y=py+.5;
+  hero.g.rotation.z=P.dead&&!hero.kk?1.45:0;if(P.dead)hero.g.position.y=py+(hero.an?0:.5);
 
   for(const m of mons){
     if(m.dead){if(m.dieT>0){m.dieT-=dt;if(m.mx&&m.g.visible)m.mx.mixer.update(dt);m.g.scale.setScalar(Math.max(.01,Math.min(1,m.dieT/.4)));if(m.dieT<=0)m.g.visible=false}if(m.dg)continue;m.resp-=dt;if(m.resp<=0)spawn(m);continue}
@@ -2742,7 +2804,7 @@ function gotPInv(p){if(menu||ptAsk||PT){if(PT||menu)tSend({k:'pno',to:p.from,nam
   openDlg('Convite de grupo',(b,bt)=>{b.append(el('p','',String(p.name||'?').slice(0,14)+' convidou você para o grupo '+String(p.pn||'').slice(0,20)+' (nível '+(p.pl|0)+', '+(p.pc|0)+' jogadores).'),el('p','st','Em grupo vocês dividem XP perto uns dos outros e o grupo evolui a cada monstro derrotado.'));
     bt.append(btn('Entrar no grupo',async()=>{ptAsk=null;try{await rpc('party_join',{p_id:p.pid,p_slot:CS,p_pname:P.name,p_cls:P.cls,p_lvl:P.lvl});closeDlg();await loadParty(true);pSend({k:'ref',id:me.id});log('Você entrou no grupo '+PT.name+'!','gold');sfx('lvl')}catch(e){closeDlg();log(errTxt(e))}}),
       btn('Recusar',()=>{ptAsk=null;tSend({k:'pno',to:p.from,name:P.name});closeDlg()},'alt'))})}
-function lookData(){return {n:P.name,c:P.cls,l:P.lvl,hr:P.hair,sk:P.skin,eq:P.eq,s:CS,x:P.sex||'f',fc:P.face||null,sb:P.job?P.sub||'a':null}}
+function lookData(){return {n:P.name,c:P.cls,l:P.lvl,hr:P.hair,sk:P.skin,eq:P.eq,s:CS,x:P.sex||'f',fc:P.face||null,hs:P.hs||null,sb:P.job?P.sub||'a':null}}
 function netLook(){if(!chanOk)return;const k=JSON.stringify(lookData());if(k===lastLook)return;lastLook=k;chan.track(lookData())}
 async function joinMap(){
   if(!ONLINE||menu||chanMap===CUR)return;leaveMap();chanMap=CUR;
@@ -2759,13 +2821,15 @@ function makeAvatar(L){
   const root=new THREE.Group();world.add(root);const E=s=>itemOf(L.eq&&L.eq[s]),b=E('b'),h=E('h'),f=E('f'),n=E('n'),a=E('a'),m=E('m');
   const AO={skin:L.sk,hair:L.hr,tunic:b?b.col:0xd9cfc0,style:b?b.style:'tunic',cape:b&&b.cape,rb:b&&(b.gm?0:b.r),pants:b&&b.gm?0xffd000:0x3a3355,boots:f?f.col:L.sk,rf:f&&f.r,
     hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,male:L.x==='m',eye:L.hr===0x2a2a3a?0x3a6fd0:L.hr};const w=E('w');let p;
-  if(KK.ok){p=kkPerson(Object.assign(AO,{cls:L.c,sub:L.sb||null,face:L.fc,tunicSet:!!b&&b.id!=='b_tunic',weapon:w&&(!w.cls||w.cls===L.c)?w:null,classHat:h?null:classHatOf(L.c,L.sb,L.x==='m')}),root);p.kk.wt=w&&w.wt||DEFWT[L.c]}
+  Object.assign(AO,{cls:L.c,sub:L.sb||null,face:L.fc,hairS:L.hs,tunicSet:!!b&&b.id!=='b_tunic',weapon:w&&(!w.cls||w.cls===L.c)?w:null,classHat:h?null:classHatOf(L.c,L.sb,L.x==='m')});
+  if(anReady(AO)){AO.tunicSet=!!b&&!STARTB.includes(b.id);p=anPerson(AO,root);p.kk.wt=w&&w.wt||DEFWT[L.c]}
+  else if(KK.ok){p=kkPerson(AO,root);p.kk.wt=w&&w.wt||DEFWT[L.c]}
   else{p=person(AO,root);if(w&&(!w.cls||w.cls===L.c))addWeapon(p.aR,w)}
   let mt=null;if(m){mt=buildMount(m,root)}p.g.position.y=mt?mt.seat:0;return {root,p,mt,gm:!!(b&&b.gm)};
 }
 function syncPresence(){
   const st=chan.presenceState(),seen=new Set();
-  for(const id in st){if(id===me.id)continue;const L=st[id][0];if(!L||!L.eq)continue;seen.add(id);const k=JSON.stringify([L.n,L.c,L.hr,L.sk,L.eq,L.x,L.fc,L.sb,KK.ok]);let o=others.get(id);
+  for(const id in st){if(id===me.id)continue;const L=st[id][0];if(!L||!L.eq)continue;seen.add(id);const k=JSON.stringify([L.n,L.c,L.hr,L.sk,L.eq,L.x,L.fc,L.sb,L.hs,KK.ok,AN.ok&&Object.keys(AN.src).length]);let o=others.get(id);
     if(!o){const tag=document.createElement('div');tag.className='tag pl';tag.innerHTML='<span class="bub" hidden></span><em></em>';$('tags').appendChild(tag);
       o={id,x:2+rnd(-2,2),z:6+rnd(-2,2),ry:0,tx:0,tz:0,tr:0,mv:0,sw:0,walk:0,tag,seen:performance.now(),k:'',av:null};o.tx=o.x;o.tz=o.z;others.set(id,o);log((L.n||'Alguém')+' entrou neste mundo')}
     o.L=L;if(o.k!==k){if(o.av)world.remove(o.av.root);o.av=makeAvatar(L);o.k=k}
@@ -2803,7 +2867,7 @@ function netFrame(dt,now){
 
 stats();P.hp=P.maxHp;P.mp=P.maxMp;
 buildHero();buildMap(saved?Math.min(P.map||0,MAPS.length-1):0);
-requestAnimationFrame(loop);kkLoad();scnLoad();
+requestAnimationFrame(loop);kkLoad();anLoad();scnLoad();
 if(TEST)window.petalaTeste={P,openShop,openBag};
 }
 </script>

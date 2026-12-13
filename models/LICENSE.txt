@@ -2,3 +2,5 @@ Modelos 3D usados no Pétala Online (todos CC0 1.0 - domínio público, https://
 - Personagens e esqueletos: KayKit Adventurers e KayKit Skeletons (Kay Lousberg, kaylousberg.com)
 - Monstros (models/m): Cute Animated Monsters e Animated Monster Pack (Quaternius, quaternius.com)
 - Cenário (models/scen): KayKit Medieval Hexagon Pack e KayKit Forest Nature Pack (Kay Lousberg, kaylousberg.com)
+- Personagens anime (models/an/*.glb, exceto anims.glb): avatares de exemplo do VRoid Studio (projeto VRoid, pixiv Inc.), distribuídos como CC0; versões reduzidas e adaptadas para o jogo. Fonte: https://opengameart.org/content/vroid-studio-cc0-models
+- Animações dos personagens anime (models/an/anims.glb): Universal Animation Library (Quaternius, quaternius.com), adaptadas ao esqueleto dos avatares
