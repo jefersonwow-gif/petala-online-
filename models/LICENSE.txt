@@ -1,2 +1,3 @@
-Modelos 3D de personagens e animações: KayKit Adventurers (Kay Lousberg, kaylousberg.com)
-Licença: CC0 1.0 (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+Modelos 3D usados no Pétala Online (todos CC0 1.0 - domínio público, https://creativecommons.org/publicdomain/zero/1.0/):
+- Personagens e esqueletos: KayKit Adventurers e KayKit Skeletons (Kay Lousberg, kaylousberg.com)
+- Monstros (models/m): Cute Animated Monsters e Animated Monster Pack (Quaternius, quaternius.com)
