@@ -34,6 +34,7 @@ body.hasbf #tgt{top:calc(126px + var(--bfh,18px))}body.hasbf #party{top:calc(126
 #coins{padding:4px 10px;font-weight:600;color:var(--gold);font-size:14px}
 #qbox{padding:6px 10px;font-size:13px}
 #qbox b{color:var(--gold);display:block}
+#qbox.q1 i{display:none}#qbox.q2 .ln:not(:first-child){display:none}#qbox.q3{display:none}#side{transform-origin:top right}#side.s1 #onl{display:none!important}
 #bBag,#bWorld,#bChat,#bSk{min-height:44px;border-radius:8px;border:2px solid var(--gold2);background:linear-gradient(#3b5298,#1d2a5e);color:var(--gold);font:600 15px Fredoka,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,230,160,.22)}
 #tags{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .tag{position:absolute;left:0;top:0;text-align:center;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap}
@@ -113,7 +114,8 @@ button.it{cursor:pointer}
 .ft.mat{color:#bfe8ff;font-size:14px}
 .cst{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.cst span{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:10px;background:rgba(10,16,48,.55);border:1px solid #7dff9a77;font-size:13px}
 .cst span.no{border-color:#ff5a6eaa}.cst span.no em{color:#ff9aa6}.cst em{font-style:normal}.cst .iic{width:26px;height:26px;border-radius:7px}.cst .iic svg{width:22px;height:22px}.cst .iic img{width:25px;height:25px}
-.fgb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.fgb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.fgb>span{align-self:center;font-weight:600}
+.it.mr{grid-template-columns:38px minmax(0,1fr) auto}.btn.cn{white-space:nowrap}.btn.cn::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:radial-gradient(circle at 35% 30%,#fff8d0,#f2bd3c 55%,#a8730f);box-shadow:0 0 0 1.5px #5a3a08}
 .iic.g1{box-shadow:0 0 5px 1px #6fa8ff,inset 0 0 0 1px #fff3}.iic.g2{box-shadow:0 0 7px 2px #c77dff,inset 0 0 0 1px #fff3}.iic.g3{box-shadow:0 0 9px 3px #7ff6ff,inset 0 0 0 1px #fff3;animation:shine2 1.6s infinite}
 body.clean #side,body.clean #log,body.clean #autoc,body.clean #party{display:none!important}
 #party{position:fixed;left:10px;top:124px;width:min(176px,42vw);z-index:2;padding:5px 8px;font-size:12px}
@@ -256,7 +258,7 @@ body.menu #vig{display:none}
 <div class="ov" id="intro">
   <div class="card">
     <h1>Pétala Online</h1>
-    <p class="ver">Versão 30 · novidade: Arena das Pétalas, a luta entre jogadores</p>
+    <p class="ver">Versão 31 · novidade: a roupa e a bota equipadas aparecem no personagem · lojas vendem pedras de refino e materiais</p>
     <div id="acctBox" class="acct" hidden><span id="acct"></span><button class="btn alt sm" id="logout" type="button">Sair</button></div>
     <div id="cont" hidden>
       <p id="conttx">Escolha seu personagem</p>
@@ -290,7 +292,7 @@ body.menu #vig{display:none}
 <div class="ov" id="login" hidden>
   <form class="card" id="lgForm">
     <h1>Pétala Online</h1>
-    <p class="ver">Versão 30 · novidade: Arena das Pétalas, a luta entre jogadores</p>
+    <p class="ver">Versão 31 · novidade: a roupa e a bota equipadas aparecem no personagem · lojas vendem pedras de refino e materiais</p>
     <p>Entre na sua conta para jogar online com outras pessoas. O personagem fica salvo na conta.</p>
     <div class="lab">E-mail</div>
     <input class="inp" id="lgE" type="email" autocomplete="username" required>
@@ -1491,7 +1493,7 @@ function kkPerson(o,parent){
 const ATKA={sword:['1H_Melee_Attack_Slice_Diagonal','1H_Melee_Attack_Chop'],hammer:['1H_Melee_Attack_Chop'],axe:['2H_Melee_Attack_Chop'],bow:['2H_Ranged_Shoot'],xbow:['2H_Ranged_Shoot'],staff:['Spellcast_Shoot'],wand:['Spellcast_Shoot'],bazooka:['2H_Ranged_Shoot'],gun:['1H_Ranged_Shoot']};
 const classHatOf=(cls,sub,male)=>cls==='war'?(male?(sub==='b'?'barbarian':'knight'):null):cls==='mag'?'mage':null;
 /* ================= personagens anime (modelos de exemplo do VRoid, licença livre CC0) ================= */
-const STARTB=['b_tunic','b_green','b_robe1','b_work'];
+const ovOwn=(c,b)=>!!(b&&CLS[c]&&CLS[c].start[1]===b.id),ovShoe=f=>f&&f.id!=='f_shoe'?f:null;
 const AN={ok:false,src:{},st:{},clips:{},cl:{},t:0},ANS=1.75;
 const ANL={f:[['vita','Guardiã'],['vivi','Camponesa'],['victoria','Princesa'],['shibu','Estudante'],['shino','Colegial'],['yami','Elfa'],['neko','Gatinha']],m:[['fumi','Estudante'],['kai','Aventureiro'],['basem','Aprendiz']]};
 const ANDEF={f:{war:'vita',arc:'vivi',mag:'victoria',bld:'shibu'},m:{war:'fumi',arc:'kai',mag:'kai',bld:'basem'}},ANHAIR={basem:'kai'};
@@ -1510,10 +1512,115 @@ function anClips(k){if(AN.cl[k])return AN.cl[k];const hy=AN.src[k].userData.hipY
 function anMat(map,sk,U,X){const m=new THREE.MeshToonMaterial({map,gradientMap:toonAn,alphaTest:.5,side:THREE.DoubleSide,skinning:sk,vertexColors:true});
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,X||{uCut:{value:1e3}});
     sh.uniforms.anLit=anLit;sh.vertexShader='varying float vHy;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHy=position.y;');
-    sh.fragmentShader='uniform vec3 uSkin,uHair,uCloth,rimC,anLit;uniform float uClothK,rimK,uCut;varying float vHy;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','if(vHy>uCut)discard;\n#include <clipping_planes_fragment>')
-      .replace('#include <color_fragment>','#ifdef USE_COLOR\n{vec3 mk=vColor;float lc=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb*=mix(vec3(1.),uSkin,mk.r)*mix(vec3(1.),uHair,mk.b);diffuseColor.rgb=mix(diffuseColor.rgb,uCloth*(lc*1.15+.16),uClothK*mk.g);}\n#endif')
+    sh.fragmentShader='uniform vec3 uSkin,uHair,uCloth,rimC,anLit;uniform vec2 uClothB;uniform float uClothK,rimK,uCut;varying float vHy;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','if(vHy>uCut)discard;\n#include <clipping_planes_fragment>')
+      .replace('#include <color_fragment>','#ifdef USE_COLOR\n{vec3 mk=vColor;float lc=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb*=mix(vec3(1.),uSkin,mk.r)*mix(vec3(1.),uHair,mk.b);diffuseColor.rgb=mix(diffuseColor.rgb,uCloth*(lc*uClothB.x+uClothB.y),uClothK*mk.g);}\n#endif')
       .replace('#include <tonemapping_fragment>','{float fr=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);gl_FragColor.rgb=mix(gl_FragColor.rgb,diffuseColor.rgb*anLit,.6)+rimC*anLit*pow(fr,3.0)*rimK;}\n#include <tonemapping_fragment>')};
   m.customProgramCacheKey=()=>'an'+(sk?1:0);m.userData.rim=1;return m}
+/* ================= roupas equipadas por cima do corpo anime =================
+   O corpo anime já vem vestido, e antes a roupa equipada só mudava um tom de cor. Agora cada roupa monta peças de verdade
+   (peitoral, gola, cinto, saia ou coxote, mangas, ombreiras, botas) presas aos ossos e do tamanho de cada modelo.
+   As roupas iniciais não usam peças: mostram o visual do próprio modelo. */
+const OVG={},OVM={},OVSP=new THREE.SphereGeometry(1,10,7);
+const ovMat=r=>OVM[r||0]||(OVM[r||0]=(!r||r<2)?new THREE.MeshToonMaterial({vertexColors:true,gradientMap:toonG}):new THREE.MeshPhongMaterial({vertexColors:true,emissive:RAR[r].c,emissiveIntensity:r===3?.5:.28,shininess:110,specular:0xffffff}));
+function ovTone(c,d){const q=new THREE.Color(c),h={};q.getHSL(h);q.setHSL(h.h,h.s,d!=null?Math.max(0,Math.min(1,h.l+d)):h.l<.45?Math.min(1,h.l+.28):h.l-.25);return q.getHex()}
+/* tubo de anéis elípticos [y,rx,rz,cz,cx], de baixo para cima. cap: 1 fecha em cima, 2 fecha embaixo */
+function ovLoft(rs,seg,cap){const pos=[],idx=[],n=rs.length;
+  for(const [y,rx,rz,cz,cx] of rs)for(let q=0;q<seg;q++){const a=q/seg*TAU,A=rx.length;pos.push((cx||0)+Math.sin(a)*(A?rx[q]:rx),y,(cz||0)+Math.cos(a)*(A?rx[q]:rz))}
+  for(let i=0;i<n-1;i++)for(let q=0;q<seg;q++){const a=i*seg+q,b=i*seg+(q+1)%seg;idx.push(a,b,a+seg,b,b+seg,a+seg)}
+  if(cap&1){const c=pos.length/3,t=rs[n-1];pos.push(t[4]||0,t[0],t[3]||0);for(let q=0;q<seg;q++)idx.push((n-1)*seg+q,(n-1)*seg+(q+1)%seg,c)}
+  if(cap&2){const c=pos.length/3,t=rs[0];pos.push(t[4]||0,t[0],t[3]||0);for(let q=0;q<seg;q++)idx.push((q+1)%seg,q,c)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+/* junta várias peças em uma malha só, com a cor em cada vértice: 1 desenho por osso */
+function ovBuild(){const P=[],N=[],C=[],I=[],v=new THREE.Vector3(),nm=new THREE.Matrix3(),c3=new THREE.Color();
+  return {add(g,col,m,flat){if(flat){g=g.toNonIndexed();g.computeVertexNormals()}const p=g.attributes.position,nr=g.attributes.normal,b=P.length/3,fl=m&&m.determinant()<0;if(m)nm.getNormalMatrix(m);c3.set(col);
+      for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);if(m)v.applyMatrix4(m);P.push(v.x,v.y,v.z);v.fromBufferAttribute(nr,i);if(m)v.applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);C.push(c3.r,c3.g,c3.b)}
+      const ix=g.index,k=ix?ix.count:p.count;for(let i=0;i<k;i+=3){const a=b+(ix?ix.getX(i):i),q=b+(ix?ix.getX(i+1):i+1),r=b+(ix?ix.getX(i+2):i+2);if(fl)I.push(a,r,q);else I.push(a,q,r)}return this},
+    geo(){if(!I.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);return g}}}
+const ovTM=(x,y,z,sx,sy,sz,rx,ry,rz)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new THREE.Vector3(sx,sy==null?sx:sy,sz==null?sx:sz));
+const OVAX=new THREE.Matrix4().makeRotationZ(-Math.PI/2),OVMIR=new THREE.Matrix4().makeScale(-1,1,1),OVRX=new THREE.Matrix4().makeRotationX(Math.PI/2);
+/* medidas de cada modelo: juntas em pé (pose T) e os pontos do tronco, da canela e do pé */
+function anFit(src){const M=src.userData;if(M.fit)return M.fit;src.updateMatrixWorld(true);let body=null;src.traverse(q=>{if(q.isSkinnedMesh)body=q});
+  const J={},sk=body.skeleton,nm=sk.bones.map(b=>b.name.replace('J_Bip_',''));sk.bones.forEach((b,i)=>{J[nm[i]]=new THREE.Vector3().setFromMatrixPosition(b.matrixWorld)});
+  const g=body.geometry,Pa=g.attributes.position,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,tor=[],leg=[],foot=[];
+  for(let i=0;i<Pa.count;i++){const w=[SW.getX(i),SW.getY(i),SW.getZ(i),SW.getW(i)],j=[SI.getX(i),SI.getY(i),SI.getZ(i),SI.getW(i)];let k=0;for(let c=1;c<4;c++)if(w[c]>w[k])k=c;const n=nm[j[k]];
+    const a=n==='L_LowerLeg'?leg:n==='L_Foot'||n==='L_ToeBase'?foot:/^C_(Hips|Spine|Chest|UpperChest)$/.test(n)?tor:null;if(a)a.push(Pa.getX(i),Pa.getY(i),Pa.getZ(i))}
+  return M.fit={J,tor,leg,foot}}
+function ovSlice(a,y,hh,x0){let rx=0,zf=-9,zb=9,n=0;for(let i=0;i<a.length;i+=3)if(Math.abs(a[i+1]-y)<hh){n++;rx=Math.max(rx,Math.abs(a[i]-(x0||0)));zf=Math.max(zf,a[i+2]);zb=Math.min(zb,a[i+2])}return n>3?[rx,zf,zb]:null}
+function ovBody(src,it){
+  const F=anFit(src),J=F.J,hp=J.C_Hips,ch=J.C_Chest,uc=J.C_UpperChest,nk=J.C_Neck,ua=J.L_UpperArm,la=J.L_LowerArm,hd=J.L_Hand,ul=J.L_UpperLeg,ll=J.L_LowerLeg,ft=J.L_Foot,sp=J.C_Spine;
+  const k=(nk.y-hp.y)/.409,sh=ua.x,ra=.03*k+.25*sh,Lu=la.x-ua.x,Lf=hd.x-la.x,Lt=ul.y-ll.y,Ls=ll.y-ft.y,st=it.style||'tunic',orn=it.lvl>=70?2:it.lvl>=16?1:0;
+  const C=it.col,T=it.cape!=null?it.cape:st==='armor'&&orn?0xffd34d:ovTone(C),D=0x4a3424,W=0xfdfdfd,GD=0xffd34d,C2=ovTone(C,-.1);
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),m=.013*k,PI9=Math.PI/9,mid=(a,b)=>(a+b)/2;
+  /* anel do tronco: guarda um raio para cada uma das 18 direções, medido no próprio modelo, com limites para não virar um barril */
+  const mk=(y,R,cz)=>{const r=[y,R,0,cz];r.rx=Math.max(R[4],R[5]);r.rz=(R[0]+R[9])/2;r.ez=cz+(R[0]-R[9])/2;r.zf=cz+R[0];return r};
+  const ell=(y,rx,rz,cz)=>{const R=[];for(let q=0;q<18;q++)R.push(1/Math.hypot(Math.sin(q*PI9)/rx,Math.cos(q*PI9)/rz));return mk(y,R,cz)};
+  const ring=(y,jz,rlo,rhi)=>{const a=F.tor,hh=.034*k,H=[0,0,0,0,0,0,0,0,0,0];let zf=-9,zb=9,n=0;
+    for(let i=0;i<a.length;i+=3)if(Math.abs(a[i+1]-y)<hh){n++;if(a[i+2]>zf)zf=a[i+2];if(a[i+2]<zb)zb=a[i+2]}
+    if(n<4){zf=jz+.09*k;zb=jz-.08*k}
+    zf=cl(zf+m,jz+.06*k,jz+.16*k);zb=cl(zb-m,jz-.12*k,jz-.06*k);const cz=(zf+zb)/2,hz=(zf-zb)/2;
+    if(n>=4)for(let i=0;i<a.length;i+=3)if(Math.abs(a[i+1]-y)<hh){const dx=Math.abs(a[i]),dz=a[i+2]-cz,r=Math.hypot(dx,dz)+m,t=Math.atan2(dx,dz)/PI9,q0=Math.min(9,Math.floor(t)),q1=Math.min(9,q0+1);if(r>H[q0])H[q0]=r;if(r>H[q1])H[q1]=r}
+    const R=[];for(let q=0;q<18;q++){const h=q<=9?q:18-q,sn=Math.abs(Math.sin(h*PI9)),cs=Math.abs(Math.cos(h*PI9)),lo=1/Math.hypot(sn/rlo,cs/(hz*.88)),hi=Math.pow(Math.pow(sn/rhi,4)+Math.pow(cs/hz,4),-.25);R.push(cl(H[h],lo,Math.max(lo,hi)))}
+    return mk(y,R,cz)};
+  const y1=hp.y+.08*k,y2=Math.max(ch.y+.03*k,y1+.05*k),y3=Math.max(uc.y+.005*k,y2+.05*k);
+  const R0=ring(hp.y-.03*k,hp.z,.115*k,.17*k),RW=ring(hp.y+.03*k,hp.z,.10*k,.16*k),R1=ring(y1,hp.z,.095*k,.155*k),R1b=ring(mid(y1,y2),mid(hp.z,ch.z),.095*k,.16*k),
+    R2=ring(y2,ch.z,.10*k,Math.max(.16*k,sh+.03)),R2b=ring(mid(y2,y3),mid(ch.z,uc.z),mid(.10*k,sh),sh+.04),R3=ring(y3,uc.z,sh,sh+.04);
+  const R4=ell(Math.max(ua.y-.005*k,y3+.02*k),sh+.012,R3.rz*.86,R3.ez-.012*k),R5=ell(Math.max(nk.y,R4[0]+.02*k),.066*k,.066*k,nk.z+.004),RS=[R0,RW,R1,R1b,R2,R2b,R3,R4,R5];
+  /* o anel do tronco em qualquer altura, entre dois anéis medidos */
+  const at=y=>{let i=0;while(i<RS.length-2&&y>RS[i+1][0])i++;const a=RS[i],b=RS[i+1],t=cl((y-a[0])/(b[0]-a[0]),0,1);return mk(y,a[1].map((v,q)=>v+(b[1][q]-v)*t),a[3]+(b[3]-a[3])*t)};
+  const loc=(r,p,dy,dr)=>[r[0]-p.y+(dy||0),r[1].length?r[1].map(v=>v+(dr||0)):r[1]+(dr||0),r[2]+(dr||0),r[3]-p.z],out={},B={},bd=n=>B[n]||(B[n]=ovBuild());
+  /* tronco: parte de baixo no osso da coluna, parte de cima no peito */
+  bd('C_Spine').add(ovLoft([loc(R0,sp),loc(RW,sp),loc(R1,sp),loc(R1b,sp),loc(R2,sp,.02*k)],18),st==='armor'?C2:C);
+  bd('C_UpperChest').add(ovLoft([loc(R2,uc,-.012*k,.002),loc(R2b,uc),loc(R3,uc),loc(R4,uc),loc(R5,uc)],18),C);
+  const fzAt=y=>at(uc.y+y).zf-uc.z,ny=nk.y-uc.y,nz=nk.z-uc.z;
+  if(st==='robe')bd('C_UpperChest').add(ovLoft([loc(at(ua.y-.04*k),uc,0,.02*k),[ny-.005*k,.08*k,.08*k,nz],[ny+.018*k,.07*k,.07*k,nz]],18),T);
+  else if(st==='coat')bd('C_UpperChest').add(ovLoft([[ny-.06*k,.09*k,.085*k,nz+.01*k],[ny-.025*k,.125*k,.115*k,nz+.012*k],[ny+.015*k,.115*k,.105*k,nz+.008*k],[ny+.04*k,.078*k,.075*k,nz]],16),W);
+  else bd('C_UpperChest').add(ovLoft([[ny-.03*k,.088*k,.085*k,nz+.004*k],[ny+.016*k,.072*k,.07*k,nz]],16),T);
+  if(st==='armor'){bd('C_UpperChest').add(G.oct,it.cape!=null?it.cape:0x7ff6ff,ovTM(0,.012*k,fzAt(.012*k)+.004*k,.032*k,.042*k,.02*k));
+    bd('C_UpperChest').add(ovLoft([loc(at(uc.y-.075*k),uc,0,.005),loc(at(uc.y-.05*k),uc,0,.007)],18),T)}
+  if(st==='coat')for(let q=0;q<3;q++){const by=-.09*k+q*.055*k;bd('C_UpperChest').add(OVSP,GD,ovTM(0,by,fzAt(by)-.004*k,.014*k))}
+  /* cinto e quadril */
+  const hb=bd('C_Hips'),hE=ell(0,Math.max(RW.rx+.03*k,ul.x+.086*k),RW.rz+.04*k,0)[1];
+  hb.add(ovLoft([[-.115*k,R0[1].map((v,q)=>Math.max(v+.012*k,hE[q])),0,R0[3]-hp.z],loc(R0,hp,0,.008),loc(RW,hp,-.03*k,.006)],18),st==='armor'?C2:C);
+  hb.add(ovLoft([loc(RW,hp,-.026*k,.015),loc(RW,hp,.024*k,.014)],18,3),st==='robe'?T:D);
+  if(st!=='robe')hb.add(G.box,GD,ovTM(0,RW[0]-hp.y,RW.zf-hp.z+.016,.056*k,.046*k,.02*k));
+  /* pernas: saia aberta, coxote ou manto comprido, sempre acompanhando a perna */
+  const TH={tunic:[[.03,.092,.10],[-.22,.108,.12],[-.52,.122,.14]],armor:[[.02,.09,.098],[-.3,.1,.112],[-.56,.106,.12]],coat:[[.03,.092,.10],[-.4,.112,.128],[-.95,.128,.15]],robe:[[.03,.094,.102],[-.45,.118,.134],[-1,.138,.158]]}[st]||0;
+  const legR=a=>a.map(([f,rx,rz])=>[f>0?f*k:f*Lt,rx*k,rz*k,0,-.012*k]).reverse(),hem=(a,dr,hh)=>{const q=a[a.length-1],y=q[0]>0?q[0]*k:q[0]*Lt;return [[y-hh*k,q[1]*k+dr*k,q[2]*k+dr*k,0,-.012*k],[y+hh*k,q[1]*k+dr*k*.8,q[2]*k+dr*k*.8,0,-.012*k]]};
+  for(const s of [1,-1]){const sd=s>0?'L_':'R_',mx=s>0?null:OVMIR,ax=s>0?OVAX:new THREE.Matrix4().multiplyMatrices(OVMIR,OVAX),M=t=>mx?new THREE.Matrix4().multiplyMatrices(mx,t):t;
+    const leg=bd(sd+'UpperLeg');leg.add(ovLoft(legR(TH),st==='armor'?8:16),C,mx,st==='armor');
+    if(st!=='robe')leg.add(ovLoft(hem(TH,.008,st==='coat'?.03:.018),st==='armor'?8:16,3),st==='coat'?W:T,mx,st==='armor');
+    if(st==='armor'&&orn)bd(sd+'LowerLeg').add(OVSP,T,M(ovTM(0,-.008*k,.04*k,.044*k,.052*k,.026*k)));
+    /* manto: uma bola no joelho fecha o vão entre a parte de cima e a de baixo quando a perna dobra */
+    if(st==='robe'){const lo=[[0,.138*k,.158*k,0,-.012*k],[-.34*Ls,.16*k,.18*k,0,-.012*k],[-.62*Ls,.178*k,.198*k,0,-.012*k]].reverse(),q=lo[0];
+      bd(sd+'LowerLeg').add(OVSP,C,M(ovTM(-.012*k,0,0,.138*k,.135*k,.158*k))).add(ovLoft(lo,16),C,mx).add(ovLoft([[q[0]-.028*k,q[1]+.01*k,q[2]+.01*k,0,q[4]],[q[0]+.028*k,q[1]+.008*k,q[2]+.008*k,0,q[4]]],16,3),T,mx)}
+    /* braços. O tubo nasce no eixo Y e vira para o eixo do braço */
+    const arm=bd(sd+'UpperArm'),fa=bd(sd+'LowerArm'),tube=(b,rs,col,cap)=>b.add(ovLoft(rs.map(([d,r,e])=>[d,r,r*(e||1),0,.01*k]),14,cap),col,ax);
+    if(st==='tunic'){tube(arm,[[-.012,ra*1.1],[Lu*.52,ra*1.16]],C);tube(arm,[[Lu*.52-.016*k,ra*1.22],[Lu*.52+.01*k,ra*1.2]],T,3)}
+    else if(st==='robe'){tube(arm,[[-.012,ra*1.12],[Lu+.01,ra*1.2]],C);tube(fa,[[-.012,ra*1.2],[Lf*.5,ra*1.55],[Lf*.82,ra*2]],C);tube(fa,[[Lf*.82-.02*k,ra*2.08],[Lf*.82+.012*k,ra*2.04]],T,3)}
+    else if(st==='coat'){tube(arm,[[-.012,ra*1.14],[Lu+.01,ra*1.16]],C);tube(fa,[[-.012,ra*1.16],[Lf*.8,ra*1.04]],C);tube(fa,[[Lf*.8-.03*k,ra*1.38],[Lf*.8+.022*k,ra*1.34]],W,3)}
+    else{arm.add(OVSP,C,M(ovTM(.018*k,.02*k,0,.108*k,.08*k,.1*k)));
+      tube(arm,[[.05*k,ra*1.5,1.12],[.085*k,ra*1.56,1.12]],T,3);tube(arm,[[.09*k,ra*1.08],[Lu*.86,ra*1.02]],C2);
+      arm.add(OVSP,T,M(ovTM(Lu,-.006*k,-.012*k,.05*k,.05*k,.052*k)));
+      tube(fa,[[Lf*.14,ra*1.14],[Lf*.9,ra*.96]],C);tube(fa,[[Lf*.14-.012*k,ra*1.24],[Lf*.14+.014*k,ra*1.22]],T,3);tube(fa,[[Lf*.9-.014*k,ra*1.06],[Lf*.9+.012*k,ra*1.04]],T,3);
+      if(orn>1)arm.add(G.cone,T,M(ovTM(.03*k,.115*k,0,.03*k,.1*k,.03*k,0,0,-.35)))}}
+  for(const n in B)out[n]=B[n].geo();return out}
+function ovBoots(src,it){
+  const F=anFit(src),J=F.J,hp=J.C_Hips,nk=J.C_Neck,ll=J.L_LowerLeg,ft=J.L_Foot,k=(nk.y-hp.y)/.409,Ls=ll.y-ft.y,C=it.col,T=ovTone(C),D=0x2a2019,m=.012*k,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),out={},B={},bd=n=>B[n]||(B[n]=ovBuild());
+  const rg=(f,ex)=>{const y=ll.y-f*Ls,q=ovSlice(F.leg,y,.05*Ls,ll.x)||[.045*k,ll.z+.04*k,ll.z-.07*k],rx=cl(q[0]+m+ex,.045*k,.085*k),zf=cl(q[1]+m+ex,ll.z+.035*k,ll.z+.075*k),zb=cl(q[2]-m-ex,ll.z-.125*k,ll.z-.05*k);return [-f*Ls,rx,(zf-zb)/2,(zf+zb)/2-ll.z]};
+  const top=rg(.4,.006*k),sh=[rg(1.0,.002*k),rg(.72,0),top];let x0=9,x1=-9,y0=9,y1=-9,z0=9,z1=-9;
+  for(let i=0;i<F.foot.length;i+=3){x0=Math.min(x0,F.foot[i]);x1=Math.max(x1,F.foot[i]);y0=Math.min(y0,F.foot[i+1]);y1=Math.max(y1,F.foot[i+1]);z0=Math.min(z0,F.foot[i+2]);z1=Math.max(z1,F.foot[i+2])}
+  if(x0>x1){x0=ft.x-.045*k;x1=ft.x+.045*k;y0=0;y1=ft.y;z0=ft.z-.03*k;z1=ft.z+.17*k}
+  y1=Math.min(y1,ft.y+.02*k);const e=.011*k,fx=(x0+x1)/2-ft.x,fy=(y0+y1)/2-ft.y,fz=(z0+z1)/2-ft.z,sx=x1-x0+2*e,sy=y1-y0+e,sz=z1-z0+2*e;
+  for(const s of [1,-1]){const sd=s>0?'L_':'R_',mx=s>0?null:OVMIR,M=t=>mx?new THREE.Matrix4().multiplyMatrices(mx,t):t;
+    bd(sd+'LowerLeg').add(ovLoft(sh,14),C,mx).add(ovLoft([[top[0]-.03*k,top[1]+.012*k,top[2]+.012*k,top[3]],[top[0]+.022*k,top[1]+.014*k,top[2]+.014*k,top[3]]],14,3),T,mx);
+    const hw=sx/2,hh=sy,zb=z0-ft.z-e,L=sz,gy=y0-ft.y,fr=(d,w,h)=>[zb+d*L,hw*w,hh*h/2,-(gy+hh*h/2),fx];
+    bd(sd+'Foot').add(ovLoft([fr(0,.62,.8),fr(.1,.92,1),fr(.36,1,.98),fr(.62,1,.62),fr(.86,.9,.46),fr(1,.5,.3)],12,3),C,M(OVRX)).add(G.box,D,M(ovTM(fx,gy+.004*k,fz,sx*1.04,.028*k,sz*1.02)))}
+  for(const n in B)out[n]=B[n].geo();return out}
+function anOutfit(root,o,lk,src){
+  const put=(bn,g,r)=>{const b=root.getObjectByName('J_Bip_'+bn);if(!g||!b)return;const q=new THREE.Mesh(g,ovMat(r));q.userData.ov=1;b.add(q)};
+  if(o.ob){const it=o.ob,key=lk+'|'+it.id,gs=OVG[key]||(OVG[key]=ovBody(src,it));for(const bn in gs)put(bn,gs[bn],it.gm?0:it.r)}
+  if(o.of){const it=o.of,key=lk+'|'+it.id,gs=OVG[key]||(OVG[key]=ovBoots(src,it));for(const bn in gs)put(bn,gs[bn],it.r)}
+}
 const ANHT={helm:[2.22,1.05,.012],fur:[2.22,1.05,.012],witch:[2.6,1.24,-.04],top:[2.62,1.24,-.04],hood:[1.8,1.24,-.04]};
 const ANSLOT={R:[.01367,.70693,.70699,-.0152],L:[-.01367,.70693,.70699,.0152]};
 const PICKM=new THREE.MeshBasicMaterial({visible:false});
@@ -1523,7 +1630,7 @@ function anPerson(o,parent){
   {const ph=M.h*SC+.25,pk=new THREE.Mesh(G.cyl,PICKM);pk.scale.set(.6,ph,.6);pk.position.y=ph/2;g.add(pk)}/* alvo invisível: o toque no corpo anime não era detectado */
   const c3=h=>new THREE.Color(h),sk0=c3(SKINS[0]),skc=c3(o.skin!=null?o.skin:SKINS[0]),hc=c3(o.hair!=null?o.hair:M.hairCol);
   const U={uSkin:{value:new THREE.Color(Math.min(1,skc.r/sk0.r),Math.min(1,skc.g/sk0.g),Math.min(1,skc.b/sk0.b))},uHair:{value:hc.multiplyScalar(1.3)},uCloth:{value:c3(o.tunic!=null?o.tunic:0xffffff)},
-    uClothK:{value:o.tunicSet&&o.tunic!=null?(o.clothK||.62):0},rimC:{value:c3(0xfff4dd)},rimK:{value:.3}};
+    uClothK:{value:o.tunicSet&&o.tunic!=null?(o.clothK||.62):0},uClothB:{value:o.ob?new THREE.Vector2(.5,.62):new THREE.Vector2(1.15,.16)},rimC:{value:c3(0xfff4dd)},rimK:{value:.3}};
   const mb=anMat(M.map,true,U),mats=[mb];let hairN=null;
   root.traverse(q=>{if(!q.isMesh)return;q.castShadow=true;q.frustumCulled=false;if(q.isSkinnedMesh)q.material=mb;else hairN=q});
   const B=n=>root.getObjectByName('J_Bip_'+n),hb=B('C_Head'),ch=B('C_UpperChest');
@@ -1537,6 +1644,7 @@ function anPerson(o,parent){
   if(o.hat){const hg=new THREE.Group();hatParts(hg,o);hg.scale.setScalar(hatK);hg.position.set(0,hatY,(M.faceMin[2]+M.faceMax[2])/2-.03);hb.add(hg)}
   if(o.cape!=null){const cg=new THREE.Group();cg.position.set(0,.06,-.085);cg.rotation.x=.1;ch.add(cg);part(G.box,gm(o.cape,o.rb),0,-.36,0,.4,.78,.018,cg);part(G.box,gm(o.cape,o.rb),0,.02,.02,.34,.07,.1,cg)}
   let wings=null;if(o.wing){const wg=new THREE.Group();wg.scale.setScalar(.92/SC);wg.position.set(0,.02,-.02);ch.add(wg);wings=wingsOn(wg,o.wing,o.wingCol,o.ra,.95,.1,-.17)}
+  if(o.ob||o.of)anOutfit(root,o,lk,src);
   const CL=anClips(lk),mixer=new THREE.AnimationMixer(root),acts={};let cur=null,once=null;
   const act=n=>{n=ANMAP[n]||n;if(!acts[n]&&CL[n])acts[n]=mixer.clipAction(CL[n]);return acts[n]};
   const kk={mixer,an:1,play(n,fade,loop){const a=act(n);if(!a||cur===a&&!loop)return;if(loop===false){a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}else a.setLoop(THREE.LoopRepeat);
@@ -1554,7 +1662,7 @@ function buildHero(){
   const PO={skin:P.skin,hair:P.hair,tunic:b?b.col:0xd9cfc0,style:b?b.style:'tunic',cape:b&&b.cape,rb:b&&(b.gm?0:b.r),pants:b&&b.gm?0xffd000:0x3a3355,boots:f?f.col:P.skin,rf:f&&f.r,
     hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,ngem:n&&n.gem&&IT[n.gem].col,ngl:n&&n.gl,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,male:P.sex==='m',eye:P.hair===0x2a2a3a?0x3a6fd0:P.hair};
   const HO=Object.assign(PO,{cls:P.cls,sub:P.job?P.sub||'a':null,face:P.face,hairS:P.hs,tunicSet:!!b&&b.id!=='b_tunic',weapon:E('w'),classHat:h?null:classHatOf(P.cls,P.job?P.sub||'a':null,P.sex==='m')});
-  if(anReady(HO)){HO.tunicSet=!!b&&!STARTB.includes(b.id);hero=anPerson(HO,scene)}
+  if(anReady(HO)){HO.tunicSet=!!b&&!ovOwn(P.cls,b);HO.ob=HO.tunicSet?b:null;HO.of=ovShoe(f);if(HO.ob)HO.clothK=1;hero=anPerson(HO,scene)}
   else if(KK.ok){hero=kkPerson(HO,scene)}
   else{hero=person(PO,scene);addWeapon(hero.aR,E('w'))}
   const acc=(arm,it,y,sc)=>{if(!it)return;const t=new THREE.Mesh(G.halo,gm(it.col,it.r));t.rotation.x=Math.PI/2;t.position.set(0,y,0);t.scale.setScalar(sc);arm.add(t);
@@ -1694,12 +1802,12 @@ function addExtra(){const sp=MAPS[CUR].spawns.filter(s=>!MT[s[0]].boss);if(!sp.l
 let spinners=[],tags3=[],bang=null,bangR=null,sky=null,clouds=[];
 /* o que cada morador faz: aparece embaixo do nome e num cartão quando você toca nele */
 const NPCI={lia:['Guarda Lia','Missões','Conta a história das Pétalas de Luz, dá missões, caçadas e desafios lendários, e entrega as recompensas.'],
- bia:['Loja da Bia','Loja de itens','Vende armas, roupas, chapéus, poções e pedras, e compra o que você não quer mais.'],
+ bia:['Loja da Bia','Loja de itens','Vende armas, roupas, chapéus, poções, pedras de refino e materiais, e compra o que você não quer mais.'],
  rui:['Mestre Rui','Profissões','Ensina a sua profissão nos níveis 10, 20 e 30 e libera skills novas.'],
  merc:['Mercador Téo','Mercado','Mercado entre jogadores: venda seus itens e compre os dos outros.'],
  guild:['Mestra Ana','Grupos','Cria e organiza grupos para jogar com os amigos e ganhar bônus.'],
  dgk:['Guardião das Masmorras','Masmorras','Abre as masmorras: ondas de monstros, um chefe e um baú de tesouro.'],
- duda:['Ferreira Duda','Forja e refino','Refina armas, roupas e joias até +10 com os materiais que caem dos monstros.'],
+ duda:['Ferreira Duda','Forja e refino','Refina armas, roupas e joias até +10 com os materiais que caem dos monstros. Também vende pedras de refino e materiais.'],
  portal:['Portal','Viagem','Leva você para os outros mundos.'],
  chest:['Baú do tesouro','Tesouro','Guarda o prêmio da masmorra. Vença o chefe para abrir.']};
 let npciK=0;
@@ -2356,14 +2464,36 @@ function openBag(){
     bt.append(btn('Fechar',()=>{selI=-1;closeDlg()},'alt'));
   });
 }
+/* loja de materiais: preço de 1 unidade = MPR x nível do jogador. É caro em qualquer nível, e caçar continua sendo mais barato */
+const MPR={fe:40,md:40,ol:40,eg:40,cr:40,cs:40,zf:200,zg:200,zr:200,zs:200,zl:200,zn:200,ou:600,r1:500,r2:2500,pp:6000,r3:12500,nu:20000};
+const MSEC=[['Refino',['r1','r2','r3','pp','nu']],['Materiais de criação',['fe','md','ol','eg','cr','cs','ou']],['Essências',['zf','zg','zr','zs','zl','zn']]];
+const nfmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const matPrice=(id,n)=>MPR[id]*Math.max(5,P.lvl)*(n||1);
+let mqN=1;
+function matBuy(id,n,redo){
+  const M=MATS[id],pr=matPrice(id,n),y=$('dbody').scrollTop,back=()=>{redo();$('dbody').scrollTop=y};
+  const go=()=>{if(P.coins<pr){log('Moedas insuficientes');return back()}P.coins-=pr;matAdd(id,n);log('Você comprou: '+n+'x '+M.n,'gold');sfx('coin');persist();back()};
+  if(P.coins<pr)return log('Moedas insuficientes');
+  if(pr<100000&&pr*4<P.coins)return go();
+  openDlg('Confirmar compra',(b,bt)=>{const r=el('div','it mr');r.append(matIcon(id),el('b',M.g>=3?'r3':M.g===2?'r2':'',n+'x '+M.n),el('small','','Você tem '+matN(id)+' agora.'));
+    b.append(r,el('p','st','Preço: '+nfmt(pr)+' moedas.'),el('p','','Você tem '+nfmt(P.coins)+' moedas. Depois da compra sobram '+nfmt(P.coins-pr)+'.'));
+    bt.append(btn('Comprar',go),btn('Voltar',back,'alt'))});
+}
+function matShop(b,list,redo){
+  b.append(el('p','st','Você tem '+nfmt(P.coins)+' moedas.'),el('p','','Pedras de refino e materiais para quem não quer depender da sorte na caçada. O preço em moedas é alto e sobe junto com o seu nível. Derrotar monstros e chefes continua sendo o jeito mais barato.'));
+  const w=el('div','fgb');w.append(el('span','','Quantidade:'));for(const n of [1,10])w.append(btn(String(n),()=>{mqN=n;redo()},'sm'+(mqN===n?'':' alt')));b.append(w);
+  for(const [t,ids] of MSEC){list.append(el('h3','',t));for(const id of ids){const M=MATS[id],pr=matPrice(id,mqN),r=el('div','it mr');
+    r.append(matIcon(id),el('b',M.g>=3?'r3':M.g===2?'r2':'',(mqN>1?mqN+'x ':'')+M.n),el('small','','Você tem '+matN(id)),btn(nfmt(pr),()=>matBuy(id,mqN,redo),'sm cn',P.coins<pr));list.append(r)}}
+}
 let shopTab='w';
 function openShop(){
   openDlg('Loja da Bia',(b,bt)=>{
     const tabs=el('div','tabs');
-    for(const [k,l] of (TEST?TABS.concat([['gm','Kit GM']]):TABS)){const t=el('button',shopTab===k?'on':'',l);t.type='button';t.onclick=()=>{shopTab=k;openShop()};tabs.append(t)}
-    b.append(tabs,el('p','st','Você tem '+P.coins+' moedas.'));const list=el('div','list');
+    for(const [k,l] of [TABS[0],['mt','Refino e materiais']].concat(TABS.slice(1),TEST?[['gm','Kit GM']]:[])){const t=el('button',shopTab===k?'on':'',l);t.type='button';t.onclick=()=>{shopTab=k;openShop()};tabs.append(t)}
+    b.append(tabs);if(shopTab!=='mt')b.append(el('p','st','Você tem '+P.coins+' moedas.'));const list=el('div','list');
     const row=(sw,name,sub,price,fn)=>{const r=el('div','it');r.append(sw,name,el('small','',sub),btn(price+' moedas',()=>{if(P.coins<price)return log('Moedas insuficientes');if(fn()===false)return;P.coins-=price;persist();if($('dti').textContent==='Loja da Bia')openShop()},'sm',P.coins<price));list.append(r)};
-    if(shopTab==='x'){
+    if(shopTab==='mt')matShop(b,list,openShop);
+    else if(shopTab==='x'){
       row(icon({s:'pot',col:0xff4f7a}),el('b','','Poção de vida'),'Recupera metade da vida',20,()=>{P.pot++});
       row(icon({s:'pot',col:0xff4f7a}),el('b','','10 poções'),'Pacote com desconto',180,()=>{P.pot+=10});
       row(icon({s:'box',col:0x9ff6ff},3),el('b','r3','Caixa misteriosa'),'Um item aleatório do seu nível, com chance de Épico e Diamante.',P.lvl<70?500:Math.round(P.lvl*P.lvl*.006)*100,()=>{const e=randItem(1);if(!e||!give(e,1))return false;setTimeout(()=>showReward('Caixa misteriosa',[e],0,0),0)});
@@ -2716,6 +2846,7 @@ function openRefine(get,set){
       const pp=matN('pp');if(n>=7)b.append(btn((rfProt&&pp?'Proteção ligada':'Usar Pó de proteção')+' (você tem '+pp+')',()=>{rfProt=rfProt?0:1;openRefine(get,set)},'sm'+(rfProt&&pp?'':' alt'),!pp));
       bt.append(btn('Refinar para +'+n,()=>{doRefine(get,set,n>=7&&rfProt);openRefine(get,set)},'',!hasMats(c)||P.coins<fee));
     }
+    if(fgNpc&&n<=10&&!hasMats(rfCost(it,n)))bt.append(btn('Comprar materiais',()=>{rfMsg=null;openForge('s')},'alt'));
     bt.append(btn('Voltar',()=>{rfMsg=null;openForge('r')},'alt'),btn('Fechar',closeDlg,'alt'));
   });
 }
@@ -2730,9 +2861,9 @@ function openRecipe(id){openDlg('Criar item',(b,bt)=>{const it=itemOf(id),c1=cra
   bt.append(btn('Voltar',()=>{fgMsg=null;openForge()},'alt'),btn('Fechar',closeDlg,'alt'))})}
 function openForge(tab,npc){
   if(tab)fgTab=tab;if(npc!=null)fgNpc=npc;P.mats=P.mats||{};
-  const bld=isBld(),can=bld||fgNpc;if(!bld&&'wjcx'.includes(fgTab))fgTab='r';if(!can)fgTab='m';if(!fgFam)fgFam=myFam();
+  const bld=isBld(),can=bld||fgNpc;if(fgTab==='s'&&!fgNpc)fgTab='r';if(!bld&&'wjcx'.includes(fgTab))fgTab='r';if(!can)fgTab='m';if(!fgFam)fgFam=myFam();
   openDlg(bld?'Oficina do Construtor':fgNpc?'Forja da Duda':'Materiais',(b,bt)=>{
-    const T=(can?[['r','Refinar']]:[]).concat(bld?[['w','Criar armas'],['j','Criar joias'],['c','Criar roupas'],['x','Extras']]:[]).concat([['m','Materiais']]);
+    const T=(can?[['r','Refinar']]:[]).concat(fgNpc?[['s','Comprar']]:[],bld?[['w','Criar armas'],['j','Criar joias'],['c','Criar roupas'],['x','Extras']]:[],[['m','Materiais']]);
     if(T.length>1){const tabs=el('div','tabs');for(const [k,l] of T){const t=el('button',fgTab===k?'on':'',l);t.type='button';t.onclick=()=>{rfMsg=null;fgMsg=null;openForge(k)};tabs.append(t)}b.append(tabs)}
     const list=el('div','list');
     const chips=(arr,cur,fn)=>{const w=el('div','fgb');for(const [k,l] of arr)w.append(btn(l,()=>fn(k),'sm'+(cur===k?'':' alt')));return w};
@@ -2747,6 +2878,7 @@ function openForge(tab,npc){
       for(const [sl] of SLOTS)if(P.eq[sl])row(P.eq[sl],()=>P.eq[sl],v=>{P.eq[sl]=v},'Equipado');
       P.inv.forEach((e,i)=>row(e,()=>P.inv[i],v=>{P.inv[i]=v}));
       if(!list.children.length)list.append(el('p','','Você não tem itens para refinar.'));
+    }else if(fgTab==='s'){matShop(b,list,()=>openForge());
     }else if(fgTab==='w'){
       b.append(el('p','st','Construtores criam armas para todas as profissões. Escolha o tipo:'),chips(Object.keys(FAMN).map(k=>[k,FAMN[k]]),fgFam,k=>{fgFam=k;openForge()}));
       recipes(pool((it,id)=>it.s==='w'&&id.slice(0,2)===fgFam));
@@ -2759,7 +2891,7 @@ function openForge(tab,npc){
       for(const [ic,name,c,cost,fn] of X){const ok=hasMats(c)&&P.coins>=cost,r=el('div','it');r.append(ic(),el('b','',name),el('small','',Object.keys(c).map(k=>MATS[k].n+' '+matN(k)+'/'+c[k]).concat(cost?[cost+' moedas']:[]).join(', ')),
         btn('Criar',()=>{if(!hasMats(c)||P.coins<cost)return;if(fn()===false){fgMsg='Mochila cheia.';return openForge()}takeMats(c);P.coins-=cost;fgMsg='Você criou: '+name+'.';sfx('build');fx(P.x,P.z,0xffd34d,2.5);persist();openForge()},'sm'+(ok?'':' alt'),!ok));list.append(r)}
     }else{
-      b.append(el('p','st','Materiais caem direto para você quando um monstro é derrotado e não ocupam espaço na mochila.'));
+      b.append(el('p','st','Materiais caem direto para você quando um monstro é derrotado e não ocupam espaço na mochila. Também dá para comprar na Loja da Bia e com a Ferreira Duda, mas custa caro.'));
       if(!can)b.append(el('p','','Para refinar, fale com a Ferreira Duda na vila ou na Capital, ou peça a um amigo Construtor. Só Construtores criam armas, joias e roupas.'));
       for(const id in MATS){const M=MATS[id],r=el('div','it');r.append(matIcon(id),el('b',M.g>=3?'r3':M.g===2?'r2':'',M.n+' · '+matN(id)),el('small','','Onde cai: '+M.w+'.'));list.append(r)}
       if(TEST)b.append(btn('Teste: +50 de cada material',()=>{for(const id in MATS)matAdd(id,50);persist();openForge()},'sm alt'));
@@ -3304,6 +3436,7 @@ function hud(){
   if(P.skq){const S=skById(P.skq.id),t=MT[P.skq.k];lines.push(['Skill '+S.n,t.n+' '+P.skq.n+'/'+P.skq.need+' · toque para caçar','skill'])}
   const sig=JSON.stringify(lines);
   if(sig!==qsig){qsig=sig;const qb=$('qbox');qb.innerHTML='';for(const [a,b,mode] of lines){const e=el('button','ln');e.type='button';e.append(el('b','',a),el('i','',b));if(mode)e.onclick=()=>startAuto(mode);else e.disabled=true;qb.append(e)}}
+  qFit();
   $('autoc').hidden=!P.auto;
   {const c=$('clk');c.hidden=!DAYB.on;if(DAYB.on){const h=dayH,lb=h>=5&&h<7?'Amanhecer':h>=7&&h<17?'Dia':h>=17&&h<19.5?'Entardecer':'Noite',sig=lb;if(c.dataset.s!==sig){c.dataset.s=sig;c.innerHTML=(lb==='Noite'?'<svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>')+lb}}}
   $('hurt').style.opacity=P.hurt;
@@ -3311,6 +3444,17 @@ function hud(){
   if(bangR)bangR.visible=!!jq&&P.lvl>=jq.lvl&&JQ.s!=='on';
   scene.fog.near=55+dist*2;scene.fog.far=140+dist*5;
 }
+let qfK='';
+function qFit(){const qb=$('qbox'),sd=$('side');if(!qb||!sd)return;
+  /* só mede de novo quando algo que muda a altura da coluna mudou */
+  const key=[innerWidth,innerHeight,qsig,CUR,$('bChat').hidden,$('onl').hidden,$('onl').textContent.length,$('pvh').hidden,$('pvh').childElementCount,$('clk').hidden,$('coins').textContent.length,document.body.className,document.fonts?document.fonts.status:''].join('|');
+  if(key===qfK)return;qfK=key;qb.classList.remove('q1','q2','q3');sd.classList.remove('s1');sd.style.transform='';
+  const lim=()=>{const r=sd.getBoundingClientRect();let l=1e9;for(const a of document.querySelectorAll('#acts .ab')){const q=a.getBoundingClientRect();if(q.width&&q.right>r.left&&q.left<r.right)l=Math.min(l,q.top)}return l-4},
+        over=()=>sd.getBoundingClientRect().bottom-lim(),
+        fit=()=>{sd.style.transform='';const r=sd.getBoundingClientRect(),k=Math.max(.72,Math.min(1,(lim()-r.top)/r.height));if(k<1)sd.style.transform='scale('+k.toFixed(3)+')'};
+  if(!sd.getBoundingClientRect().width||over()<=0)return;
+  /* ordem do aperto: missão sem 2ª linha, só a 1ª missão, encolher a coluna, tirar a contagem de jogadores e por último esconder a missão (na arena a missão sai antes) */
+  for(const st of CUR===PVPI?['q1','q2','q3','fit','s1','fit']:['q1','q2','fit','s1','fit','q3','fit']){if(st==='fit')fit();else if(st==='s1')sd.classList.add('s1');else qb.classList.add(st);if(over()<=1)return}}
 let last=performance.now(),frame=0,hudT=0;const lastPos={x:0,z:0};
 function update(dt,time){
   const C=CLS[P.cls];
@@ -3749,7 +3893,7 @@ function makeAvatar(L){
   const AO={skin:L.sk,hair:L.hr,tunic:b?b.col:0xd9cfc0,style:b?b.style:'tunic',cape:b&&b.cape,rb:b&&(b.gm?0:b.r),pants:b&&b.gm?0xffd000:0x3a3355,boots:f?f.col:L.sk,rf:f&&f.r,
     hat:h&&h.look,hatCol:h&&h.col,rh:h&&h.r,gem:n&&n.col,rj:n&&n.r,wing:a&&a.look,wingCol:a&&a.col,ra:a&&a.r,tail:true,male:L.x==='m',eye:L.hr===0x2a2a3a?0x3a6fd0:L.hr};const w=E('w');let p;
   Object.assign(AO,{cls:L.c,sub:L.sb||null,face:L.fc,hairS:L.hs,tunicSet:!!b&&b.id!=='b_tunic',weapon:w&&(!w.cls||w.cls===L.c)?w:null,classHat:h?null:classHatOf(L.c,L.sb,L.x==='m')});
-  if(anReady(AO)){AO.tunicSet=!!b&&!STARTB.includes(b.id);p=anPerson(AO,root);p.kk.wt=w&&w.wt||DEFWT[L.c]}
+  if(anReady(AO)){AO.tunicSet=!!b&&!ovOwn(L.c,b);AO.ob=AO.tunicSet?b:null;AO.of=ovShoe(f);if(AO.ob)AO.clothK=1;p=anPerson(AO,root);p.kk.wt=w&&w.wt||DEFWT[L.c]}
   else if(KK.ok){p=kkPerson(AO,root);p.kk.wt=w&&w.wt||DEFWT[L.c]}
   else{p=person(AO,root);if(w&&(!w.cls||w.cls===L.c))addWeapon(p.aR,w)}
   let mt=null;if(m){mt=buildMount(m,root)}p.g.position.y=mt?mt.seat:0;return {root,p,mt,gm:!!(b&&b.gm)};
