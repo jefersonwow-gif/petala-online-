@@ -2845,7 +2845,7 @@ function lmOf(i){if(lmCache[i]!==undefined)return lmCache[i];const M=MAPS[i],T=L
   if(LMDG[M.n]!=null)L.push(Object.assign({t:'door',n:DGN[LMDG[M.n]].k,r:6.5,dj:LMDG[M.n]},dg(3,132,0,[0,6,12])));
   L.forEach((p,k)=>p.k=k);return lmCache[i]=L}
 /* chamado no começo da montagem do mapa, antes do chão: define os lugares, o lago e as estradas do mundo */
-function lmSet(i){const M=MAPS[i],L=lmOf(i)||[];LM=[];LK=null;lmRestOn=false;lmWet=0;if(M.dg==null&&!arriveAt)dgBack=null;
+function lmSet(i){const M=MAPS[i],L=lmOf(i)||[];LM=[];LK=null;lmRestOn=false;lmWet=0;WAY=null;WAYP=null;if(M.dg==null&&!arriveAt)dgBack=null;
   if(L.length&&!L.fit){L.fit=1;   // primeira visita a este mundo: cada lugar procura chão seco perto do seu ponto (sempre o mesmo resultado, para todos os jogadores)
     for(const p of L){if(p.t==='lake')continue;let best=null,bs=-1e9;
       find:for(const dr of p.dr)for(const da of[0,.16,-.16,.32,-.32,.48,-.48]){const a=p.a+da,r=p.rr+dr,x=Math.cos(a)*r,z=Math.sin(a)*r;let lo=H(x,z);for(let k=0;k<6;k++)lo=Math.min(lo,H(x+Math.cos(k*1.047)*p.r,z+Math.sin(k*1.047)*p.r));
@@ -3059,26 +3059,37 @@ function openDgDoor(){const p=LM.find(q=>q.t==='door');if(!p)return;const d=DGN[
     bt.append(btn(ok?'Entrar':'Precisa do nível '+d.lvl,()=>{closeDlg();dgBack={map:CUR,x:P.x,z:P.z};travel(i)},'',!ok),btn('Fechar',closeDlg,'alt'))})}
 function dgLeave(){if(!dgBack||traveling)return;const b=dgBack;dgBack=null;closeDlg();arriveAt={x:b.x,z:b.z};travel(b.map)}
 /* ---- desvio de obstáculos: quando o herói fica preso indo para um destino, procura um caminho em volta numa grade ao redor dele ---- */
-let WAY=null,WAYP=null;const WDI=[1,-1,0,0,1,1,-1,-1],WDJ=[0,0,1,-1,1,-1,1,-1];
+let WAY=null,WAYP=null,WAYF=0,WAYM=1;const WDI=[1,-1,0,0,1,1,-1,-1],WDJ=[0,0,1,-1,1,-1,1,-1];
+const heroSpd=()=>6.5*(1+Math.min(250,P.spd)/100)*(1+bv('spd'))*(lmWet?.6:1);
 function findWay(tx,tz){const C=.8,N=34,W=2*N+1,ox=P.x,oz=P.z,lim=N*C,fr=new Uint8Array(W*W),pv=new Int32Array(W*W).fill(-1),edge=(ISLE-4.3)*(ISLE-4.3),
-    near=solid.filter(s=>Math.abs(s.x-ox)<lim+s.r+1&&Math.abs(s.z-oz)<lim+s.r+1),
-    hit=(x,z,m)=>{for(const s of near){const dx=x-s.x,dz=z-s.z,rr=s.r+m;if(dx*dx+dz*dz<rr*rr)return true}return false};
-  for(let j=0;j<W;j++)for(let i=0;i<W;i++){const x=ox+(i-N)*C,z=oz+(j-N)*C;fr[j*W+i]=x*x+z*z<edge&&!hit(x,z,.56)?1:0}
+    near=solid.filter(s=>Math.abs(s.x-ox)<lim+s.r+1.5&&Math.abs(s.z-oz)<lim+s.r+1.5),
+    hit=(x,z,m)=>{for(const s of near){const dx=x-s.x,dz=z-s.z,rr=s.r+m;if(dx*dx+dz*dz<rr*rr)return true}return false},
+    /* trecho reto por onde o herói (raio .5) passa: m é a folga pedida e st o espaço entre as amostras */
+    seg=(x0,z0,x1,z1,m,st)=>{const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/st);for(let k=1;k<=n;k++){const t=k/n;if(hit(x0+(x1-x0)*t,z0+(z1-z0)*t,m))return false}return true};
+  /* casa livre = 1; casa com bastante folga em volta = 2 (entre duas assim o trecho nem precisa ser conferido) */
+  for(let j=0;j<W;j++)for(let i=0;i<W;i++){const x=ox+(i-N)*C,z=oz+(j-N)*C;fr[j*W+i]=x*x+z*z>=edge?0:!hit(x,z,1.16)?2:!hit(x,z,.56)?1:0}
   const st=N*W+N,q=[st];fr[st]=1;pv[st]=st;let best=st,bd=Math.hypot(tx-ox,tz-oz);
-  for(let h=0;h<q.length;h++){const c=q[h],ci=c%W,cj=(c-ci)/W,d=Math.hypot(ox+(ci-N)*C-tx,oz+(cj-N)*C-tz);if(d<bd-.01){bd=d;best=c}
+  for(let h=0;h<q.length;h++){const c=q[h],ci=c%W,cj=(c-ci)/W,cx=ox+(ci-N)*C,cz=oz+(cj-N)*C,d=Math.hypot(cx-tx,cz-tz);if(d<bd-.01){bd=d;best=c}
     for(let k=0;k<8;k++){const ni=ci+WDI[k],nj=cj+WDJ[k];if(ni<0||nj<0||ni>=W||nj>=W)continue;const nn=nj*W+ni;if(!fr[nn]||pv[nn]>=0)continue;
-      if(k>3&&(!fr[cj*W+ni]||!fr[nj*W+ci]))continue;pv[nn]=c;q.push(nn)}}
+      /* saindo do ponto de partida o herói pode estar encostado em alguma coisa: ali a folga pedida é a mínima */
+      if(c===st){if(!seg(cx,cz,ox+(ni-N)*C,oz+(nj-N)*C,.503,.1))continue}
+      else if(!(fr[c]===2&&fr[nn]===2)&&!seg(cx,cz,ox+(ni-N)*C,oz+(nj-N)*C,.54,.2))continue;
+      pv[nn]=c;q.push(nn)}}
   if(best===st)return null;
   const pts=[],out=[];for(let c=best;c!==st;c=pv[c]){const ci=c%W;pts.push([ox+(ci-N)*C,oz+((c-ci)/W-N)*C])}pts.reverse();
-  const clear=(x0,z0,x1,z1)=>{const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.35);for(let k=1;k<=n;k++){const t=k/n;if(hit(x0+(x1-x0)*t,z0+(z1-z0)*t,.54))return false}return true};
-  let ax=ox,az=oz,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!clear(ax,az,pts[j][0],pts[j][1]))j--;out.push(pts[j]);ax=pts[j][0];az=pts[j][1];i=j+1}
+  /* tira os pontos do meio sempre que dá para ir reto com folga */
+  let ax=ox,az=oz,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!seg(ax,az,pts[j][0],pts[j][1],.54,.3))j--;out.push(pts[j]);ax=pts[j][0];az=pts[j][1];i=j+1}
   return out}
-/* direção do próximo ponto do desvio em uso, enquanto ele servir para o destino atual */
-function wayDir(tx,tz,tol){if(!WAY)return null;if(Math.hypot(WAY.tx-tx,WAY.tz-tz)>tol){WAY=null;return null}
-  while(WAY.p.length){const w=WAY.p[0],dx=w[0]-P.x,dz=w[1]-P.z,l=Math.hypot(dx,dz);if(l<.45){WAY.p.shift();continue}return [dx/l,dz/l]}
-  WAY=null;return null}
-/* herói preso: tenta um desvio; se já tentou deste mesmo ponto, dá um passo de lado como antes */
-function wayStuck(T){const again=WAYP&&Math.hypot(P.x-WAYP[0],P.z-WAYP[1])<.6;WAYP=[P.x,P.z];WAY=null;if(!T||again)return false;const p=findWay(T.x,T.z);if(!p||!p.length)return false;WAY={p,tx:T.x,tz:T.z};return true}
+/* direção do próximo ponto do desvio em uso, enquanto ele servir para o destino atual. Perto do ponto, o herói é posto em cima dele:
+   assim ele anda exatamente pelos trechos que foram conferidos */
+function wayDir(tx,tz,tol,dt){if(!WAY)return null;if(Math.hypot(WAY.tx-tx,WAY.tz-tz)>tol){WAY=null;return null}
+  const w=WAY.p[0],dx=w[0]-P.x,dz=w[1]-P.z,l=Math.hypot(dx,dz);
+  if(l<Math.max(.2,heroSpd()*(dt||.05))){if(!blocked(w[0],w[1],.5)){P.x=w[0];P.z=w[1]}WAY.p.shift();if(!WAY.p.length)WAY=null;return [0,0]}
+  return [dx/l,dz/l]}
+/* herói preso: procura um desvio. Se ficar preso de novo no mesmo ponto: passo de lado, depois um recuo, depois procura outra vez */
+function wayStuck(T){const again=WAYP&&Math.hypot(P.x-WAYP[0],P.z-WAYP[1])<.6;WAYP=[P.x,P.z];WAY=null;WAYM=1;if(!again)WAYF=0;if(!T)return false;
+  const n=WAYF++;if(n%3===0){const p=findWay(T.x,T.z);if(p&&p.length){WAY={p,tx:T.x,tz:T.z};return true}}
+  if(n%3===2)WAYM=2;return false}
 let gates=[],arrive=null,gateCD=0;
 function wNeighbors(i){const p=WGRID[i];if(!p)return [];const out=[];WDIR.forEach(([dx,dz],d)=>{for(const k in WGRID){const q=WGRID[k];if(q[2]===p[2]&&q[0]===p[0]+dx&&q[1]===p[1]+dz)out.push({d,to:+k})}});return out}
 function gatePos(i,d){const R=(MAPS[i].R||250)-16,[dx,dz]=WDIR[d];let x=dx*R,z=dz*R;if(MAPS[i].capital){if(d===0)x=14;if(d===3)z=-14}return {x,z}}
@@ -4511,11 +4522,11 @@ function update(dt,time){
       P.dest=null;P.talk=null;P.engage=false;mark.visible=false;WAY=null;
     }else if(P.tgt&&P.engage&&!P.tgt.dead){
       const dx=P.tgt.x-P.x,dz=P.tgt.z-P.z,d=Math.hypot(dx,dz),rng=WS().range+P.tgt.t.s*(P.tgt.t.boss?1:.6);
-      if(d>rng){mx=dx/d;mz=dz/d;const w=wayDir(P.tgt.x,P.tgt.z,3);if(w){mx=w[0];mz=w[1]}}
+      if(d>rng){mx=dx/d;mz=dz/d;const w=wayDir(P.tgt.x,P.tgt.z,3,dt);if(w){mx=w[0];mz=w[1]}}
       else{P.ry=Math.atan2(dx,dz);if(P.atkT<=0){basic(P.tgt);P.atkT=WS().rate*(1-bv('hs'));P.swing=1}}
     }else if(P.dest){
       const dx=P.dest.x-P.x,dz=P.dest.z-P.z,d=Math.hypot(dx,dz),stop=P.talk?(P.talk==='portal'?3:2.4):.25;
-      if(d>stop){const w=wayDir(P.dest.x,P.dest.z,.05);if(w){mx=w[0];mz=w[1]}else{const q=steer(dx/d,dz/d,d);mx=q[0];mz=q[1]}}else{const t=P.talk;P.dest=null;P.talk=null;mark.visible=false;if(t)interact(t)}
+      if(d>stop){const w=wayDir(P.dest.x,P.dest.z,.05,dt);if(w){mx=w[0];mz=w[1]}else{const q=steer(dx/d,dz/d,d);mx=q[0];mz=q[1]}}else{const t=P.talk;P.dest=null;P.talk=null;mark.visible=false;if(t)interact(t)}
     }
   }
   if(P.side>0&&(mx||mz)){P.side-=dt;const a=P.sideDir*1.2,c=Math.cos(a),s=Math.sin(a),nx=mx*c-mz*s;mz=mx*s+mz*c;mx=nx}
@@ -4523,7 +4534,7 @@ function update(dt,time){
   if(ml>0){const ok=moveBy(P,mx*spdM*dt,mz*spdM*dt,.5);P.ry=Math.atan2(mx,mz);P.walk+=dt*11*ml;{const sn=Math.floor(P.walk/Math.PI);if(sn!==stepN){stepN=sn;sfx(mountO?'motor':'step')}}
     if(!ok&&P.dest&&!P.auto){if(P.talk){if(Math.hypot(P.dest.x-P.x,P.dest.z-P.z)<4.5){const t=P.talk;P.talk=null;P.dest=null;mark.visible=false;interact(t)}else if((P.talkT=(P.talkT||0)+dt)>5){P.dest=null;P.talk=null;P.talkT=0;log('Não deu para chegar. Chegue mais perto e toque de novo.')}}else{P.dest=null;mark.visible=false}}
     const moved=Math.hypot(P.x-lastPos.x,P.z-lastPos.z);
-    if(moved<spdM*dt*.3){P.stuck+=dt;if(P.stuck>.4&&P.side<=0){P.stuck=0;if(!wayStuck(il>.15?null:P.tgt&&P.engage&&!P.tgt.dead?P.tgt:P.dest)){P.side=.7;P.sideDir=R()<.5?-1:1}}}else P.stuck=0;
+    if(moved<spdM*dt*.3){P.stuck+=dt;if(P.stuck>.4&&P.side<=0){P.stuck=0;if(!wayStuck(il>.15?null:P.tgt&&P.engage&&!P.tgt.dead?P.tgt:P.dest)){P.side=.7;P.sideDir=(R()<.5?-1:1)*WAYM}}}else P.stuck=0;
   }
   lastPos.x=P.x;lastPos.z=P.z;
   for(const k in P.scd)P.scd[k]-=dt;for(const k of['atkT','defT','spdT','drT','hsT','lsT','crT','invT'])if(P.bf[k]>0)P.bf[k]-=dt;if(P.pb)for(const k of['atkT','defT','spdT','hsT'])if(P.pb[k]>0)P.pb[k]-=dt;bfA+=dt;if(bfA>.5){bfA=0;bfHud()}
