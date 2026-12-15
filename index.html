@@ -279,7 +279,7 @@ body.menu #vig{display:none}
 <div class="ov" id="intro">
   <div class="card">
     <h1>Pétala Online</h1>
-    <p class="ver">Versão 35 · novidade: cada mundo de caça tem lugares para descobrir (lago com passarela, ruínas, refúgio com fogueira e mais) · descobrir dá XP e moedas</p>
+    <p class="ver">Versão 36 · novidade: cavernas no planeta Luar · monstros que renascem sem parar e pedras de refino caindo 5 vezes mais · a boca da caverna fica perto do acampamento</p>
     <div id="acctBox" class="acct" hidden><span id="acct"></span><button class="btn alt sm" id="logout" type="button">Sair</button></div>
     <div id="cont" hidden>
       <p id="conttx">Escolha seu personagem</p>
@@ -313,7 +313,7 @@ body.menu #vig{display:none}
 <div class="ov" id="login" hidden>
   <form class="card" id="lgForm">
     <h1>Pétala Online</h1>
-    <p class="ver">Versão 35 · novidade: cada mundo de caça tem lugares para descobrir (lago com passarela, ruínas, refúgio com fogueira e mais) · descobrir dá XP e moedas</p>
+    <p class="ver">Versão 36 · novidade: cavernas no planeta Luar · monstros que renascem sem parar e pedras de refino caindo 5 vezes mais · a boca da caverna fica perto do acampamento</p>
     <p>Entre na sua conta para jogar online com outras pessoas. O personagem fica salvo na conta.</p>
     <div class="lab">E-mail</div>
     <input class="inp" id="lgE" type="email" autocomplete="username" required>
@@ -706,7 +706,7 @@ const mapI=n=>MAPS.findIndex(M=>M.n===n),nwI=j=>MAPS.findIndex(M=>M.nw===j);
 const PLN=[
  {n:'Pétala',s:'O planeta das flores, onde toda aventura começa.',col:0x6fd06f,c2:0xff8fc0,city:CAPI,to:'à Capital Aurora',cols:4,rows:4,
   g:[[11,3,0],[2,1,1],[7,2,1],[10,3,1],[5,0,2],[CAPI,1,2],[1,2,2],[0,1,3],[6,2,3],[3,3,3]]},
- {n:'Luar',s:'Planeta de neve, cristal e máquinas. Aqui as pedras de refino caem 3 vezes mais.',col:0xbfd0ff,c2:0x6f8fff,city:mapI('Porto Luar'),to:'a Porto Luar',cols:3,rows:2,
+ {n:'Luar',s:'Planeta de neve, cristal e máquinas. Aqui as pedras de refino caem 3 vezes mais; nas cavernas, 5 vezes mais.',col:0xbfd0ff,c2:0x6f8fff,city:mapI('Porto Luar'),to:'a Porto Luar',cols:3,rows:2,
   g:[[12,0,0],[nwI(3),1,0],[nwI(4),2,0],[8,0,1],[mapI('Porto Luar'),1,1],[9,2,1]]},
  {n:'Selva Viva',s:'Planeta de florestas gigantes, sombras e dragões.',col:0x3fbf6f,c2:0x9a5fd1,city:mapI('Vila Cipó'),to:'à Vila Cipó',cols:3,rows:3,
   g:[[nwI(2),0,0],[nwI(5),1,0],[nwI(6),2,0],[nwI(1),0,1],[mapI('Vila Cipó'),1,1],[nwI(0),0,2],[14,1,2]]},
@@ -781,8 +781,8 @@ const MATS={
  cr:{n:'Couro',c:0xb07a4a,w:'Lobos, lagartos, aranhas, escorpiões, aves, morcegos, sapos e coelhos'},
  cs:{n:'Cristal bruto',c:0x9fe8ff,w:'Geleias, fantasmas, anjos, múmias e bonecos de neve'},
  ou:{n:'Ouro',c:0xffd34d,w:'Monstros ferozes, ancestrais e chefes'},
- r1:{n:'Pedra de refino',c:0x8fd0ff,g:1,w:'Qualquer monstro. Cai 3 vezes mais nas masmorras e no planeta Luar'},
- r2:{n:'Pedra de refino brilhante',c:0xc77dff,g:2,w:'Monstros de nível 20 ou mais e chefes. Cai mais nas masmorras e no planeta Luar'},
+ r1:{n:'Pedra de refino',c:0x8fd0ff,g:1,w:'Qualquer monstro. Cai 3 vezes mais nas masmorras e no planeta Luar, e 5 vezes mais nas cavernas do Luar'},
+ r2:{n:'Pedra de refino brilhante',c:0xc77dff,g:2,w:'Monstros de nível 20 ou mais e chefes. Cai mais nas masmorras e no planeta Luar, e mais ainda nas cavernas do Luar'},
  r3:{n:'Pedra de refino estelar',c:0x7ff6ff,g:3,w:'Chefes Supremos, chefes e baús de masmorra. Raro em monstros de nível 45 ou mais'},
  pp:{n:'Pó de proteção',c:0xffd9ec,g:2,w:'Chefes e baús de masmorra'},
  zf:{n:'Essência de fogo',c:0xff5a1f,w:'Vulcão Rubro e Fornalha do Dragão'},
@@ -794,7 +794,7 @@ const MATS={
  nu:{n:'Núcleo lendário',c:0xff9cf0,g:3,w:'Chefes Supremos (sempre), chefes de masmorra e, com sorte, chefes dos mundos'}};
 const MSH={golem:'fe',knight:'fe',demon:'fe',dragon:'fe',treant:'md',shroom:'md',cactus:'md',ufo:'ol',alien:'ol',fish:'ol',squid:'ol',robot:'eg',turret:'eg',wolf:'cr',lizard:'cr',spider:'cr',scorp:'cr',bird:'cr',bat:'cr',frog:'cr',yeti:'cr',rabbit:'cr',jelly:'cs',ghost:'cs',angel:'cs',mummy:'cs',snowman:'cs'};
 const MBAS=['fe','md','ol','eg','cr','cs'],ESA=['zf','zg','zr','zs','zl','zn'],ESS=['zn','zl','zg','zf','zl','zn','zs','zg','zr','zr','zg','zl','zr','zr','zs'],ESN={1:'zr',8:'zs',10:'zr'};
-const essOf=i=>{const M=MAPS[i];return M.dg!=null?pick(ESA):(M.nw!=null&&ESN[M.nw])||ESS[likeI(i)]||'zn'};
+const essOf=i=>{if(MAPS[i].cave!=null)i=MAPS[i].par;const M=MAPS[i];return M.dg!=null?pick(ESA):(M.nw!=null&&ESN[M.nw])||ESS[likeI(i)]||'zn'};
 const MKIT={r1:5,fe:10,md:10,cr:10,cs:6};
 /* refino: bônus de atributos por nível (+1 a +10), chance de sucesso e poderes extras em +4, +7 e +10 */
 const RFM=[0,.05,.10,.15,.21,.27,.33,.40,.48,.57,.70],RFCH=[0,1,1,.95,.9,.8,.7,.6,.5,.4,.3];
@@ -853,7 +853,7 @@ function loadSave(save){
 }
 if(save&&save.cls)loadSave(save);
 if(TEST)P.coins=MAXC;
-function snap(){return {cls:P.cls,p:{name:P.name,cls:P.cls,job:P.job,hair:P.hair,skin:P.skin,lvl:P.lvl,xp:P.xp,coins:P.coins,pot:P.pot,inv:P.inv,eq:P.eq,map:MAPS[P.map]&&MAPS[P.map].pvp?PLN[P.pl||0].city:P.map,kills:P.kills,gotAll:P.gotAll,sk:P.sk,bar:P.bar,skOpen:P.skOpen,skq:P.skq,skAll:P.skAll,sub:P.sub||null,dgc:P.dgc||{},pet:P.pet||0,leg:P.leg||{},mats:P.mats||{},pv:P.pv||null,sex:P.sex||'f',face:P.face||null,pl:P.pl||0,disc:P.disc||{}},q:Q,jq:JQ}}
+function snap(){return {cls:P.cls,p:{name:P.name,cls:P.cls,job:P.job,hair:P.hair,skin:P.skin,lvl:P.lvl,xp:P.xp,coins:P.coins,pot:P.pot,inv:P.inv,eq:P.eq,map:MAPS[P.map]&&MAPS[P.map].pvp?PLN[P.pl||0].city:MAPS[P.map]&&MAPS[P.map].cave!=null?MAPS[P.map].par:P.map,kills:P.kills,gotAll:P.gotAll,sk:P.sk,bar:P.bar,skOpen:P.skOpen,skq:P.skq,skAll:P.skAll,sub:P.sub||null,dgc:P.dgc||{},pet:P.pet||0,leg:P.leg||{},mats:P.mats||{},pv:P.pv||null,sex:P.sex||'f',face:P.face||null,pl:P.pl||0,disc:P.disc||{}},q:Q,jq:JQ}}
 function persist(force){if(menu&&!force)return;CHS[CS]=snap();if(ONLINE){dirty=true;return}try{localStorage.setItem(SKEY,JSON.stringify(CHS));localStorage.setItem(SKEY+'-cur',CS)}catch(e){}}
 let ONLINE=false,dirty=false;
 function stats(){
@@ -1017,7 +1017,7 @@ const SKI={b_bomb:'bomb',b_repair:'wrench',b_tough:'gear',b_mine:'mine',b_robot:
 const JOBI={war:'spin',arc:'rain',mag:'burst',bld:'tower'},ATKI={war:'sword',arc:'bow',mag:'staff',bld:'hammer'};
 const jobSk=()=>({id:'job',n:skName(),sh:skName(),t:'Habilidade da profissão',mp:CLS[P.cls].sk.mp,cd:CLS[P.cls].sk.cd,col:0x8a5cf0,ic:JOBI[P.cls]});
 const skOpen=S=>TEST&&P.skAll||S.req<=1||!!(P.skOpen&&P.skOpen[S.id]);
-function skTarget(req){let best=null;for(const k in MT){const t=MT[k];if(t.boss||t.elite||t.lvl>req+1)continue;if(!best||t.lvl>best.lvl)best=t}return best||MT.jelly}
+function skTarget(req){let best=null;for(const k in MT){const t=MT[k];if(t.boss||t.elite||t.dgm||t.cvm||t.lvl>req+1)continue;if(!best||t.lvl>best.lvl)best=t}return best||MT.jelly}
 const skById=id=>id==='job'?jobSk():SKX[id]||null;
 const skLv=id=>(P.sk&&P.sk[id])||0;
 const skPts=()=>(P.lvl-1)+2*P.job+(TEST?99:0)-Object.values(P.sk||{}).reduce((a,b)=>a+b,0);
@@ -1080,7 +1080,7 @@ function dayTick(tx,ty,tz){
   sun.position.set(tx+_ld.x*42,ty+_ld.y*42,tz+_ld.z*42);sun.target.position.set(tx,ty,tz);
   sun.color.copy(SUNC).lerp(DUSKC,u).lerp(MOONC,n);sun.intensity=.98*(1-n)+.3*n-.14*u;
   hemi.color.copy(HEMC).lerp(HEMN,n);hemi.intensity=DAYB.hI*(1-.45*n);anLit.value.copy(tint).multiplyScalar((1-.4*n)*Math.min(1,DAYB.hI/.92+.08));
-  lamp.intensity=Math.max(n*2,u*1.2);lamp.position.set(tx,ty+2.6,tz);
+  lamp.intensity=Math.max(n*2,u*1.2);if(CV){sun.intensity=.4;lamp.intensity=1.5}lamp.position.set(tx,ty+2.6,tz);
   const cp=cam.position,ce=Math.max(-.2,el);
   sunSpr.visible=DAYB.on&&el>-.1;if(sunSpr.visible){_sd.set(Math.cos(az)*Math.cos(Math.asin(ce)),ce,Math.sin(az)*Math.cos(Math.asin(ce)));sunSpr.position.copy(cp).addScaledVector(_sd,300);sunSpr.material.color.copy(SUNC).lerp(DUSKC,u)}
   moonSpr.visible=DAYB.on&&n>.3;if(moonSpr.visible){const me=Math.max(.15,-el);_sd.set(Math.cos(az+Math.PI)*Math.cos(Math.asin(me)),me,Math.sin(az+Math.PI)*Math.cos(Math.asin(me)));moonSpr.position.copy(cp).addScaledVector(_sd,300);moonSpr.material.opacity=Math.min(1,(n-.3)*2)}
@@ -1168,8 +1168,9 @@ function glowSprite(col,s){const sp=new THREE.Sprite(new THREE.SpriteMaterial({m
 
 /* ================= terreno ================= */
 let ISLE=250;const PROPK=1.8;let CUR=0;
-let LK=null,ROADD=[],LM=[];   // lago, direções das estradas e lugares do mundo atual
+let LK=null,ROADD=[],LM=[],CV=null;   // lago, direções das estradas e lugares do mundo atual
 function H(x,z){
+  if(CV)return cvH(x,z);
   const M=MAPS[CUR],r=Math.hypot(x,z),sd=CUR*1.7;
   let h=M.amp*(1.4*Math.sin(x*.045+sd)*Math.cos(z*.05-sd)+.7*Math.sin(x*.12+z*.08+sd)+.4*Math.cos(z*.15-x*.05));
   const t=clamp((r-M.flat)/18);h*=t*t*(3-2*t);
@@ -1194,14 +1195,14 @@ function gcolor(M,x,z,h,r){
   return Math.abs(Math.sin(x*.5))<.08||Math.abs(Math.sin(z*.5))<.08?tc.set(0x5a4a3a):tc.setHSL(.08,.18,.5+.04*Math.sin(x*.2+z*.1));
 }
 const solid=[],trees=[],mons=[],drops=[],fxs=[],shots=[],warns=[],timers=[];let npcs=[],clickables=[],ground=null;
-function blocked(x,z,r){if(Math.hypot(x,z)>ISLE-4)return true;for(const s of solid){const dx=x-s.x,dz=z-s.z,rr=s.r+r;if(dx*dx+dz*dz<rr*rr)return true}return false}
+function blocked(x,z,r){if(Math.hypot(x,z)>ISLE-4)return true;if(CV&&cvD(x,z)>-r)return true;for(const s of solid){const dx=x-s.x,dz=z-s.z,rr=s.r+r;if(dx*dx+dz*dz<rr*rr)return true}return false}
 /* desvia dos obstáculos redondos (chafariz, bancas, árvores) que estão no caminho até o destino */
 function steer(ux,uz,d){let bx=0,bz=0;const D=P.dest;
   for(const s of solid){if(D&&Math.hypot(s.x-D.x,s.z-D.z)<s.r+.6)continue;const ox=s.x-P.x,oz=s.z-P.z,pr=ox*ux+oz*uz;if(pr<-.3||pr>Math.min(d,s.r+4))continue;
     const lat=ox*uz-oz*ux,need=s.r+.9,al=Math.abs(lat);if(al>=need)continue;const k=(need-al)/need,sg=lat<0?-1:1;bx-=sg*uz*k*2.2;bz+=sg*ux*k*2.2}
   const nx=ux+bx,nz=uz+bz,l=Math.hypot(nx,nz)||1;return [nx/l,nz/l]}
 function moveBy(o,dx,dz,r){const nx=o.x+dx,nz=o.z+dz;if(!blocked(nx,nz,r)){o.x=nx;o.z=nz;return true}if(!blocked(nx,o.z,r)){o.x=nx;return true}if(!blocked(o.x,nz,r)){o.z=nz;return true}return false}
-function ringPos(a,b){let x,z,n=0;do{const an=R()*TAU,r=rnd(a,b);x=Math.cos(an)*r;z=Math.sin(an)*r}while((blocked(x,z,1)||lmNear(x,z))&&++n<50);return[x,z]}
+function ringPos(a,b){if(b<0)return cvSpot(a);let x,z,n=0;do{const an=R()*TAU,r=rnd(a,b);x=Math.cos(an)*r;z=Math.sin(an)*r}while((blocked(x,z,1)||lmNear(x,z))&&++n<50);return[x,z]}
 
 /* ================= personagens ================= */
 function wingsOn(parent,look,col,r,sc,y,z){
@@ -2721,8 +2722,8 @@ function shotCam(){SC[0]=yaw;SC[1]=pitch;SC[2]=dist;const s=SHOT;if(!s||menu)ret
   if(k>=1)SHOT=null;else if(!s.fast&&drag&&drag.moved)SHOT={t0:performance.now(),ms:350,hold:0,y:SC[0],p:SC[1],d:SC[2],fast:1};
   return SC}
 /* ---- viagem: no mesmo planeta pelo portal (rápida) ou andando pelos portões; entre planetas só de navio ---- */
-function hopTo(j){const a=plOf(CUR),b=PLOF[j];if(b==null||a===b)return{via:'portal',to:j};if(CUR!==PLN[a].city)return{via:'portal',to:PLN[a].city};return{via:'cap',to:b}}
-const autoMap=()=>{if(!P.auto)return null;if(P.auto.map!=null)return P.auto.map;if(P.auto.gate!=null)return null;const t=autoTarget(P.auto);return t?t.map:null};
+function hopTo(j){if(CV)return{via:'cvexit',to:MAPS[CUR].par};const a=plOf(CUR),b=PLOF[j];if(b==null||a===b)return{via:'portal',to:j};if(CUR!==PLN[a].city)return{via:'portal',to:PLN[a].city};return{via:'cap',to:b}}
+const autoMap=()=>{if(!P.auto)return null;if(P.auto.map!=null)return P.auto.map;if(P.auto.gate!=null)return null;if(P.auto.cave!=null)return CVN[P.auto.cave].par;const t=autoTarget(P.auto);return t?t.map:null};
 function autoHop(j){const id=hopTo(j).via,n=npcs.find(q=>q.id===id);if(!n){P.auto=null;return}if(P.talk!==id){P.talk=id;P.dest={x:n.x,z:n.z};P.engage=false}}
 const liaMap=()=>{const a=plOf(CUR);return a===0?(CUR===CAPI?CAPI:0):PLN[a].city};
 const SHIPSVG='<svg viewBox="0 0 120 90"><path d="M14 58h92l-12 20a8 8 0 0 1-7 4H33a8 8 0 0 1-7-4z" fill="#9a6a3c" stroke="#5a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M20 63h80" stroke="#fff1d8" stroke-width="4" stroke-linecap="round"/><path d="M60 8v50" stroke="#5a3a1c" stroke-width="4" stroke-linecap="round"/><path d="M64 12c26 6 34 22 34 40H64z" style="fill:var(--s,#ff8fc0)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M56 16c-18 6-26 18-28 36h28z" fill="#fff" opacity=".92"/><circle cx="80" cy="38" r="5" fill="#ffd34d"/><path d="M60 9l15-4-15-5z" fill="#ffd34d"/></svg>';
@@ -2762,6 +2763,7 @@ function openBigMap(){if(menu||P.dead||traveling)return;const M=MAPS[CUR],k=PLOF
       txt=(t,x,y,col,sz)=>{g.font='600 '+(sz||25)+'px Fredoka,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';const hw=g.measureText(t).width/2+6;x=Math.max(hw,Math.min(W-hw,x));y=Math.max(16,Math.min(W-16,y));g.lineJoin='round';g.lineWidth=6;g.strokeStyle='rgba(20,16,40,.9)';g.strokeText(t,x,y);g.fillStyle=col||'#fff';g.fillText(t,x,y)};
     g.fillStyle=hex(M.water);g.fillRect(0,0,W,W);g.fillStyle=hex(M.beach);g.beginPath();g.arc(c,c,ISLE*sc,0,TAU);g.fill();g.fillStyle=M.land;g.beginPath();g.arc(c,c,(ISLE-6)*sc,0,TAU);g.fill();
     const leg=el('div','list'),row=(col,n,d)=>{const r=el('div','it');r.append(swatch(col),el('b','',n),el('small','',d));leg.append(r)},sp=M.spawns,ZN=[[118,'#ff6a6a',0xff4040,'Zona feroz'],[174,'#c98aff',0xb040ff,'Zona ancestral'],[226,'#ffd34d',0xffd34d,'Covil do chefe']];
+    if(CV)cvLeg(row);
     if(sp.length){   // faixas dos monstros, do mais fraco (perto do acampamento) ao chefe
       for(let i=2;i>=0;i--){const t=MT[sp[i][0]];g.fillStyle=hex(t.col)+'55';g.beginPath();g.arc(c,c,sp[i][2]*sc,0,TAU);g.arc(c,c,sp[i][1]*sc,0,TAU,true);g.fill()}
       ring((sp[3][1]+sp[3][2])/2,'#9b2fd1',5,[12,9]);
@@ -2773,19 +2775,19 @@ function openBigMap(){if(menu||P.dead||traveling)return;const M=MAPS[CUR],k=PLOF
        if(l2.length)row(ZN[1][2],'Zona ancestral','Monstros ancestrais, nível '+Math.min(...l2)+' a '+Math.max(...l2)+' · depois dos pilares roxos');
        if(z)row(ZN[2][2],'Covil do chefe',z.n+', nível '+z.lvl+' · na borda da ilha')}}
     if(M.town||M.capital){g.fillStyle=M.capital?'rgba(255,255,255,.3)':'#cdb89c';g.beginPath();g.arc(c,c,(M.capital?32:12)*sc,0,TAU);g.fill()}
-    if(LM.length)lmMini(g,c,c,sc,1);
+    if(LM.length)lmMini(g,c,c,sc,1);if(CV)cvMini(g,c,c,sc,txt);
     g.strokeStyle='rgba(240,228,205,.95)';g.lineWidth=5;g.lineCap='round';g.setLineDash([2,10]);for(const q of gates){g.beginPath();g.moveTo(c,c);g.lineTo(X(q.x),X(q.z));g.stroke()}
     if(HARB){g.beginPath();g.moveTo(c,c);g.lineTo(X(HARB.ax),X(HARB.az));g.stroke()}g.setLineDash([]);g.lineCap='butt';
     for(const m of mons){if(m.dead||m.gone||m.t.dummy)continue;g.fillStyle=m.t.boss?'#9b2fd1':'rgba(192,40,63,.8)';g.beginPath();g.arc(X(m.x),X(m.z),m.t.boss?10:3.5,0,TAU);g.fill();if(m.t.boss){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}}
-    for(const n of npcs){if(n.id==='chest')continue;g.fillStyle=n.id==='portal'?'#c9a7ff':n.id==='cap'?'#4fb8e8':n.id==='dgdoor'?'#ff8fc0':'#ffd34d';g.strokeStyle='#2a0f24';g.lineWidth=2;g.beginPath();g.arc(X(n.x),X(n.z),n.id==='cap'?10:7,0,TAU);g.fill();g.stroke()}
+    for(const n of npcs){if(n.id==='chest')continue;g.fillStyle=n.id==='portal'?'#c9a7ff':n.id==='cap'?'#4fb8e8':n.id==='dgdoor'?'#ff8fc0':n.id==='cvdoor'||n.id==='cvexit'?'#8ff0ff':'#ffd34d';g.strokeStyle='#2a0f24';g.lineWidth=2;g.beginPath();g.arc(X(n.x),X(n.z),n.id==='cap'?10:7,0,TAU);g.fill();g.stroke()}
     for(const q of gates){const ok=gateOk(q.to),x=X(q.x),z=X(q.z),ver=Math.abs(q.z)>Math.abs(q.x);g.fillStyle=ok?hex(MAPS[q.to].col):'#777788';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.rect(x-12,z-12,24,24);g.fill();g.stroke();
       txt((ok?'':'Nv '+MAPS[q.to].lvl+' · ')+MAPS[q.to].n,x,ver?z+(q.z<0?-28:28):z-30,'#fff',24)}
     if(HARB)txt('Porto',X(HARB.x)+6,X(HARB.z)+30,'#bfe8ff',24);
     if(M.capital)txt('Praça',c,c-32*sc-18,'#fff',23);else if(M.town)txt('Vila',c,c+12*sc+18,'#fff',23);else if(sp.length)txt('Acampamento',c,c+30,'#fff',23);
     g.save();g.translate(X(P.x),X(P.z));g.rotate(-P.ry);g.fillStyle='#fff';g.strokeStyle='#2a0f24';g.lineWidth=3;g.beginPath();g.moveTo(0,17);g.lineTo(-11,-11);g.lineTo(11,-11);g.closePath();g.stroke();g.fill();g.restore();
-    cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*W-c)/sc,z=((e.clientY-r.top)/r.height*W-c)/sc;if(Math.hypot(x,z)>ISLE-5)return log('Ali é mar. Toque dentro da ilha');
+    cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*W-c)/sc,z=((e.clientY-r.top)/r.height*W-c)/sc;if(Math.hypot(x,z)>ISLE-5)return log('Ali é mar. Toque dentro da ilha');if(CV&&cvD(x,z)>-.6)return log('Ali é rocha. Toque num salão ou num túnel');
       closeDlg();P.auto=null;P.tgt=null;P.engage=false;P.talk=null;P.dest={x,z};mark.position.set(x,H(x,z)+.1,z);mark.visible=true;log('Indo até o ponto marcado no mapa')};
-    lmList(b);if(leg.children.length)b.append(el('h3','','Monstros deste mundo'),leg);dlgTop();
+    lmList(b);if(leg.children.length)b.append(el('h3','',CV?'Monstros desta caverna':'Monstros deste mundo'),leg);dlgTop();
     bt.append(btn('Mapa dos planetas',()=>{closeDlg();openPortal()}),btn('Fechar',closeDlg,'alt'))})}
 const WDIR=[[0,-1,'Norte'],[1,0,'Leste'],[0,1,'Sul'],[-1,0,'Oeste']];
 /* ---- lugares: pontos de referência dentro dos mundos de caça (desenho próprio) ----
@@ -2843,9 +2845,10 @@ function lmOf(i){if(lmCache[i]!==undefined)return lmCache[i];const M=MAPS[i],T=L
     dg=(k,r,j,dr)=>{const a=Math.PI/4+(rot+k)*Math.PI/2+j;return{x:Math.cos(a)*r,z:Math.sin(a)*r,a,rr:r,dr}};
   L.push(Object.assign({t:T[2][0],n:T[2][1],r:8},dg(0,102,.12,[0,-6,4])),Object.assign({t:'rest',n:T[3],r:7},dg(1,150,-.1,[0,-8,8])),Object.assign({t:T[4][0],n:T[4][1],r:8,s:T[4][0]==='statue'?1.45:1},dg(2,198,.08,[0,-8,8])));
   if(LMDG[M.n]!=null)L.push(Object.assign({t:'door',n:DGN[LMDG[M.n]].k,r:6.5,dj:LMDG[M.n]},dg(3,132,0,[0,6,12])));
+  if(CVW[i]!=null)L.push(Object.assign({t:'cave',n:CVN[CVW[i]].n,r:6.5,cj:CVW[i]},dg(3,66,0,[0,5,-5,10])));   // boca da caverna: perto do acampamento, antes da zona feroz
   L.forEach((p,k)=>p.k=k);return lmCache[i]=L}
 /* chamado no começo da montagem do mapa, antes do chão: define os lugares, o lago e as estradas do mundo */
-function lmSet(i){const M=MAPS[i],L=lmOf(i)||[];LM=[];LK=null;lmRestOn=false;lmWet=0;WAY=null;WAYP=null;if(M.dg==null&&!arriveAt)dgBack=null;
+function lmSet(i){const M=MAPS[i];CV=M.cave!=null?cvLay(M.cave):null;const L=lmOf(i)||[];LM=[];LK=null;lmRestOn=false;lmWet=0;WAY=null;WAYP=null;if(M.dg==null&&!arriveAt)dgBack=null;
   if(L.length&&!L.fit){L.fit=1;   // primeira visita a este mundo: cada lugar procura chão seco perto do seu ponto (sempre o mesmo resultado, para todos os jogadores)
     for(const p of L){if(p.t==='lake')continue;let best=null,bs=-1e9;
       find:for(const dr of p.dr)for(const da of[0,.16,-.16,.32,-.32,.48,-.48]){const a=p.a+da,r=p.rr+dr,x=Math.cos(a)*r,z=Math.sin(a)*r;let lo=H(x,z);for(let k=0;k<6;k++)lo=Math.min(lo,H(x+Math.cos(k*1.047)*p.r,z+Math.sin(k*1.047)*p.r));
@@ -2991,6 +2994,7 @@ function lmGeo(p,pal,D,M){const B=cuP(),E=cuP(),sk=pal[1],wd=pal[2],gl=pal[4],ac
     B.cube(st,0,4.3,1.35,4.9,.8,1.2);B.cube(0x0a0612,0,1.9,1.1,2.7,3.8,.9);E.cube(dc,0,3.86,1.92,2.66,.1,.06);E.add(G.oct,dc,cuTM(0,5.2,1.5,.42,.62,.2));
     for(let k=0;k<3;k++)B.cube(st,0,.08,2.4+k*.95,3.6-k*.5,.16,.9);
     S.push([0,-2,4.2],[-4.2,-.8,2.2],[4,-1.2,2.3],[-1.85,1.35,.8],[1.85,1.35,.8]);top=6.8;occ=4.4}
+  else if(t==='cave'){const q=cvMouth(p,B,E,S,L,sk,st);top=q[0];occ=q[1]}
   return{g:B.geo(),e:E.geo(),S,L,top,occ}}
 /* lago: passarela de madeira com corrimão e lanternas em cima do dique, e a margem enfeitada no tema. hy(x,z) é a altura do chão em relação à passarela */
 function lmLakeGeo(p,pal,hy){const B=cuP(),E=cuP(),sk=pal[1],wd=pal[2],lf=pal[3],gl=pal[4],L=[],r=p.r,n=lmRnd(CUR*57+11),rr=(a,b)=>a+(b-a)*n(),k=p.kind,wy=-1.4;
@@ -3022,7 +3026,7 @@ function buildPlaces(i){if(!LM.length)return;const M=MAPS[i],D=M.like!=null?M.li
     for(const [lx,lz,r] of o.S){const w=W(lx,lz);solid.push({x:w[0],z:w[1],r:r*sc})}
     {const rr=(o.occ||.1)*sc;trees.push({position:g.position,scale:{x:rr>3.2?rr/.8:rr/3},userData:{},get visible(){return g.visible},set visible(v){g.visible=v}})}
     p.tag=addTag(ok?p.n:'Lugar desconhecido',p.x,o.top*sc,p.z,ok?lmTy(p):'Chegue perto para descobrir');tags3.push(p.tag);
-    if(p.t==='door'){const w=W(0,4.6);g.traverse(q=>{if(q.isMesh)q.userData.npc='dgdoor'});npcs.push({id:'dgdoor',x:w[0],z:w[1],g})}}}
+    if(p.t==='door'||p.t==='cave'){const id=p.t==='door'?'dgdoor':'cvdoor',w=W(0,4.6);g.traverse(q=>{if(q.isMesh)q.userData.npc=id});npcs.push({id,x:w[0],z:w[1],g})}}}
 /* a cada quadro: água do lago deixa o herói mais lento, lava queima (nunca abaixo de um quarto da vida), fogueira descansa e lugar novo é descoberto */
 function lmTick(dt){lmWet=0;if(!LM.length||menu||P.dead)return;
   if(LK&&LK.kind!=='i'){const d=Math.hypot(P.x-LK.x,P.z-LK.z);
@@ -3041,10 +3045,10 @@ function lmMini(g,ox,oz,sc,big){const M=MAPS[CUR],seen=lmSeen();
   for(const p of LM){const x=ox+p.x*sc,z=oz+p.z*sc;
     if(p.t==='lake'){g.fillStyle=p.kind==='i'?'#dff4ff':hex(M.water);g.strokeStyle=hex(M.beach);g.lineWidth=Math.max(2,1.4*sc);g.beginPath();g.arc(x,z,(p.r-2)*sc,0,TAU);g.fill();g.stroke();
       if(p.kind!=='i'){g.strokeStyle='#c89a62';g.lineWidth=Math.max(3,4.6*sc);g.beginPath();g.moveTo(x-p.ux*(p.r-1)*sc,z-p.uz*(p.r-1)*sc);g.lineTo(x+p.ux*(p.r-1)*sc,z+p.uz*(p.r-1)*sc);g.stroke()}}
-    else if(p.t!=='door'){const s=big?10:8;g.fillStyle=seen>>p.k&1?'#ffe9a0':'#9a9ab0';g.strokeStyle='#2a0f24';g.lineWidth=2;g.beginPath();g.moveTo(x,z-s);g.lineTo(x+s,z);g.lineTo(x,z+s);g.lineTo(x-s,z);g.closePath();g.fill();g.stroke()}}}
+    else if(p.t!=='door'&&p.t!=='cave'){const s=big?10:8;g.fillStyle=seen>>p.k&1?'#ffe9a0':'#9a9ab0';g.strokeStyle='#2a0f24';g.lineWidth=2;g.beginPath();g.moveTo(x,z-s);g.lineTo(x+s,z);g.lineTo(x,z+s);g.lineTo(x-s,z);g.closePath();g.fill();g.stroke()}}}
 /* lista dos lugares no mapa grande, com o botão Ir */
 function lmGo(p){let x,z;P.auto=null;P.tgt=null;P.engage=false;P.talk=null;
-  if(p.t==='door'){const n=npcs.find(q=>q.id==='dgdoor');x=n.x;z=n.z;P.talk='dgdoor'}else{const L=Math.hypot(p.x,p.z),k=(L-p.r-2.5)/L;x=p.x*k;z=p.z*k}
+  if(p.t==='door'||p.t==='cave'){const id=p.t==='door'?'dgdoor':'cvdoor',n=npcs.find(q=>q.id===id);x=n.x;z=n.z;P.talk=id}else{const L=Math.hypot(p.x,p.z),k=(L-p.r-2.5)/L;x=p.x*k;z=p.z*k}
   P.dest={x,z};mark.position.set(x,H(x,z)+.1,z);mark.visible=true;log('Indo até '+(lmSeen()>>p.k&1?p.n:'o lugar marcado no mapa'))}
 function lmList(b){if(!LM.length)return;const seen=lmSeen(),list=el('div','list');let n=0;
   for(const p of LM){const ok=seen>>p.k&1,r=el('div','it');if(ok)n++;
@@ -3063,7 +3067,7 @@ let WAY=null,WAYP=null,WAYF=0,WAYM=1;const WDI=[1,-1,0,0,1,1,-1,-1],WDJ=[0,0,1,-
 const heroSpd=()=>6.5*(1+Math.min(250,P.spd)/100)*(1+bv('spd'))*(lmWet?.6:1);
 function findWay(tx,tz){const C=.8,N=34,W=2*N+1,ox=P.x,oz=P.z,lim=N*C,fr=new Uint8Array(W*W),pv=new Int32Array(W*W).fill(-1),edge=(ISLE-4.3)*(ISLE-4.3),
     near=solid.filter(s=>Math.abs(s.x-ox)<lim+s.r+1.5&&Math.abs(s.z-oz)<lim+s.r+1.5),
-    hit=(x,z,m)=>{for(const s of near){const dx=x-s.x,dz=z-s.z,rr=s.r+m;if(dx*dx+dz*dz<rr*rr)return true}return false},
+    hit=(x,z,m)=>{if(CV&&cvD(x,z)>-m)return true;for(const s of near){const dx=x-s.x,dz=z-s.z,rr=s.r+m;if(dx*dx+dz*dz<rr*rr)return true}return false},
     /* trecho reto por onde o herói (raio .5) passa: m é a folga pedida e st o espaço entre as amostras */
     seg=(x0,z0,x1,z1,m,st)=>{const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/st);for(let k=1;k<=n;k++){const t=k/n;if(hit(x0+(x1-x0)*t,z0+(z1-z0)*t,m))return false}return true};
   /* casa livre = 1; casa com bastante folga em volta = 2 (entre duas assim o trecho nem precisa ser conferido) */
@@ -3082,14 +3086,194 @@ function findWay(tx,tz){const C=.8,N=34,W=2*N+1,ox=P.x,oz=P.z,lim=N*C,fr=new Uin
   return out}
 /* direção do próximo ponto do desvio em uso, enquanto ele servir para o destino atual. Perto do ponto, o herói é posto em cima dele:
    assim ele anda exatamente pelos trechos que foram conferidos */
-function wayDir(tx,tz,tol,dt){if(!WAY)return null;if(Math.hypot(WAY.tx-tx,WAY.tz-tz)>tol){WAY=null;return null}
+function wayDir(tx,tz,tol,dt){if(CV)cvWay(tx,tz,tol);if(!WAY)return null;if(Math.hypot(WAY.tx-tx,WAY.tz-tz)>tol){WAY=null;return null}
   const w=WAY.p[0],dx=w[0]-P.x,dz=w[1]-P.z,l=Math.hypot(dx,dz);
-  if(l<Math.max(.2,heroSpd()*(dt||.05))){if(!blocked(w[0],w[1],.5)){P.x=w[0];P.z=w[1]}WAY.p.shift();if(!WAY.p.length)WAY=null;return [0,0]}
-  return [dx/l,dz/l]}
+  if(l<Math.max(.2,heroSpd()*(dt||.05))){if(!blocked(w[0],w[1],.5)){P.x=w[0];P.z=w[1]}WAY.p.shift();if(WAY.b)WAY.b--;if(!WAY.p.length)WAY=null;return [0,0]}
+  return WAY.cv&&!WAY.b?steer(dx/l,dz/l,l):[dx/l,dz/l]}
 /* herói preso: procura um desvio. Se ficar preso de novo no mesmo ponto: passo de lado, depois um recuo, depois procura outra vez */
-function wayStuck(T){const again=WAYP&&Math.hypot(P.x-WAYP[0],P.z-WAYP[1])<.6;WAYP=[P.x,P.z];WAY=null;WAYM=1;if(!again)WAYF=0;if(!T)return false;
-  const n=WAYF++;if(n%3===0){const p=findWay(T.x,T.z);if(p&&p.length){WAY={p,tx:T.x,tz:T.z};return true}}
+function wayStuck(T){const again=WAYP&&Math.hypot(P.x-WAYP[0],P.z-WAYP[1])<.6,cw=CV&&WAY&&WAY.cv?WAY.p.slice(WAY.b||0):null;WAYP=[P.x,P.z];WAY=null;WAYM=1;if(!again)WAYF=0;if(!T)return false;
+  const n=WAYF++;if(n%3===0){const g=cw&&cw.length?cw[0]:null,p=g?findWay(g[0],g[1]):findWay(T.x,T.z);if(p&&p.length){WAY=g?{p:p.concat(cw),tx:T.x,tz:T.z,cv:1,b:p.length}:{p,tx:T.x,tz:T.z};return true}}
   if(n%3===2)WAYM=2;return false}
+/* ---- cavernas do planeta Luar (desenho próprio) ----
+   Cada mundo de caça do Luar tem a boca de uma caverna perto do acampamento. Lá dentro: salões ligados por túneis,
+   monstros que renascem, um guardião no salão do fundo e pedras de refino caindo 5 vezes mais.
+   A saída devolve o herói à boca da caverna. */
+/* por caverna: mundo, nome, cor dos cristais, cor dos cogumelos de luz, matiz da pedra, três monstros [nome, formato, cor, tamanho, brilho], guardião e a joia dele */
+const CVN=[
+ {w:'Lua Prateada',n:'Gruta da Lua Nova',col:0x9fb4ff,c2:0xe8f0ff,hue:.64,
+  mons:[['Morcego prateado','bat',0xc8d2f0,1],['Aranha de safira','spider',0x8fb8ff,1.15],['Golem de pedra-da-lua','golem',0x8f9cc8,1.25,0x6f8aff]],
+  boss:['Guardião da Lua Nova','golem',0xb4c0f0,0x9fb4ff],gem:'g_sapph'},
+ {w:'Cidade das Engrenagens',n:'Mina do Relógio',col:0xffb040,c2:0x7fffd0,hue:.07,
+  mons:[['Morcego de cobre','bat',0xc98a4a,1],['Robô minerador','robot',0xb07a48,1.15],['Aranha de ferrugem','spider',0xa85a32,1.2]],
+  boss:['Capataz de Ferro','robot',0x8a6a4a],gem:'g_ruby'},
+ {w:'Estação Estelar',n:'Túnel dos Cometas',col:0x7fd0ff,c2:0xffe9a0,hue:.58,
+  mons:[['Geleia de cometa','jelly',0x7fd0ff,1.1],['Morcego estelar','bat',0x5a4fb8,1.1],['Golem de meteoro','golem',0x4a4660,1.3,0xff8a3a]],
+  boss:['Sentinela do Cometa','golem',0x5a5a80,0x7fd0ff],gem:'g_dia'},
+ {w:'Deserto de Vidro',n:'Caverna dos Espelhos',col:0xff9fe0,c2:0x9fffd8,hue:.84,
+  mons:[['Morcego de vidro','bat',0xffb3f0,1.2],['Escorpião espelhado','scorp',0xbfe8ff,1.3],['Fantasma do reflexo','ghost',0xd8c8ff,1.25]],
+  boss:['Rainha dos Espelhos','spider',0xf0c8ff],gem:'g_dia'},
+ {w:'Abismo Gelado',n:'Fenda Congelada',col:0x7fe8ff,c2:0xffffff,hue:.55,
+  mons:[['Morcego de geada','bat',0xcfeaff,1.2],['Aranha de gelo','spider',0x9fd8ff,1.3],['Golem de gelo azul','golem',0x8fc8f0,1.35,0x4fb8ff]],
+  boss:['Yeti da Fenda','yeti',0xe8f4ff],gem:'g_dia'}];
+const CVW={},CVHW=4.4,CVPIT=.95;let cvArr=0,cvT=0;   // CV (caverna atual, ou nulo) é declarada junto do terreno
+LMTY.cave='Caverna';
+CVN.forEach((c,j)=>{const pi=mapI(c.w),PM=MAPS[pi],L0=PM.lvl,sky=new THREE.Color().setHSL(c.hue,.4,.05).getHex(),dark=new THREE.Color().setHSL(c.hue,.3,.035);
+  c.par=pi;c.map=MAPS.length;CVW[pi]=j;c.keys=[];
+  c.mons.forEach((q,k)=>{const key='cv'+j+'_'+k,t=MT[key]={n:q[0],lvl:L0+3+k*2,shape:q[1],col:q[2],s:q[3]||1.1,aggro:1,cvm:1,k:key};if(q[4])t.emis=q[4];mstat(t);c.keys.push(key)});
+  {const b=c.boss,key='cv'+j+'_g',t=MT[key]={n:b[0],lvl:L0+10,shape:b[1],col:b[2],s:2.4,boss:1,cvm:1,loot:[c.gem],k:key};if(b[3])t.emis=b[3];mstat(t);c.keys.push(key)}
+  MAPS.push({n:c.n,lvl:L0,cave:j,par:pi,R:92,sky,top:dark.getHex(),water:0x0a0814,beach:dark.getHex(),land:'#'+dark.getHexString(),amp:0,flat:0,col:c.col,tex:'rock',cloud:sky,fog:[22,72],day:0,
+    hg:new THREE.Color().setHSL(c.hue,.35,.2).getHex(),hi:.5,gc:cvGc,spawns:[],loot:PM.loot})});
+/* desenho da caverna j: salão de entrada no meio, cinco salões em volta, o salão do guardião atrás do salão mais distante da entrada.
+   Sempre o mesmo resultado, para todos os jogadores */
+function cvLay(j){const c=CVN[j];if(c.L)return c.L;const n=lmRnd(9100+j*613),rr=(a,b)=>a+(b-a)*n(),rooms=[[0,0,11.5]],cor=[],a0=rr(0,TAU);
+  for(let k=0;k<5;k++){const a=a0+k*TAU/5+rr(-.14,.14),d=rr(33.5,37.5);rooms.push([Math.cos(a)*d,Math.sin(a)*d,rr(11.2,13.4)])}
+  const g=1+Math.floor(n()*5)%5,rg=k=>1+(g-1+k)%5,ga=Math.atan2(rooms[g][1],rooms[g][0]);rooms.push([Math.cos(ga)*68,Math.sin(ga)*68,14.5]);
+  const E=[[0,rg(2)],[0,rg(3)],[rg(2),rg(1)],[rg(1),g],[rg(3),rg(4)],[rg(4),g],[g,6]],adj=rooms.map(()=>[]);
+  for(const [a,b] of E){const A=rooms[a],B=rooms[b];cor.push([A[0],A[1],B[0],B[1],(B[0]-A[0])*(B[0]-A[0])+(B[1]-A[1])*(B[1]-A[1])]);adj[a].push(b);adj[b].push(a)}
+  const L=c.L={j,rooms,cor,adj,g,sp:[rg(2),rg(3)],mid:[rg(1),rg(4)],s1:rr(0,6),s2:rr(0,6),s3:rr(0,6),hue:c.hue,cr:[],cl:[],mu:[],pool:null,vc:new THREE.Color(c.col),mc:'#'+new THREE.Color().setHSL(c.hue,.25,.34).getHexString()},
+    keep=CV;CV=L;   // as contas abaixo usam a distância até a parede desta caverna
+  {const p=rooms[rg(1)];L.pool=[p[0]+rr(-1.5,1.5),p[1]+rr(-1.5,1.5),7.5]}
+  /* borda de um salão na direção a: raio em que a parede começa, ou nulo quando ali é a boca de um túnel */
+  const edge=(r,a)=>{for(let d=r[2]-3.5;d<r[2]+3;d+=.25)if(cvD(r[0]+Math.cos(a)*d,r[1]+Math.sin(a)*d)>-.35)return d;return null},
+    C1=new THREE.Color(c.col),C2=new THREE.Color(c.c2);
+  rooms.forEach((r,k)=>{const N=Math.round(TAU*r[2]/6.4),o=rr(0,6);
+    for(let i=0;i<N;i++){const a=o+i*TAU/N,d=edge(r,a);if(d!=null&&cvD(r[0]+Math.cos(a)*(d+2.6),r[1]+Math.sin(a)*(d+2.6))>1.4){const x=r[0]+Math.cos(a)*(d+.2),z=r[1]+Math.sin(a)*(d+.2);
+        const ac=n()<.22?1:0;L.cl.push([x,z,a+Math.PI,rr(.8,1.25),ac]);L.cr.push([x,z,46,.5,ac?C2:C1])}
+      const a2=a+Math.PI/N,d2=n()<.55?edge(r,a2):null;if(d2!=null&&cvD(r[0]+Math.cos(a2)*(d2+2.6),r[1]+Math.sin(a2)*(d2+2.6))>1.4)L.mu.push([r[0]+Math.cos(a2)*(d2-.5),r[1]+Math.sin(a2)*(d2-.5),rr(.7,1.2)])}});
+  L.cr.push([L.pool[0],L.pool[1],100,.38,C1]);
+  /* formações de cristal no chão: uma por salão (duas no do guardião), fora do eixo dos túneis para não tapar a passagem */
+  const axis=(x,z)=>{let d=1e9;for(const q of cor){const vx=q[2]-q[0],vz=q[3]-q[1],t=Math.max(0,Math.min(1,((x-q[0])*vx+(z-q[1])*vz)/q[4]));d=Math.min(d,Math.hypot(x-q[0]-vx*t,z-q[1]-vz*t))}return d};
+  L.fm=[];rooms.forEach((r,k)=>{if(!k)return;let m=k===6?2:1,a=rr(0,TAU);for(let i=0;i<14&&m;i++,a+=2.4){const d=r[2]*rr(.42,.6),x=r[0]+Math.cos(a)*d,z=r[1]+Math.sin(a)*d;
+      if(axis(x,z)<5||cvD(x,z)>-3.2||Math.hypot(x-L.pool[0],z-L.pool[1])<9||L.fm.some(f=>Math.hypot(x-f[0],z-f[1])<8))continue;L.fm.push([x,z,rr(.85,1.2)]);L.cr.push([x,z,70,.6,C1]);m--}});
+  /* estalagmites grandes no chão dos salões (barram o caminho): sempre no mesmo ponto, fora do eixo dos túneis, longe das formações e da poça */
+  L.st=[];rooms.forEach((r,k)=>{if(!k)return;let m=2,a=rr(0,TAU);for(let i=0;i<12&&m;i++,a+=2.1){const d=rr(4.5,r[2]-3.5),x=r[0]+Math.cos(a)*d,z=r[1]+Math.sin(a)*d;
+      if(axis(x,z)<3.4||cvD(x,z)>-2.2||Math.hypot(x-L.pool[0],z-L.pool[1])<6||L.fm.some(f=>Math.hypot(x-f[0],z-f[1])<4.5)||L.st.some(f=>Math.hypot(x-f[0],z-f[1])<4))continue;L.st.push([x,z,rr(.6,.95),rr(1.8,2.8)]);m--}});
+  /* saída: no trecho de parede do salão de entrada mais longe das bocas dos túneis */
+  {let best=null,bs=-1;for(let i=0;i<48;i++){const a=i*TAU/48,d=edge(rooms[0],a);if(d==null||cvD(Math.cos(a)*(d+2.8),Math.sin(a)*(d+2.8))<1.6)continue;
+      let s=9;for(const k of L.sp){let q=Math.abs(a-Math.atan2(rooms[k][1],rooms[k][0]))%TAU;if(q>Math.PI)q=TAU-q;if(q<s)s=q}if(s>bs){bs=s;best=[a,d]}}
+    if(!best)best=[0,11];const a=best[0],d=best[1];L.ex={x:Math.cos(a)*(d-3.4),z:Math.sin(a)*(d-3.4),a};L.sx=Math.cos(a)*(d-7.6);L.sz=Math.sin(a)*(d-7.6);
+    L.cr.push([L.ex.x,L.ex.z,50,.22,new THREE.Color(0xffe6b0)])}
+  CV=keep;return L}
+/* distância até a parede: negativa dentro dos salões e túneis, positiva dentro da rocha. A borda é ondulada, para não parecer um círculo */
+function cvD(x,z){const L=CV;let d=1e9;for(const r of L.rooms){const q=Math.hypot(x-r[0],z-r[1])-r[2];if(q<d)d=q}
+  for(const c of L.cor){const vx=c[2]-c[0],vz=c[3]-c[1],t=Math.max(0,Math.min(1,((x-c[0])*vx+(z-c[1])*vz)/c[4])),q=Math.hypot(x-c[0]-vx*t,z-c[1]-vz*t)-CVHW;if(q<d)d=q}
+  return d+Math.sin(x*.33+L.s1)*Math.cos(z*.29+L.s2)+.55*Math.sin(x*.71-z*.63+L.s3)}
+/* altura do chão: quase plano por dentro, com uma poça rasa num dos salões; a parede sobe em rampa curta até o teto escuro */
+function cvH(x,z){const L=CV,d=cvD(x,z);let f=.16*Math.sin(x*.23+L.s2)*Math.cos(z*.21-L.s1);
+  {const p=L.pool,q=Math.hypot(x-p[0],z-p[1]);if(q<p[2]){const u=1-q/p[2];f-=2.7*u*u*(3-2*u);if(f<-1.75)f=-1.75}}
+  if(d<=0)return f;const t=Math.min(1,d/3.4),w=t*t*(3-2*t);
+  return f+(5.1+.7*Math.sin(x*.37+z*.29+L.s3)+.5*Math.cos(z*.53-x*.41))*w}
+/* cor do chão: pedra na cor da caverna; a parede escurece até sumir no escuro; perto dos cristais o chão recebe a luz deles */
+function cvGc(x,z,h,r){const L=CV,q=1-clamp((h-.25)/4.2),n=.03*Math.sin(x*.9+z*.7)+.025*Math.sin(x*.31-z*.43),rim=Math.max(0,1-Math.abs(h-1)/.8);
+  tc.setHSL(L.hue,.12+.14*q,.04+(.24+n)*q*q+.07*rim);
+  if(h<.2&&h>-.6&&Math.abs(Math.sin(x*.21+Math.sin(z*.16+L.s1)*2.2+L.s2))<.05){tc.r+=L.vc.r*.4;tc.g+=L.vc.g*.4;tc.b+=L.vc.b*.4}   // veios de cristal no chão
+  for(const c of L.cr){const dx=x-c[0],dz=z-c[1],dd=dx*dx+dz*dz;if(dd<c[2]){const u=1-dd/c[2],g=u*u*c[3]*(.3+.7*q);tc.r=Math.min(1,tc.r+c[4].r*g);tc.g=Math.min(1,tc.g+c[4].g*g);tc.b=Math.min(1,tc.b+c[4].b*g)}}
+  return tc}
+/* ponto livre dentro do salão k: é onde os monstros nascem e renascem */
+function cvSpot(k){const r=CV.rooms[k];let x,z,n=0;do{const a=R()*TAU,d=Math.sqrt(R())*(r[2]-2.6);x=r[0]+Math.cos(a)*d;z=r[1]+Math.sin(a)*d}while(blocked(x,z,1.5)&&++n<40);return[x,z]}
+/* ---- caminho dentro da caverna: quando a linha reta até o destino bate na parede, o herói vai pelos centros dos salões ---- */
+function cvFree(x0,z0,x1,z1,m){const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.6);for(let k=0;k<=n;k++){const t=n?k/n:0;if(cvD(x0+(x1-x0)*t,z0+(z1-z0)*t)>-m)return false}return true}
+function cvRoute(sx,sz,tx,tz){const L=CV,N=L.rooms.length,near=(x,z)=>{let b=0,bd=1e9;for(let k=0;k<N;k++){const r=L.rooms[k],d=Math.hypot(x-r[0],z-r[1])-r[2];if(d<bd){bd=d;b=k}}return b},
+    a=near(sx,sz),b=near(tx,tz),pv=new Array(N).fill(-1),q=[a];pv[a]=a;
+  for(let h=0;h<q.length&&pv[b]<0;h++)for(const e of L.adj[q[h]])if(pv[e]<0){pv[e]=q[h];q.push(e)}
+  if(pv[b]<0)return null;const ch=[b];for(let k=b;k!==a;){k=pv[k];ch.push(k)}ch.reverse();
+  const pts=ch.map(k=>[L.rooms[k][0],L.rooms[k][1]]);pts.push([tx,tz]);
+  const out=[];let ax=sx,az=sz,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!cvFree(ax,az,pts[j][0],pts[j][1],.7))j--;out.push(pts[j]);ax=pts[j][0];az=pts[j][1];i=j+1}
+  return out}
+function cvWay(tx,tz,tol){if(WAY&&Math.hypot(WAY.tx-tx,WAY.tz-tz)<=tol)return;const now=performance.now();if(now-cvT<300)return;cvT=now;
+  if(cvFree(P.x,P.z,tx,tz,.55))return;const p=cvRoute(P.x,P.z,tx,tz);if(p&&p.length)WAY={p,tx,tz,cv:1}}
+/* toque em cima da parede: o destino desce para o chão do salão ou do túnel mais próximo */
+function cvIn(p){for(let k=0;k<70&&cvD(p.x,p.z)>-1;k++){const e=.4,gx=cvD(p.x+e,p.z)-cvD(p.x-e,p.z),gz=cvD(p.x,p.z+e)-cvD(p.x,p.z-e),l=Math.hypot(gx,gz)||1;p.x-=gx/l*.5;p.z-=gz/l*.5}}
+/* boca da caverna dentro do mundo: monte de pedra com abertura escura e cristais da cor da caverna */
+function cvMouth(p,B,E,S,L,sk,st){const cc=CVN[p.cj].col,lt=ovTone(cc,.16),dp=ovTone(cc,-.16),dk=ovTone(sk,-.1);
+  B.big(sk,0,1.5,-3.3,5.8,4.7,4.3,0,0,0,[dk,0,3.8]);
+  B.add(G.dode,sk,cuTM(-4.5,1,-.7,2.7,2.2,2.4,.3,.5,0),1);B.add(G.dode,dk,cuTM(4.4,.9,-1.1,2.8,2,2.5,.2,1.2,0),1);B.add(G.dode,sk,cuTM(.7,4.5,-2.3,2.4,1.6,2.1,.6,.2,0),1);
+  B.add(G.dode,dk,cuTM(-2.2,3.7,.1,1.6,1.3,1.5,.2,.9,.3),1);B.add(G.dode,st,cuTM(2.3,3.6,.2,1.7,1.2,1.5,.5,.3,-.2),1);B.add(G.dode,sk,cuTM(0,4.2,.5,1.5,.9,1.3,.1,.5,0),1);
+  B.add(G.dode,st,cuTM(-2.7,1.2,1.2,1.35,2.5,1.25,0,.4,.14),1);B.add(G.dode,dk,cuTM(2.8,1.1,1.2,1.35,2.3,1.25,0,1.1,-.12),1);
+  E.cube(0x05040a,0,1.7,.55,3.6,3.4,2.1);E.add(G.dode,0x05040a,cuTM(0,3.2,.7,1.9,1.1,.9,0,.3,0));
+  for(const [x,y,z,s,rz,rx,k] of [[-3.9,1.3,2.5,1.15,.38,.1,0],[-4.6,.8,1.9,.75,.62,-.2,1],[-3.2,.7,3,.6,.15,.3,2],[3.8,1.2,2.6,1.2,-.32,.15,0],[4.6,.7,2,.75,-.66,0,2],[3.1,.6,3.1,.55,-.1,.3,1],[-1.3,5.3,.9,.8,.22,.3,1],[1.5,5.1,.8,.62,-.3,.2,0],[.2,5.6,.5,.5,0,-.2,2]])
+    E.add(G.oct,k===0?cc:k===1?lt:dp,cuTM(x,y,z,.4*s,1.3*s,.4*s,rx,0,rz));
+  for(let k=0;k<3;k++)B.cube(st,0,.07,2.5+k*.95,3.4-k*.5,.14,.85);
+  L.push([-3.9,1.6,2.6,cc,3.6],[3.8,1.5,2.7,cc,3.6],[0,2.1,1.7,cc,4.4],[0,5.3,.9,cc,2.6]);
+  S.push([0,-2.3,4.5],[-4.5,-.7,2.5],[4.4,-1.1,2.6],[-2.7,1.2,1.1],[2.8,1.2,1.1]);return[7.2,4.7]}
+/* monta o interior: saída, cristais, cogumelos de luz, estalagmites, poça e monstros */
+function cvBuild(M){const L=CV,c=CVN[M.cave],cc=c.col,c2=c.c2,dm=new THREE.Object3D(),ax=new THREE.Vector3(),
+    rock=new THREE.Color().setHSL(L.hue,.2,.5).getHex(),rdk=new THREE.Color().setHSL(L.hue,.2,.36).getHex(),c1=ovTone(cc,-.1),
+    cm=k=>new THREE.MeshPhongMaterial({color:k,emissive:k,emissiveIntensity:.5,shininess:120,flatShading:true}),
+    inst=(geo,m,a,fn)=>{if(!a.length)return;const im=new THREE.InstancedMesh(geo,m,a.length);a.forEach((q,k)=>{dm.rotation.set(0,0,0);dm.scale.set(1,1,1);fn(q);dm.updateMatrix();im.setMatrixAt(k,dm.matrix)});im.frustumCulled=false;world.add(im);return im},
+    lean=(ix,iz,t)=>{dm.quaternion.setFromAxisAngle(ax.set(iz,0,-ix).normalize(),t);dm.rotateY(R()*3)};
+  for(const q of clouds)q.visible=false;
+  /* saída: um facho de luz do dia que desce por um buraco no teto, com uma escada de corda. Dá para ver de qualquer lado */
+  {const e=L.ex,y=H(e.x,e.z),g=new THREE.Group(),B=cuP(),wd=0x9a6a3c,rp=0xd8c49a;g.position.set(e.x,y,e.z);g.rotation.y=Math.atan2(-e.x,-e.z);world.add(g);
+    for(const s of[-1,1])B.add(G.cyl,rp,cuTM(s*.42,7,0,.05,14,.05));for(let k=0;k<22;k++)B.cube(wd,0,.5+k*.62,0,.95,.09,.13);
+    for(let k=0;k<9;k++){const a=k/9*TAU+.3,r=2.5+(k%3)*.18;B.add(G.dode,k%2?rock:rdk,cuTM(Math.cos(a)*r,.16,Math.sin(a)*r,.42,.3,.4,k,k*2,0),1)}
+    const lad=new THREE.Mesh(B.geo(),CUM);lad.castShadow=true;g.add(lad);PORTG.push(lad.geometry);
+    const lm=c2=>new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:c2,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false,fog:false}),
+      beam=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2.3,15,20,1,true),lm(.1)),disc=new THREE.Mesh(new THREE.CircleGeometry(2.3,28),lm(.2));
+    beam.position.y=7.5;g.add(beam);disc.rotation.x=-Math.PI/2;disc.position.y=.07;g.add(disc);
+    const sk=sparkles(16,0xfff0c8,1.7,9);g.add(sk);pulses.push({o:sk,spin:1});
+    const gs=glowSprite(0xffe9b8,4.2);gs.material.opacity=.32;gs.position.y=1.4;g.add(gs);pulses.push({o:gs,b:4.2,sp:1.1});
+    g.traverse(q=>{if(q.isMesh)q.userData.npc='cvexit'});npcs.push({id:'cvexit',x:e.x,z:e.z,g});solid.push({x:e.x,z:e.z,r:.7});
+    tags3.push(addTag('Saída',e.x,5.2,e.z,'Volta para '+MAPS[M.par].n))}
+  /* cristais na base das paredes e formações no chão dos salões: dois lotes (cor principal e cor clara) */
+  {const A=[[],[]],gp=[];
+    for(const q of L.cl){const n=3+Math.floor(R()*3),ix=Math.cos(q[2]),iz=Math.sin(q[2]);gp.push(q[0]+ix*.3,H(q[0],q[1])+1.5,q[1]+iz*.3);
+      for(let k=0;k<n;k++)A[q[4]&&k<2?1:0].push([q[0]+rnd(-.9,.9)-ix*rnd(0,.5),q[1]+rnd(-.9,.9)-iz*rnd(0,.5),rnd(.8,2.3)*q[3]*(k?.75:1.15),ix,iz,rnd(.08,.5)])}
+    for(const f of L.fm){gp.push(f[0],H(f[0],f[1])+2.2,f[1]);solid.push({x:f[0],z:f[1],r:1.25*f[2]});
+      for(let k=0;k<7;k++){const a=k/6*TAU+R(),d=k?rnd(.5,1.15)*f[2]:0;A[k%3===1?1:0].push([f[0]+Math.cos(a)*d,f[1]+Math.sin(a)*d,(k?rnd(1.3,2.6):3.6)*f[2],Math.cos(a),Math.sin(a),k?rnd(.15,.5):.04])}}
+    A.forEach((a,i)=>inst(G.oct,cm(i?c2:c1),a,([x,z,sy,ix,iz,t])=>{dm.position.set(x,H(x,z)+sy*.6,z);lean(ix,iz,t);dm.scale.set(sy*rnd(.2,.3),sy,sy*rnd(.2,.3))}));
+    glowPts(gp,cc,7.5).material.opacity=.5}
+  /* lascas de cristal e pedrinhas espalhadas pelo chão */
+  {const a=[],b=[];for(let k=0;k<1500&&(a.length<130||b.length<110);k++){const an=R()*TAU,r=Math.sqrt(R())*86,x=Math.cos(an)*r,z=Math.sin(an)*r,d=cvD(x,z);if(d<-1.2&&a.length<130)a.push([x,z]);else if(d>-2.4&&d<-.2&&b.length<110)b.push([x,z])}
+    inst(G.oct,cm(c2),a,([x,z])=>{dm.position.set(x,H(x,z)+.1,z);dm.rotation.set(R()*3,R()*3,R()*3);dm.scale.set(rnd(.07,.16),rnd(.16,.34),rnd(.07,.16))});
+    inst(G.dode,mat(rock),b,([x,z])=>{const s=rnd(.22,.6);dm.position.set(x,H(x,z)+s*.3,z);dm.rotation.set(R()*3,R()*3,R()*3);dm.scale.set(s,s*.7,s)})}
+  /* cogumelos de luz na base das paredes */
+  {const P2=[];for(const q of L.mu)for(let k=0;k<3;k++)P2.push([q[0]+rnd(-.8,.8),q[1]+rnd(-.8,.8),q[2]*rnd(.5,1.1)]);
+    inst(G.cyl,mat(0xe8e2d2),P2,([x,z,s])=>{dm.position.set(x,H(x,z)+.32*s,z);dm.scale.set(.1*s,.64*s,.1*s)});
+    inst(G.hemi,new THREE.MeshPhongMaterial({color:c2,emissive:c2,emissiveIntensity:.5,shininess:40}),P2,([x,z,s])=>{dm.position.set(x,H(x,z)+.6*s,z);dm.scale.set(.42*s,.34*s,.42*s)});
+    const gp=[];for(const q of L.mu)gp.push(q[0],H(q[0],q[1])+.9,q[1]);if(gp.length)glowPts(gp,c2,3.2).material.opacity=.4}
+  /* estalagmites: no pé e no alto das paredes (enfeite) e algumas no chão dos salões (estas barram o caminho) */
+  {const P3=[];for(let k=0;k<2400&&P3.length<230;k++){const a=R()*TAU,r=Math.sqrt(R())*88,x=Math.cos(a)*r,z=Math.sin(a)*r,d=cvD(x,z);if(d>-.3&&d<1.8)P3.push([x,z,rnd(.35,.8),rnd(1.1,2.6)]);else if(d>2.6&&d<9&&k%3===0)P3.push([x,z,rnd(.5,1.2),rnd(1.6,4.2)])}
+    for(const q of L.st){P3.push(q);solid.push({x:q[0],z:q[1],r:q[2]*.8})}
+    const im=inst(G.cone,mat(rock),P3,([x,z,s,h])=>{dm.rotation.set(rnd(-.08,.08),R()*3,rnd(-.08,.08));dm.position.set(x,H(x,z)+h*.46,z);dm.scale.set(s,h,s)});im.castShadow=true}
+  /* poça de luz e poeira brilhante no ar */
+  {const p=L.pool,pg=new THREE.CircleGeometry(p[2]*.66,28),pc=[],ci=new THREE.Color(ovTone(cc,-.2)),co=new THREE.Color(ovTone(cc,.1));for(let k=0;k<pg.attributes.position.count;k++){const q=k?co:ci;pc.push(q.r,q.g,q.b)}pg.setAttribute('color',new THREE.Float32BufferAttribute(pc,3));PORTG.push(pg);
+    const pm=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.9}));pm.rotation.x=-Math.PI/2;pm.position.set(p[0],-1.1,p[1]);world.add(pm);
+    const gp=[];L.rooms.forEach(r=>{for(let i=0;i<11;i++){const a=R()*TAU,d=Math.sqrt(R())*(r[2]-1.5);gp.push(r[0]+Math.cos(a)*d,rnd(.7,4.2),r[1]+Math.sin(a)*d)}});glowPts(gp,c2,.5).material.opacity=.8}
+  /* monstros: os mais fracos nos salões perto da entrada, os mais fortes no fundo, o guardião no último salão */
+  {const K=c.keys,put=(k,room,n)=>{for(let i=0;i<n;i++)makeMon(MT[k],room,-1)};
+    for(const r of L.sp){put(K[0],r,4);put(K[1],r,2)}for(const r of L.mid){put(K[1],r,3);put(K[2],r,3)}put(K[1],L.g,2);put(K[2],L.g,4);put(K[3],6,1);put(K[2],6,2);
+    const G6=L.rooms[6];tags3.push(addTag('Salão do guardião',G6[0],7.2,G6[1],MT[K[3]].n+' · Nv '+MT[K[3]].lvl))}}
+/* mini mapa e mapa grande da caverna: salões e túneis claros sobre a rocha escura */
+function cvMini(g,ox,oz,sc,txt){const L=CV,c=CVN[L.j];
+  g.fillStyle='#0b0914';g.beginPath();g.arc(ox,oz,(ISLE+4)*sc,0,TAU);g.fill();
+  g.strokeStyle=g.fillStyle=L.mc;g.lineCap='round';g.lineWidth=CVHW*2*sc;
+  for(const q of L.cor){g.beginPath();g.moveTo(ox+q[0]*sc,oz+q[1]*sc);g.lineTo(ox+q[2]*sc,oz+q[3]*sc);g.stroke()}
+  for(const r of L.rooms){g.beginPath();g.arc(ox+r[0]*sc,oz+r[1]*sc,r[2]*sc,0,TAU);g.fill()}g.lineCap='butt';
+  g.fillStyle=hex(c.col);g.beginPath();g.arc(ox+L.pool[0]*sc,oz+L.pool[1]*sc,3.6*sc,0,TAU);g.fill();
+  if(txt){txt('Saída',ox+L.ex.x*sc*1.25,oz+L.ex.z*sc*1.25,'#ffe9b8',23);txt('Guardião',ox+L.rooms[6][0]*sc,oz+L.rooms[6][1]*sc-L.rooms[6][2]*sc-14,'#d9b3ff',23)}}
+function cvLeg(row){for(const k of CVN[CV.j].keys){const t=MT[k];row(t.col,t.n+(t.boss?' (guardião)':''),'Nível '+t.lvl+(t.boss?' · no salão do fundo, volta 90 segundos depois de cair':''))}}
+/* ---- entrar e sair ---- */
+NPCI.cvdoor=['Boca da caverna','Caverna','Daqui você entra numa caverna do planeta Luar. Lá dentro os monstros renascem sem parar e as pedras de refino caem 5 vezes mais.'];
+NPCI.cvexit=['Saída da caverna','Saída','Por aqui você volta para o mundo de fora, na boca da caverna.'];
+const cvLv=c=>MT[c.keys[0]].lvl+' a '+MT[c.keys[2]].lvl;
+function openCvDoor(){const p=LM.find(q=>q.t==='cave');if(!p)return;const c=CVN[p.cj],M=MAPS[c.map],ok=TEST||P.lvl>=M.lvl,gd=MT[c.keys[3]];
+  openDlg(c.n,(b,bt)=>{b.append(el('p','','Esta é a boca de uma caverna do planeta Luar. Lá dentro os monstros renascem sem parar e as pedras de refino caem 5 vezes mais do que nos outros lugares.'),
+      el('p','st','Monstros de nível '+cvLv(c)+' · guardião: '+gd.n+', nível '+gd.lvl+' · a saída traz você de volta para cá'));
+    bt.append(btn(ok?'Entrar':'Precisa do nível '+M.lvl,()=>{closeDlg();travel(c.map)},'',!ok),btn('Fechar',closeDlg,'alt'))})}
+function cvLeave(){if(traveling||!CV)return;closeDlg();cvArr=1;travel(MAPS[CUR].par)}
+function openCvExit(){if(!CV)return;const M=MAPS[CUR];
+  openDlg('Saída da caverna',(b,bt)=>{b.append(el('p','','Por aqui você sai de '+M.n+' e volta para '+MAPS[M.par].n+', na boca da caverna.'));
+    bt.append(btn('Sair da caverna',cvLeave),btn('Ficar',closeDlg,'alt'))})}
+/* lista das cavernas, aberta pelo portal: o botão Ir leva o herói até a boca da caverna */
+function cvAuto(){const c=CVN[P.auto.cave];if(CUR===c.map){P.auto=null;return}if(CUR!==c.par){autoHop(c.par);return}
+  const n=npcs.find(q=>q.id==='cvdoor');if(!n){P.auto=null;return}if(P.talk!=='cvdoor'){P.talk='cvdoor';P.dest={x:n.x,z:n.z};P.engage=false}}
+function openCaves(){openDlg('Cavernas do Luar',(b,bt)=>{const list=el('div','list');
+  b.append(el('p','','Cada mundo de caça do planeta Luar tem a boca de uma caverna perto do acampamento. Lá dentro os monstros renascem sem parar e as pedras de refino caem 5 vezes mais.'));
+  CVN.forEach((c,j)=>{const PM=MAPS[c.par],ok=TEST||P.lvl>=PM.lvl,r=el('div','it');
+    r.append(swatch(c.col),el('b','',c.n),el('small','',(CUR===c.map?'Você está aqui · ':'')+'Em '+PM.n+' · monstros Nv '+cvLv(c)+' · guardião: '+MT[c.keys[3]].n));
+    r.append(CUR===c.map?el('span'):btn(ok?'Ir':'Nv '+PM.lvl,()=>{closeDlg();P.tgt=null;P.dest=null;P.talk=null;P.engage=false;P.auto={cave:j};log('Indo até '+c.n+', em '+PM.n,'gold')},'sm',!ok));list.append(r)});
+  b.append(list);bt.append(btn('Voltar',openPortal,'alt'),btn('Fechar',closeDlg,'alt'))})}
 let gates=[],arrive=null,gateCD=0;
 function wNeighbors(i){const p=WGRID[i];if(!p)return [];const out=[];WDIR.forEach(([dx,dz],d)=>{for(const k in WGRID){const q=WGRID[k];if(q[2]===p[2]&&q[0]===p[0]+dx&&q[1]===p[1]+dz)out.push({d,to:+k})}});return out}
 function gatePos(i,d){const R=(MAPS[i].R||250)-16,[dx,dz]=WDIR[d];let x=dx*R,z=dz*R;if(MAPS[i].capital){if(d===0)x=14;if(d===3)z=-14}return {x,z}}
@@ -3180,7 +3364,7 @@ function buildMap(i){
     for(const [n,x,z,sz,r] of [['building_well_blue',13,-1,3.2,1.3],['barrel',-5.3,-5.1,.9,.5],['barrel',-5.9,-4.3,.9,.5],['crate_A_big',-1,-8,1,.6],['crate_A_big',-.2,-8.6,.8,.5],['sack',-1.8,-5.6,.7,0],
       ['wheelbarrow',5.4,-9.2,1.6,.7],['resource_lumber',-8.6,1.6,2.4,1],['flag_red',2.4,8.6,1.1,.2],['flag_red',-2.4,8.6,1.1,.2],['weaponrack',-6.8,4.6,1.4,.4],['target',-8.4,6.2,1.8,.5]]){
       const g=new THREE.Group();g.position.set(x,H(x,z),z);g.rotation.y=R()*6;world.add(g);scnPut(g,n,sz,{by:'w'});if(r)solid.push({x,z,r})}
-  }else{
+  }else if(CV)cvBuild(M);else{
     portalAt(0,-4);
     part(G.cyl,0x6b4a3a,-3,.15,2,.12,1.4,.12).rotation.z=Math.PI/2;part(G.cyl,0x6b4a3a,-3,.15,2,.12,1.4,.12).rotation.x=Math.PI/2;
     part(G.cone,new THREE.MeshBasicMaterial({color:0xff9a3a}),-3,.7,2,.35,.9,.35).castShadow=false;solid.push({x:-3,z:2,r:.8});
@@ -3255,10 +3439,10 @@ function buildMap(i){
   if(M.spawns.length)for(let k=0;k<extraCount(i);k++)addExtra();
   if(M.dg!=null)dgStart(M);
   for(const n of npcs)clickables.push(n.g);
-  P.x=2;P.z=6;P.pvT=P.pvProt=P.pvIn=P.pvOut=0;if(M.pvp){P.x=PVHOME[0];P.z=PVHOME[1]}if(arrive!=null&&gates.length){const gp=gatePos(i,arrive),L=Math.hypot(gp.x,gp.z);P.x=gp.x-gp.x/L*7;P.z=gp.z-gp.z/L*7;gateCD=2}if(shipArr&&HARB){P.x=HARB.ax;P.z=HARB.az;P.ry=Math.atan2(-HDIR[0],-HDIR[1])}if(arriveAt){P.x=arriveAt.x;P.z=arriveAt.z}arriveAt=null;shipArr=false;arrive=null;P.tgt=null;P.engage=false;P.dest=null;P.talk=null;mark.visible=false;
+  P.x=2;P.z=6;if(CV){P.x=CV.sx;P.z=CV.sz;P.ry=Math.atan2(-CV.ex.x,-CV.ex.z)}P.pvT=P.pvProt=P.pvIn=P.pvOut=0;if(M.pvp){P.x=PVHOME[0];P.z=PVHOME[1]}if(arrive!=null&&gates.length){const gp=gatePos(i,arrive),L=Math.hypot(gp.x,gp.z);P.x=gp.x-gp.x/L*7;P.z=gp.z-gp.z/L*7;gateCD=2}if(shipArr&&HARB){P.x=HARB.ax;P.z=HARB.az;P.ry=Math.atan2(-HDIR[0],-HDIR[1])}if(arriveAt){P.x=arriveAt.x;P.z=arriveAt.z}if(cvArr){const n=npcs.find(q=>q.id==='cvdoor');if(n){P.x=n.x;P.z=n.z}}cvArr=0;arriveAt=null;shipArr=false;arrive=null;P.tgt=null;P.engage=false;P.dest=null;P.talk=null;mark.visible=false;
   if(typeof joinMap==='function')joinMap();
   hero.g.position.set(P.x,H(P.x,P.z),P.z);
-  $('mapn').textContent=M.n;if(PLOF[i]!=null)$('mapn').dataset.p='Planeta '+PLN[PLOF[i]].n;else delete $('mapn').dataset.p;pvHud();if(M.pvp&&!menu)log('Arena das Pétalas: a luta entre jogadores só vale dentro do círculo. Ninguém perde XP nem itens.','gold');persist();if(ONLINE&&!menu){loadStalls();loadGround()}
+  $('mapn').textContent=M.n;if(PLOF[i]!=null)$('mapn').dataset.p='Planeta '+PLN[PLOF[i]].n;else if(CV)$('mapn').dataset.p='Caverna de '+MAPS[M.par].n;else delete $('mapn').dataset.p;pvHud();if(M.pvp&&!menu)log('Arena das Pétalas: a luta entre jogadores só vale dentro do círculo. Ninguém perde XP nem itens.','gold');persist();if(ONLINE&&!menu){loadStalls();loadGround()}
 }
 
 /* ================= efeitos ================= */
@@ -3571,12 +3755,13 @@ function showReward(title,items,xp,coins,extra){
 }
 function openPortal(){
   openDlg('Mundos',(b,bt)=>{const list=el('div','list'),cur=plOf(CUR),cityI=PLN[cur].city;
-    {const q=el('div','bx');q.style.cssText='flex-wrap:wrap;margin-bottom:10px';if(dgBack&&MAPS[CUR].dg!=null)q.append(btn('Voltar para '+MAPS[dgBack.map].n,dgLeave,'sm'));if(CUR!==cityI)q.append(btn(MAPS[cityI].n,()=>goWorld(cityI),'sm'));q.append(btn('Masmorras',openDungeons,'sm'));if(CUR!==PVPI)q.append(btn('Arena',()=>goWorld(PVPI),'sm'));b.append(q)}
+    {const q=el('div','bx');q.style.cssText='flex-wrap:wrap;margin-bottom:10px';if(dgBack&&MAPS[CUR].dg!=null)q.append(btn('Voltar para '+MAPS[dgBack.map].n,dgLeave,'sm'));if(CUR!==cityI)q.append(btn(MAPS[cityI].n,()=>goWorld(cityI),'sm'));if(CV)q.append(btn('Sair da caverna',cvLeave,'sm'));q.append(btn('Masmorras',openDungeons,'sm'),btn('Cavernas',openCaves,'sm'));if(CUR!==PVPI)q.append(btn('Arena',()=>goWorld(PVPI),'sm'));b.append(q)}
     plMap(b);
     if(TEST)b.append(el('p','st','Modo teste: todos os mundos liberados. Os monstros são do nível indicado, então use o kit GM nos mundos altos.'));
     PLN.forEach((p,k)=>{const M=MAPS[p.city],ok=gateOk(p.city),r=el('div','it');r.append(plBall(k),el('b','',M.n),el('small','',(p.city===CUR?'Você está aqui · ':'')+'Cidade do planeta '+p.n+': lojas, grupos, masmorras e porto'));
       r.append(p.city===CUR?el('span'):btn(ok?(k===cur?'Viajar':'Navio'):'Nv '+M.lvl,()=>goWorld(p.city),'sm',!ok));list.append(r)});
     {const r=el('div','it');r.append(swatch(0x6a2a8a),el('b','','Masmorras de grupo'),el('small','',DGN.length+' masmorras com ondas de monstros e baú do tesouro'));r.append(btn('Ver',openDungeons,'sm'));list.append(r)}
+    {const r=el('div','it');r.append(swatch(0x9fb4ff),el('b','','Cavernas do Luar'),el('small','',CVN.length+' cavernas com monstros que renascem sem parar · pedras de refino caem 5 vezes mais'));r.append(btn('Ver',openCaves,'sm'));list.append(r)}
     {const r=el('div','it');r.append(swatch(0xff5a6e),el('b','','Arena das Pétalas'),el('small','',(CUR===PVPI?'Você está aqui · ':'')+'Lute contra outros jogadores. Ninguém perde XP nem itens'));r.append(CUR===PVPI?el('span'):btn('Entrar',()=>goWorld(PVPI),'sm'));list.append(r)}
     MAPS.map((M,i)=>[M,i]).filter(([M])=>M.spawns.length).sort((a,c)=>a[0].lvl-c[0].lvl).forEach(([M,i])=>{const ok=TEST||P.lvl>=M.lvl,lv=MT[M.spawns[0][0]].lvl+'–'+MT[M.spawns[3][0]].lvl,r=el('div','it');
       r.append(swatch(M.col),el('b','',M.n),el('small','',(i===CUR?'Você está aqui · ':'')+'Planeta '+PLN[PLOF[i]].n+' · Monstros Nv '+lv+' · chefe: '+MT[M.spawns[3][0]].n));
@@ -3663,9 +3848,9 @@ function talkRui(){
 function interact(id){
   npciK++;$('npci').hidden=true;
   if(String(id).startsWith('stall:')){const q=id.split(':');return openStall(q[1],+q[2])}
-  if((id==='portal'||id==='cap')&&P.auto){const j=autoMap();if(j!=null&&j!==CUR){const h=hopTo(j);if(h.via===id){if(id==='cap')sail(h.to);else travel(h.to);return}}}
+  if((id==='portal'||id==='cap'||id==='cvexit')&&P.auto){const j=autoMap();if(j!=null&&j!==CUR){const h=hopTo(j);if(h.via===id){if(id==='cap')sail(h.to);else if(id==='cvexit')cvLeave();else travel(h.to);return}}}
   if(id==='cap')return openShip();
-  if(id==='davi')return openArena();if(id==='duda'){rfMsg=null;return openForge('r',1)}if(id==='chest')return openChest();if(id==='merc')return onlyOnline()&&openMarket();if(id==='guild')return openParty();if(id==='dgk')return openDungeons();if(id==='dgdoor')return openDgDoor();
+  if(id==='davi')return openArena();if(id==='duda'){rfMsg=null;return openForge('r',1)}if(id==='chest')return openChest();if(id==='merc')return onlyOnline()&&openMarket();if(id==='guild')return openParty();if(id==='dgk')return openDungeons();if(id==='dgdoor')return openDgDoor();if(id==='cvdoor')return openCvDoor();if(id==='cvexit')return openCvExit();
   if(id==='lia')talkLia();else if(id==='bia')openShop();else if(id==='rui')talkRui();else if(id==='portal')openPortal();
 }
 
@@ -3691,6 +3876,7 @@ function autoStep(){
   if(!P.auto||P.dead||menu||traveling||!$('dlg').hidden)return;
   if(P.auto.gate!=null){const g=gates.find(q=>q.to===P.auto.gate);if(!g){P.auto=null;return}P.dest={x:g.x,z:g.z};P.talk=null;P.engage=false;return}
   if(P.auto.map!=null){if(P.auto.map===CUR)P.auto=null;else autoHop(P.auto.map);return}
+  if(P.auto.cave!=null){cvAuto();return}
   const t=autoTarget(P.auto);if(!t){P.auto=null;return}
   if(t.map!==CUR){autoHop(t.map);return}
   if(t.kind==='npc'){const n=npcs.find(q=>q.id===t.id);if(P.talk!==t.id){P.talk=t.id;P.dest={x:n.x,z:n.z};P.engage=false}return}
@@ -3726,9 +3912,9 @@ function hitMon(m,base,nc){
   if(m.hp<=0)kill(m);
 }
 function matAdd(id,n){P.mats=P.mats||{};P.mats[id]=(P.mats[id]||0)+n}
-/* materiais caem direto para o jogador. Masmorras e o planeta Luar dão 3 vezes mais pedras de refino */
+/* materiais caem direto para o jogador. Masmorras e o planeta Luar dão 3 vezes mais pedras de refino; as cavernas do Luar, 5 vezes mais */
 function matDrop(t,m){
-  const ev=t.elite||0,bs=t.boss?1:0,hot=(t.dgm||PLOF[CUR]===1)?3:1,got={},g=(id,n)=>{got[id]=(got[id]||0)+n},q=1+Math.floor(t.lvl/60),lk=P.cls==='bld'?1.25:1;
+  const ev=t.elite||0,bs=t.boss?1:0,hot=CV?5:(t.dgm||PLOF[CUR]===1)?3:1,got={},g=(id,n)=>{got[id]=(got[id]||0)+n},q=1+Math.floor(t.lvl/60),lk=P.cls==='bld'?1.25:1;
   if(bs||R()<(.45+.15*ev)*lk)g(MSH[t.shape]||'cs',(bs?5:1+ev)*q);
   if(R()<.12*lk)g(pick(MBAS),q);
   if(bs||R()<(ev?.3:.03))g('ou',(bs?2+ev:1)*q);
@@ -3737,7 +3923,7 @@ function matDrop(t,m){
   if(t.lvl>=20&&R()<(bs?.6:.012*hot*(1+ev)))g('r2',1);
   if(t.lvl>=45&&R()<(ev===3||(bs&&t.dgm)?1:bs?.2:.003*hot*(1+ev)))g('r3',1);
   if(R()<(bs?.3:.004*hot))g('pp',1);
-  if(bs&&R()<(ev===3?1:t.dgm?.6:.08))g('nu',1);
+  if(bs&&R()<(ev===3?1:t.dgm?.6:t.cvm?.15:.08))g('nu',1);
   let k=0;for(const id in got){matAdd(id,got[id]);const M=MATS[id];floatTxt(m.x,H(m.x,m.z)+1.1+k*.6,m.z,'+'+got[id]+' '+M.n,'mat');k++;if(M.g>=2){log('Você achou: '+M.n,'gold');sfx('rare')}}
   if(k&&!P.matTip){P.matTip=1;log('Materiais servem para refinar e criar itens. Veja em Mochila, botão Materiais','gold')}
 }
@@ -3777,11 +3963,11 @@ function hitPlayer(m,mult){
 function die(){
   P.hp=0;P.dead=true;P.tgt=null;P.engage=false;P.dest=null;P.auto=null;mark.visible=false;
   const lost=Math.floor(P.xp*.1);P.xp-=lost;
-  $('dead').querySelector('h2').textContent='Você desmaiou';$('revive').textContent='Voltar ao acampamento';
+  $('dead').querySelector('h2').textContent='Você desmaiou';$('revive').textContent=CV?'Voltar à entrada da caverna':'Voltar ao acampamento';
   $('dtxt').textContent=lost?'Você perdeu '+lost+' XP.':'Descanse um pouco e tente de novo.';
   $('dead').hidden=false;for(const m of mons)if(m.state==='chase')m.state='home';persist();
 }
-function revive(){P.x=2;P.z=6;if(CUR===PVPI){P.x=PVHOME[0]+rnd(-2,2);P.z=PVHOME[1]+rnd(-1.5,1.5);P.pvT=P.pvProt=P.pvIn=P.pvOut=0}P.hp=P.maxHp;P.mp=P.maxMp;P.dead=false;$('dead').hidden=true}
+function revive(){P.x=2;P.z=6;if(CV){P.x=CV.sx;P.z=CV.sz}if(CUR===PVPI){P.x=PVHOME[0]+rnd(-2,2);P.z=PVHOME[1]+rnd(-1.5,1.5);P.pvT=P.pvProt=P.pvIn=P.pvOut=0}P.hp=P.maxHp;P.mp=P.maxMp;P.dead=false;$('dead').hidden=true}
 function nearest(max){let best=null,bd=max||16;const pv=pvAtk();for(const m of mons){if(m.dead||pv&&!m.pv)continue;const d=Math.hypot(m.x-P.x,m.z-P.z);if(d<bd){bd=d;best=m}}return best}
 function shoot(kind,t,dmg,cb,col){
   let m;if(kind==='arrow')m=part(G.box,0x8a5a3c,0,0,0,.06,.06,.9);
@@ -4220,7 +4406,7 @@ function tap(cx,cy){
     if(u.npc){const n=npcs.find(q=>q.id===u.npc);P.talk=u.npc;P.dest={x:n.x,z:n.z};P.engage=false;P.talkT=0;npcHint(u.npc);return}
   }
   const gh=ray.intersectObject(ground);
-  if(gh.length){const p=gh[0].point;P.dest={x:p.x,z:p.z};P.talk=null;P.engage=false;mark.position.set(p.x,H(p.x,p.z)+.1,p.z);mark.visible=true}
+  if(gh.length){const p=gh[0].point;if(CV)cvIn(p);P.dest={x:p.x,z:p.z};P.talk=null;P.engage=false;mark.position.set(p.x,H(p.x,p.z)+.1,p.z);mark.visible=true}
 }
 const joy=$('joy'),knob=$('knob');let J={x:0,y:0,id:null};
 function jm(e){const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}J.x=x;J.y=y;knob.style.transform='translate('+x*36+'px,'+y*36+'px)'}
@@ -4270,7 +4456,7 @@ function nz(t,dur,vol,f,type,q,f2,dest){const s=AC.createBufferSource(),fl=AC.cr
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(fl);fl.connect(g);g.connect(dest||sfxG);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)}
 function sw(f1,f2,t,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(dest||sfxG);o.start(t);o.stop(t+dur+.05)}
 function musicTick(){
-  if(!AC||!musOn||AC.state!=='running')return;const S=SONGS[likeI(CUR)]||SONGS[0];if(songI!==CUR){songI=CUR;step=0;seqT=AC.currentTime+.1}
+  if(!AC||!musOn||AC.state!=='running')return;const S=SONGS[likeI(CV?MAPS[CUR].par:CUR)]||SONGS[0];if(songI!==CUR){songI=CUR;step=0;seqT=AC.currentTime+.1}
   const e8=60/S.bpm/2,dr=S.bpm>=96?1:.55;if(seqT<AC.currentTime)seqT=AC.currentTime+.05;
   while(seqT<AC.currentTime+.25){
     const bar=(step>>3)%8,k=step%8,ch=S.prog[bar>>1],t=seqT;
@@ -4453,9 +4639,9 @@ function drawMap(){
   g.fillStyle=hex(M.beach);g.beginPath();g.arc(ox,oz,ISLE*sc,0,TAU);g.fill();
   g.fillStyle=M.land;g.beginPath();g.arc(ox,oz,(ISLE-6)*sc,0,TAU);g.fill();
   if(M.town){g.fillStyle='#cdb89c';g.beginPath();g.arc(ox,oz,12*sc,0,TAU);g.fill()}
-  if(LM.length)lmMini(g,ox,oz,sc);
+  if(LM.length)lmMini(g,ox,oz,sc);if(CV)cvMini(g,ox,oz,sc);
   for(const m of mons){if(m.dead)continue;g.fillStyle=m===P.tgt?'#ffd34d':m.t.boss?'#9b2fd1':'#c0283f';g.beginPath();g.arc(ox+m.x*sc,oz+m.z*sc,m.t.boss?10:5,0,TAU);g.fill()}
-  for(const n of npcs){g.fillStyle=n.id==='portal'?'#c9a7ff':n.id==='cap'?'#4fb8e8':n.id==='dgdoor'?'#ff8fc0':'#ffd34d';g.strokeStyle='#2a0f24';g.lineWidth=2;g.beginPath();g.arc(ox+n.x*sc,oz+n.z*sc,n.id==='cap'?10:7,0,TAU);g.fill();g.stroke()}
+  for(const n of npcs){g.fillStyle=n.id==='portal'?'#c9a7ff':n.id==='cap'?'#4fb8e8':n.id==='dgdoor'?'#ff8fc0':n.id==='cvdoor'||n.id==='cvexit'?'#8ff0ff':'#ffd34d';g.strokeStyle='#2a0f24';g.lineWidth=2;g.beginPath();g.arc(ox+n.x*sc,oz+n.z*sc,n.id==='cap'?10:7,0,TAU);g.fill();g.stroke()}
   for(const q of gates){let gx=ox+q.x*sc,gz=oz+q.z*sc;const vx=gx-c,vz=gz-c,vl=Math.hypot(vx,vz);if(vl>c-14){gx=c+vx/vl*(c-14);gz=c+vz/vl*(c-14)}g.fillStyle=gateOk(q.to)?hex(MAPS[q.to].col):'#777788';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.rect(gx-8,gz-8,16,16);g.fill();g.stroke()}
   if(P.dest){g.strokeStyle='#ffffff';g.setLineDash([6,6]);g.lineWidth=3;g.beginPath();g.moveTo(c,c);g.lineTo(ox+P.dest.x*sc,oz+P.dest.z*sc);g.stroke();g.setLineDash([])}
   g.translate(c,c);g.rotate(-P.ry);g.fillStyle='#fff';g.strokeStyle='#2a0f24';g.lineWidth=3;
@@ -4525,16 +4711,17 @@ function update(dt,time){
       if(d>rng){mx=dx/d;mz=dz/d;const w=wayDir(P.tgt.x,P.tgt.z,3,dt);if(w){mx=w[0];mz=w[1]}}
       else{P.ry=Math.atan2(dx,dz);if(P.atkT<=0){basic(P.tgt);P.atkT=WS().rate*(1-bv('hs'));P.swing=1}}
     }else if(P.dest){
-      const dx=P.dest.x-P.x,dz=P.dest.z-P.z,d=Math.hypot(dx,dz),stop=P.talk?(P.talk==='portal'?3:2.4):.25;
+      const dx=P.dest.x-P.x,dz=P.dest.z-P.z,d=Math.hypot(dx,dz),stop=P.talk?(P.talk==='portal'?3:2.4):Math.max(.25,heroSpd()*dt*.5);
       if(d>stop){const w=wayDir(P.dest.x,P.dest.z,.05,dt);if(w){mx=w[0];mz=w[1]}else{const q=steer(dx/d,dz/d,d);mx=q[0];mz=q[1]}}else{const t=P.talk;P.dest=null;P.talk=null;mark.visible=false;if(t)interact(t)}
     }
   }
   if(P.side>0&&(mx||mz)){P.side-=dt;const a=P.sideDir*1.2,c=Math.cos(a),s=Math.sin(a),nx=mx*c-mz*s;mz=mx*s+mz*c;mx=nx}
   const ml=Math.hypot(mx,mz),spdM=6.5*(1+Math.min(250,P.spd)/100)*(1+bv('spd'))*(lmWet?.6:1);
   if(ml>0){const ok=moveBy(P,mx*spdM*dt,mz*spdM*dt,.5);P.ry=Math.atan2(mx,mz);P.walk+=dt*11*ml;{const sn=Math.floor(P.walk/Math.PI);if(sn!==stepN){stepN=sn;sfx(mountO?'motor':'step')}}
-    if(!ok&&P.dest&&!P.auto){if(P.talk){if(Math.hypot(P.dest.x-P.x,P.dest.z-P.z)<4.5){const t=P.talk;P.talk=null;P.dest=null;mark.visible=false;interact(t)}else if((P.talkT=(P.talkT||0)+dt)>5){P.dest=null;P.talk=null;P.talkT=0;log('Não deu para chegar. Chegue mais perto e toque de novo.')}}else{P.dest=null;mark.visible=false}}
+    if(!ok&&P.dest&&!P.auto){if(P.talk){if(Math.hypot(P.dest.x-P.x,P.dest.z-P.z)<4.5){const t=P.talk;P.talk=null;P.dest=null;mark.visible=false;interact(t)}else if((P.talkT=(P.talkT||0)+dt)>5){P.dest=null;P.talk=null;P.talkT=0;log('Não deu para chegar. Chegue mais perto e toque de novo.')}}else if(CV&&Math.hypot(P.dest.x-P.x,P.dest.z-P.z)>2.2);else{P.dest=null;mark.visible=false}}
     const moved=Math.hypot(P.x-lastPos.x,P.z-lastPos.z);
-    if(moved<spdM*dt*.3){P.stuck+=dt;if(P.stuck>.4&&P.side<=0){P.stuck=0;if(!wayStuck(il>.15?null:P.tgt&&P.engage&&!P.tgt.dead?P.tgt:P.dest)){P.side=.7;P.sideDir=(R()<.5?-1:1)*WAYM}}}else P.stuck=0;
+    if(moved<spdM*dt*.3){P.stuck+=dt;if(CV&&P.dest&&!P.auto&&!P.talk&&(P.dest.b=(P.dest.b||0)+dt)>2.5){P.dest=null;mark.visible=false}   // na caverna o toque simples só desiste depois de 2,5 s preso
+      if(P.stuck>.4&&P.side<=0){P.stuck=0;if(!wayStuck(il>.15?null:P.tgt&&P.engage&&!P.tgt.dead?P.tgt:P.dest)){P.side=.7;P.sideDir=(R()<.5?-1:1)*WAYM}}}else P.stuck=0;
   }
   lastPos.x=P.x;lastPos.z=P.z;
   for(const k in P.scd)P.scd[k]-=dt;for(const k of['atkT','defT','spdT','drT','hsT','lsT','crT','invT'])if(P.bf[k]>0)P.bf[k]-=dt;if(P.pb)for(const k of['atkT','defT','spdT','hsT'])if(P.pb[k]>0)P.pb[k]-=dt;bfA+=dt;if(bfA>.5){bfA=0;bfHud()}
@@ -4588,7 +4775,7 @@ function update(dt,time){
       }
     }else if(m.state==='home'){
       const dx=m.hx-m.x,dz=m.hz-m.z,d=Math.hypot(dx,dz);m.hp=Math.min(m.max,m.hp+m.max*dt*.4);
-      if(d<1){m.state='idle';m.hp=m.max}else{vx=dx/d;vz=dz/d;spd=5.5}
+      if(d<1){m.state='idle';m.hp=m.max;m.hT=0}else{vx=dx/d;vz=dz/d;spd=5.5;if(CV&&(m.hT=(m.hT||0)+dt)>5){m.hT=0;m.x=m.hx;m.z=m.hz}}   // na caverna, quem fica preso na parede voltando para casa reaparece em casa
     }else{
       m.T-=dt;if(m.T<=0){m.T=rnd(2,5);const a=R()*TAU,r=R()*7;m.wx=m.hx+Math.cos(a)*r;m.wz=m.hz+Math.sin(a)*r}
       const dx=m.wx-m.x,dz=m.wz-m.z,d=Math.hypot(dx,dz);if(d>.3){vx=dx/d;vz=dz/d;spd=1.4}
@@ -4642,7 +4829,7 @@ function update(dt,time){
   if(menu){cam.position.set(tx+Math.sin(2.36)*10,ty+1.5,tz+Math.cos(2.36)*10);cam.lookAt(tx,ty-1.2,tz)}
   else{
     const hy=ty+1.2+(mountO?mountO.seat*.6:0);
-    const sc=shotCam(),D=sc[2]*1.18,ch=Math.cos(sc[1])*D,lk=hy+Math.max(0,(6-sc[2])*.08);cam.position.set(tx+Math.sin(sc[0])*ch,lk+Math.sin(sc[1])*D,tz+Math.cos(sc[0])*ch);
+    const sc=shotCam();if(CV&&sc[1]<CVPIT)sc[1]=CVPIT;const D=sc[2]*1.18,ch=Math.cos(sc[1])*D,lk=hy+Math.max(0,(6-sc[2])*.08);cam.position.set(tx+Math.sin(sc[0])*ch,lk+Math.sin(sc[1])*D,tz+Math.cos(sc[0])*ch);
     {const gy=H(cam.position.x,cam.position.z)+.6;if(cam.position.y<gy)cam.position.y=gy}cam.lookAt(tx,lk,tz);if(shake>0){cam.position.x+=rnd(-1,1)*shake;cam.position.y+=rnd(-1,1)*shake;cam.position.z+=rnd(-1,1)*shake;shake=Math.max(0,shake-dt*1.6)}
     const cx=cam.position.x,cz=cam.position.z,sx=tx-cx,sz=tz-cz,L=sx*sx+sz*sz;
     for(const g of trees){const px=g.position.x-cx,pz=g.position.z-cz;let v;if(px*px+pz*pz>160*160)v=false;else{const k=Math.max(0,Math.min(1,(px*sx+pz*sz)/L)),ex=px-sx*k,ez=pz-sz*k,rr=g.scale.x>4?g.scale.x*.8:3*g.scale.x;v=!(k<.97&&ex*ex+ez*ez<rr*rr)}
